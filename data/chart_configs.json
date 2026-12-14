@@ -13,10 +13,10 @@
   "charts": [
     {
       "id": "01",
-      "title": "区域算力份额与国家枢纽布局",
+      "title": "中国算力枢纽分布图",
       "part": "地理布局",
-      "finding": "算力集中在八大枢纽与东部沿海，热点城市与国家队集群需分开标记",
-      "viz": "bar+mapMatrix",
+      "finding": "实心点为十大国家集群，空心菱形为产业热点，底图含台湾省与港澳",
+      "viz": "china-map",
       "data_mode": "real",
       "fields": [
         "省份",
@@ -25,7 +25,7 @@
         "智算规模",
         "核验状态"
       ],
-      "source": "facts.regional_distribution + facts.east_data_west_compute_hubs"
+      "source": "data/china.geo.json（DataV合规省级边界）+ facts.east_data_west_compute_hubs"
     },
     {
       "id": "02",

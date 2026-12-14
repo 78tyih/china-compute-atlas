@@ -11,10 +11,12 @@ build_report.py — 从核验后的事实底座生成单文件 HTML 报告。
 """
 import json
 import html
+import base64
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FACTS = json.loads((ROOT / "data/facts.json").read_text(encoding="utf-8"))
+CHINA_MAP = json.loads((ROOT / "data/china_svg.json").read_text(encoding="utf-8"))
 
 # ---------------------------------------------------------------- 工具函数
 
@@ -238,6 +240,43 @@ def render_schematic_map(points, width=1200, height=520):
     return "".join(s)
 
 
+def render_china_map(width=1000):
+    """真实中国地图：DataV 合规省级边界（含台湾/港澳），叠加八大枢纽点位。"""
+    H = CHINA_MAP["height"]
+    LON_MIN, LON_MAX = 73.0, 136.0
+    LAT_MIN, LAT_MAX = 17.0, 54.5
+    def proj(lon, lat):
+        return ((lon - LON_MIN) / (LON_MAX - LON_MIN) * width,
+                (LAT_MAX - lat) / (LAT_MAX - LAT_MIN) * H)
+    # 枢纽/热点城市点位（城市级约定坐标，非机房坐标）
+    pins = [
+        ("张家口", 114.9, 40.8, "国家集群"), ("芜湖", 118.4, 31.3, "国家集群"),
+        ("韶关", 113.6, 24.8, "国家集群"), ("天府", 104.1, 30.6, "国家集群"),
+        ("重庆", 106.5, 29.6, "国家集群"), ("和林格尔", 111.8, 40.2, "国家集群"),
+        ("贵安", 106.6, 26.4, "国家集群"), ("庆阳", 107.6, 35.7, "国家集群"),
+        ("中卫", 105.2, 37.5, "国家集群"), ("乌兰察布", 113.1, 41.0, "产业热点"),
+        ("廊坊", 116.7, 39.5, "产业热点"), ("郑州", 113.6, 34.7, "产业热点"),
+    ]
+    s = [f'<svg viewBox="0 0 {width} {H}" role="img" preserveAspectRatio="xMidYMid meet" '
+         f'xmlns="http://www.w3.org/2000/svg">',
+         '<title>中国算力枢纽分布图</title>',
+         '<desc>基于合规省级行政边界，标注八大枢纽集群与产业热点；点位为城市示意，不代表机房坐标或算力规模</desc>']
+    for p in CHINA_MAP["paths"]:
+        s.append(f'<path d="{p["d"]}" fill="var(--panel)" stroke="var(--grid)" stroke-width="1.2"/>')
+    for name, lon, lat, cat in pins:
+        x, y = proj(lon, lat)
+        if cat == "国家集群":
+            s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="var(--accent)"/>')
+            s.append(f'<text x="{x+9:.1f}" y="{y+4:.1f}" fill="var(--ink)" font-size="13" font-weight="600">{esc(name)}</text>')
+        else:
+            s.append(f'<path d="M{x:.1f},{y-6:.1f} l6,6 l-6,6 l-6,-6 z" fill="none" stroke="var(--sub)" stroke-width="1.5"/>')
+            s.append(f'<text x="{x+9:.1f}" y="{y+4:.1f}" fill="var(--sub)" font-size="12">{esc(name)}</text>')
+    s.append(f'<text x="16" y="{H-16}" fill="var(--sub)" font-size="12">'
+             f'● 国家数据中心集群　◇ 产业热点（非国家最初批复）　｜　含台湾省、港澳；南海诸岛属海南省</text>')
+    s.append('</svg>')
+    return "".join(s)
+
+
 def render_dual_panel(left, right, left_max, right_max, left_unit, right_unit, width=1200, height=300):
     """双面板对照条：两个独立量纲、各自零基线；实心 vs 描边区分状态，不靠颜色。"""
     s = [svg_open(width, height), "<title>双面板对照</title>",
@@ -419,7 +458,7 @@ PART_TITLES = {
 
 # 每张图的真实英文标题与发现（非中文复制品）
 EN_TEXT = {
-    "01": ("Regional Compute Share & National Hubs", "In 2026-06 the east holds 55.9% of intelligent compute; hub layout and scale share are two separate readings, not one map."),
+    "01": ("China Compute Hub Map", "National hub clusters (solid) and industry hotspots (hollow) on compliant provincial boundaries; point locations are city-level, not server rooms or scale."),
     "02": ("Eight Hubs, Ten Clusters", "East-Data-West-Compute launched 2022-02; eight hubs carry ten national clusters. Investment and rack figures use the 2024-06 basis."),
     "03": ("Provincial Intelligent Compute", "Only four regional aggregates exist; provincial figures cannot be split or estimated, and no inter-provincial ranking is valid."),
     "04": ("National Compute Observation Points", "Four points use mixed bases (estimates and conversions); points only, no connecting line. The +146% YoY attaches to the 2026-09 point alone."),
@@ -447,8 +486,8 @@ EN_TEXT = {
 
 # 每张图：id, part, title, finding, viz, mode, source, date, status, warning
 CHARTS = [
-    ("01", 1, "区域算力份额与国家枢纽布局", "2026-06 东部占智算规模 55.9%；枢纽布局与规模份额是两套信息，须分别阅读", "bar+mapMatrix", "real",
-     "国新办发布会区域占比、国家枢纽集群名单、城市档案", "占比 2026-06；城市 2026-05/08/12", "official/reported", "点位不代表规模，非城市排行榜"),
+    ("01", 1, "中国算力枢纽分布图", "实心点为十大国家数据中心集群，空心菱形为产业热点；底图为合规省级边界，点位为城市示意", "china-map", "real",
+     "阿里云 DataV 省级行政边界、国家枢纽集群名单、东数西算规划", "规划 2022-02 起；边界为现行行政区划", "reported", "含台湾省与港澳；点位非机房坐标、不代表规模"),
     ("02", 2, "八大枢纽十大集群", "2022-02 启动东数西算，八大枢纽承载十大国家集群；投资与机架为 2024-06 口径", "mapMatrix+kpi", "real",
      "枢纽集群名单、八大枢纽投资事实底座", "投资/机架 2024-06；占比 2026-08", "official/reported", "多日期分卡，不合并"),
     ("03", 1, "各省智能算力规模", "只有四大区域汇总，不能拆分推算各省规模，更不能生成省际排名", "bar", "placeholder",
@@ -535,12 +574,10 @@ def chart_svg(cid):
     """返回 (svg字符串, 数据表HTML行)。"""
     series = FACTS["national_intelligent_compute"]["series"]
     if cid == "01":
-        # GPT评审：点位图不能证明东密西疏，改为区域份额条形 + 枢纽归属矩阵并置
-        regs = FACTS["regional_distribution"]["regions"]
-        rows = [{"label": r["name"], "value": r["pct"], "display": f"{r['pct']}%", "status": "reported"} for r in regs]
-        return render_bar(rows, maxval=60, note="左：全国智算区域份额 2026-06；枢纽布局见数据表，两者分别阅读"), "".join(
-            f"<tr><td>{esc(h['hub'])}</td><td>{esc('、'.join(h['clusters']))}</td><td>{esc(h['advantage'])}</td></tr>"
-            for h in FACTS["east_data_west_compute_hubs"]["hubs"])
+        # 真实中国地图（合规省级边界含台湾/港澳）+ 枢纽点位；区域份额放数据表
+        return render_china_map(), "".join(
+            f"<tr><td>{esc(r['name'])}</td><td>{r['pct']}%</td><td>{r['eflops']} EFLOPS（derived）</td></tr>"
+            for r in FACTS["regional_distribution"]["regions"])
     if cid == "02":
         hubs = FACTS["east_data_west_compute_hubs"]["hubs"]
         return render_matrix(hubs), "".join(
@@ -635,6 +672,10 @@ summary{cursor:pointer}
 table{border-collapse:collapse;width:100%;margin-top:10px;font-size:12px}
 td,th{border:1px solid var(--grid);padding:6px 10px;text-align:left}
 th{background:var(--panel);color:var(--ink);font-weight:600}
+.concepts{display:grid;grid-template-columns:1fr;gap:24px;margin-bottom:40px}
+.concepts figure{margin:0}
+.concepts img{width:100%;height:auto;display:block;border:1px solid var(--grid)}
+.concepts figcaption{font-size:13px;color:var(--sub);margin-top:10px}
 .foot{margin-top:72px;padding-top:24px;border-top:1px solid var(--grid);font-size:12px;color:var(--sub)}
 @media(max-width:720px){.wrap{padding:32px 18px 80px}h1{font-size:30px}.kpis{grid-template-columns:repeat(2,1fr)}.chart{padding:20px 16px}}
 """
@@ -645,6 +686,7 @@ JS = """
     kicker:'SERAGPU RESEARCH · 中国算力产业地图',
     title:'从东数西算到 Token 出海',
     deck:'一套可核验、可追溯、可复用的中国算力产业数据库。每个数字带来源、统计时间与核验状态；推算值与官方值分离；无数据的图只给结构，绝不编造。',
+    visualIntro:'概念视觉 · 东数西算与 Token 出海（生成式信息艺术，非数据图，不含可核验数字）',
     part1:'第一部分 · 中国算力地理布局',part2:'第二部分 · 算力产业链与企业格局',
     part3:'第三部分 · 能源、成本与投资',part4:'第四部分 · Token 经济与商业化',
     k1:'全国智能算力',k2:'设施上架率',k3:'万卡以上设施',k4:'枢纽智算占比',
@@ -655,6 +697,7 @@ JS = """
     kicker:'SERAGPU RESEARCH · CHINA COMPUTE ATLAS',
     title:'From East-Data-West-Compute to Token Export',
     deck:'A verifiable, traceable, reusable database of China\\'s compute industry. Every figure carries source, date and verification status; estimates are separated from official values; charts without data show structure only, never invented numbers.',
+    visualIntro:'Concept Art · East-Data-West-Compute & Token Export (generative info-art, not data charts, no verifiable figures)',
     part1:'Part I · Geographic Layout',part2:'Part II · Industry Chain & Players',
     part3:'Part III · Energy, Cost & Investment',part4:'Part IV · Token Economy',
     k1:'National Intelligent Compute',k2:'Facility Occupancy',k3:'10k-Card Facilities',k4:'Hub Compute Share',
@@ -720,6 +763,21 @@ def build_html():
         parts.append(f'<div class="kpi"><div class="v">{esc(v)}<span class="u">{esc(unit)}</span></div>'
                      f'<div class="l" data-i="{key}"></div></div>')
     parts.append("</div>")
+
+    # 概念视觉章节：两张生成式信息艺术图，base64 内嵌保证单文件离线
+    def b64png(name):
+        p = ROOT / "charts" / name
+        return "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode("ascii") if p.exists() else ""
+
+    east, token = b64png("东数西算概念图.png"), b64png("Token出海概念图.png")
+    if east and token:
+        parts.append('<div class="part" data-i="visualIntro"></div>')
+        parts.append('<div class="concepts">')
+        parts.append(f'<figure><img src="{east}" alt="东数西算概念图"/>'
+                     f'<figcaption data-i18n="{i18n("东数西算 · 西部绿电到东部算力（概念视觉，非数据图）", "East Data West Compute · western green power to eastern compute (concept art, not a data chart)")}"></figcaption></figure>')
+        parts.append(f'<figure><img src="{token}" alt="Token出海概念图"/>'
+                     f'<figcaption data-i18n="{i18n("Token 出海 · 算力到全球服务（概念视觉，非数据图）", "Token Export · compute to global services (concept art, not a data chart)")}"></figcaption></figure>')
+        parts.append('</div>')
 
     cur_part = None
     for cid, part, title, finding, viz, mode, source, date, status, warning in CHARTS:
