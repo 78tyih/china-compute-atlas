@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "project": "SeraGPU Research｜中国算力产业地图",
+    "compiled": "2026-12-14",
+    "method": "逐条标注来源、统计时间与核验状态；推算值与官方确认值分离；口径不一致的数字不合并成排行榜",
+    "verification_levels": {
+      "official": "官方文件/发布会确认",
+      "reported": "公开报道支持，非一手文件",
+      "derived": "由官方值推算，注明算式",
+      "sample": "作者/第三方收录样本，非全国统计",
+      "unverified": "待获取原始清单或口径待统一"
+    }
+  },
+  "national_intelligent_compute": {
+    "unit": "EFLOPS (FP16)",
+    "series": [
+      {"date": "2026-03", "value": 1900, "status": "derived", "note": "趋势图读数约1.9K，原始披露待核"},
+      {"date": "2026-06", "value": 2185, "status": "official", "source": "2026-07-20 国新办新闻发布会"},
+      {"date": "2026-08", "value": 2490, "status": "derived", "note": "由249万PFLOPS换算，统计方法待核"},
+      {"date": "2026-09", "value": 2592, "status": "official", "note": "2026Q3末，同比增长146%"}
+    ],
+    "yoy_growth": {"value": 146, "unit": "%", "date": "2026-09", "status": "official"},
+    "half_year_growth": {"value": 37.7, "unit": "%", "note": "3月底→9月底，(2592-1900)/1900，基于趋势读数，status=derived"}
+  },
+  "utilization": {
+    "national_rack_occupancy": {"value": 71.4, "unit": "%", "date": "2026-06", "status": "official", "source": "工信部"},
+    "hubs_rack_occupancy_2024": {"value": 63, "unit": "%", "date": "2024-06", "status": "official", "warning": "不可与71.4%直接横向比较，统计时间与口径不同"},
+    "ten_thousand_card_facilities": {"value": 52, "unit": "个", "date": "2026-06", "status": "official"}
+  },
+  "regional_distribution": {
+    "base": {"value": 2185, "unit": "EFLOPS", "date": "2026-06"},
+    "source": "2026-07-20 国新办新闻发布会（占比），EFLOPS为按占比推算",
+    "regions": [
+      {"name": "东部", "pct": 55.9, "eflops": 1221.4, "status": "reported/derived"},
+      {"name": "西部", "pct": 32.6, "eflops": 712.3, "status": "reported/derived"},
+      {"name": "中部", "pct": 10.6, "eflops": 231.6, "status": "reported/derived"},
+      {"name": "东北", "pct": 0.9, "eflops": 19.7, "status": "reported/derived"}
+    ]
+  },
+  "east_data_west_compute_hubs": {
+    "launched": "2022-02",
+    "hubs": [
+      {"hub": "京津冀", "clusters": ["张家口"], "advantage": "北京市场、风光能源、低时延"},
+      {"hub": "长三角", "clusters": ["芜湖", "长三角一体化示范区"], "advantage": "制造业、金融、互联网需求"},
+      {"hub": "粤港澳大湾区", "clusters": ["韶关"], "advantage": "深圳广州市场、华南算力需求"},
+      {"hub": "成渝", "clusters": ["天府", "重庆"], "advantage": "西南产业腹地、区域计算需求"},
+      {"hub": "内蒙古", "clusters": ["和林格尔"], "advantage": "风电、光伏、自然冷却"},
+      {"hub": "贵州", "clusters": ["贵安"], "advantage": "气候、数据存储产业基础"},
+      {"hub": "甘肃", "clusters": ["庆阳"], "advantage": "能源资源、绿电、智算产业集聚"},
+      {"hub": "宁夏", "clusters": ["中卫"], "advantage": "新能源、云计算产业基础"}
+    ],
+    "watch_nodes_not_national_clusters": ["廊坊", "乌兰察布", "郑州"],
+    "note": "八个枢纽、十个国家数据中心集群；区域节点与商业园区须另行标记，不与国家集群混同"
+  },
+  "hub_investment_2024": {
+    "date": "2024-06",
+    "status": "official",
+    "direct_investment_100m_cny": 435,
+    "total_investment_100m_cny": 2000,
+    "racks_wan": 195,
+    "occupancy_pct": 63,
+    "unoccupied_racks_wan": {"value": 72, "status": "derived", "formula": "195 × (1-63%)"}
+  },
+  "investor_mix_sample": {
+    "scope": "原帖收录的63个项目样本，非全国市场份额",
+    "status": "sample",
+    "warning": "尚未取得63个项目原始清单",
+    "segments": [
+      {"name": "电信运营商", "count": 20, "pct": 31.7},
+      {"name": "第三方IDC", "count": 16, "pct": 25.4},
+      {"name": "云厂商自建", "count": 13, "pct": 20.6},
+      {"name": "互联网与AI", "count": 6, "pct": 9.5},
+      {"name": "国资与科研", "count": 5, "pct": 7.9},
+      {"name": "外资与境外", "count": 3, "pct": 4.8}
+    ]
+  },
+  "city_profiles": [
+    {"city": "甘肃庆阳", "value_w_p": 40.55, "date": "2026-12-06", "precision": "P", "status": "reported", "focus": "Token工厂、国产万卡集群、模型推理、算力出海"},
+    {"city": "河北张家口", "value_w_p": 31.8, "date": "2026-12", "precision": "P", "status": "reported", "note": "累计建成55个算力中心，25个在建", "focus": "北京需求、风光绿电、大型数据中心集群"},
+    {"city": "宁夏中卫", "value_w_p": 23.13, "date": "2026-05", "precision": "P (FP16稀疏)", "status": "reported", "focus": "亚马逊云科技、绿电直供、第三方IDC"},
+    {"city": "内蒙古乌兰察布", "value_gw": 5, "date": "2026-08", "status": "unverified", "note": "集宁区签约世纪互联、秦淮数据、中联云港等，规划规模>5GW，非投运算力", "focus": "GW级项目、能源企业入局、算电协同"},
+    {"city": "广东韶关", "value_w_p": 4, "date": "2026-08", "status": "reported", "focus": "大湾区低时延推理、华南算力租赁"}
+  ],
+  "city_ranking_warning": "各城市统计时间、精度、稠密/稀疏口径不一致，不构成全国算力城市排行榜",
+  "qingyang_growth": {
+    "note": "早期及近期数字的具体计算精度和统计范围仍需统一核验",
+    "source": "庆阳数字产业发展大会、人民网、新华网",
+    "series": [
+      {"date": "2023年底", "value": 1, "status": "unverified"},
+      {"date": "2024年底", "value": 6, "status": "unverified"},
+      {"date": "2025年底", "value": 12, "status": "unverified"},
+      {"date": "2026-12", "value": 40, "status": "reported"}
+    ],
+    "unit": "万P"
+  },
+  "smm_map": {
+    "source": "SMM 全国智算中心地图（搜索索引披露，完整页面未读取）",
+    "date": "2026-07",
+    "status": "sample",
+    "warning": "642个项目未逐一核实，仅为索引汇总数",
+    "operational": {"count": 341, "eflops": 1317},
+    "planned": {"count": 301, "eflops": 1258}
+  },
+  "hubs_intelligent_share": {"value": 80, "unit": "%", "qualifier": "超", "date": "2026-08", "status": "reported"},
+  "workload_migration_fit": [
+    {"task": "大模型训练", "fit": "较高", "reason": "对终端用户地理位置依赖较低"},
+    {"task": "离线批量推理", "fit": "较高", "reason": "可集中处理计算任务"},
+    {"task": "模型蒸馏、数据处理", "fit": "较高", "reason": "部分任务对时延不敏感"},
+    {"task": "视频渲染", "fit": "较高", "reason": "可远程提交计算任务"},
+    {"task": "实时交互式推理", "fit": "视网络情况", "reason": "需兼顾首Token延迟"},
+    {"task": "自动驾驶实时控制", "fit": "较低", "reason": "对时延及可靠性要求高"},
+    {"task": "高频金融交易", "fit": "较低", "reason": "需靠近交易系统"}
+  ],
+  "source_registry": [
+    {"name": "国家发展改革委", "url": "https://www.ndrc.gov.cn/", "use": "东数西算政策、国家枢纽规划"},
+    {"name": "国家数据局", "url": "https://www.nda.gov.cn/", "use": "算力布局、国家监测调度"},
+    {"name": "工业和信息化部", "url": "https://www.miit.gov.cn/", "use": "全国算力规模、设施上架率"},
+    {"name": "中国信息通信研究院", "url": "https://www.caict.ac.cn/", "use": "算力指数、算力网络、行业研究"},
+    {"name": "国家能源局", "url": "https://www.nea.gov.cn/", "use": "能源布局、绿电、算电协同"},
+    {"name": "中国算力平台", "url": "https://www.chinacp.com.cn/", "use": "算力资源与服务信息，具体入口需核实"},
+    {"name": "巨潮资讯网", "url": "https://www.cninfo.com.cn/", "use": "上市公司投资、合同、财务数据"},
+    {"name": "全国公共资源交易平台", "url": "https://www.ggzy.gov.cn/", "use": "算力采购、招投标项目"},
+    {"name": "中国政府采购网", "url": "https://www.ccgp.gov.cn/", "use": "政府及事业单位算力采购"}
+  ]
+}

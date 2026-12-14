@@ -1,0 +1,48 @@
+{
+  "note": "24 张图的元数据清单。data_mode=real 表示有真实数据可直接渲染；data_mode=structure 表示无真实数据，只画结构与字段，标注数据待接入。此清单独立于渲染器实现，用于核对覆盖度与数据溯源。",
+  "tokens": {
+    "bg": "#FFFFFF",
+    "bg_panel": "#F7F7F5",
+    "ink": "#111111",
+    "ink_sub": "#555555",
+    "grid": "#E5E7EB",
+    "accent": "#4F8CFF",
+    "font_zh": "'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif",
+    "font_num": "'SF Mono','Roboto Mono',monospace"
+  },
+  "charts": [
+    {"id": "01", "title": "全国算力产业地图", "part": "地理布局", "finding": "算力集中在八大枢纽与东部沿海，热点城市与国家队集群需分开标记", "viz": "map-schematic", "data_mode": "structure", "fields": ["省份", "枢纽归属", "集群类型", "智算规模", "核验状态"]},
+    {"id": "02", "title": "八大枢纽十大集群", "part": "地理布局", "finding": "2022-02 启动，八大枢纽承载十大国家数据中心集群", "viz": "hub-cluster-matrix", "data_mode": "real", "source": "facts.east_data_west_compute_hubs", "date": "2022-02起"},
+    {"id": "03", "title": "各省智能算力规模", "part": "地理布局", "finding": "省级智算规模缺乏统一公开口径，待接入一手数据", "viz": "bar", "data_mode": "structure", "fields": ["省份", "智算规模EFLOPS", "统计时间", "精度", "来源"]},
+    {"id": "04", "title": "各地区算力增长趋势", "part": "地理布局", "finding": "东部占55.9%，东西差距显著；全国规模半年增37.7%", "viz": "line+stacked-bar", "data_mode": "real", "source": "facts.national_intelligent_compute.series + facts.regional_distribution", "date": "2026-06/09"},
+    {"id": "05", "title": "算力项目建设与投运", "part": "地理布局", "finding": "签约到付费有七个阶段，投运341个 vs 在建拟建301个（样本）", "viz": "funnel/stage", "data_mode": "real", "source": "facts.smm_map + content/02 七阶段", "date": "2026-07", "status": "sample"},
+    {"id": "06", "title": "中国算力需求分布", "part": "地理布局", "finding": "需求侧缺少按行业/区域的公开数据，待接入", "viz": "treemap", "data_mode": "structure", "fields": ["行业", "区域", "推理需求", "训练需求", "来源"]},
+
+    {"id": "07", "title": "中国算力产业链全景", "part": "产业链与企业", "finding": "从能源到应用的产业链结构清晰，量化数据待接入", "viz": "flow-layer", "data_mode": "structure", "fields": ["环节", "代表企业", "价值量", "数据来源"]},
+    {"id": "08", "title": "数据中心投资主体", "part": "产业链与企业", "finding": "63项目样本中运营商31.7%、第三方IDC25.4%、云厂商20.6%", "viz": "bar", "data_mode": "real", "source": "facts.investor_mix_sample", "date": "样本", "status": "sample"},
+    {"id": "09", "title": "三大运营商算力布局", "part": "产业链与企业", "finding": "运营商为最大投资主体，具体智算规模与节点待接入", "viz": "matrix", "data_mode": "structure", "fields": ["运营商", "节点城市", "智算规模", "投资额", "来源"]},
+    {"id": "10", "title": "第三方IDC企业地图", "part": "产业链与企业", "finding": "第三方IDC占样本25.4%，企业节点分布待接入", "viz": "map-schematic", "data_mode": "structure", "fields": ["企业", "园区", "机柜数", "上架率", "来源"]},
+    {"id": "11", "title": "国产算力芯片生态", "part": "产业链与企业", "finding": "国产芯片生态格局待接入可信出货与集群数据", "viz": "ecosystem-map", "data_mode": "structure", "fields": ["芯片厂商", "型号", "制程", "集群规模", "生态适配"]},
+    {"id": "12", "title": "英伟达与昇腾供应链", "part": "产业链与企业", "finding": "两条供应链的对比待接入可核验的份额与产能数据", "viz": "dual-flow", "data_mode": "structure", "fields": ["阵营", "芯片", "供应量", "合规状态", "来源"]},
+
+    {"id": "13", "title": "中国绿电与算力地图", "part": "能源成本投资", "finding": "西部枢纽绿电优势明显，电价与绿电比例待接入", "viz": "map+heat", "data_mode": "structure", "fields": ["枢纽", "绿电比例", "电价", "PUE", "来源"]},
+    {"id": "14", "title": "各区域工业电价对比", "part": "能源成本投资", "finding": "区域工业电价无统一公开序列，待接入", "viz": "bar", "data_mode": "structure", "fields": ["省份", "工业电价", "统计时间", "来源"]},
+    {"id": "15", "title": "智算中心建设成本", "part": "能源成本投资", "finding": "每兆瓦资本投入待接入真实项目数据", "viz": "stacked-bar", "data_mode": "structure", "fields": ["成本项", "占比", "金额", "来源"]},
+    {"id": "16", "title": "GPU服务器资产折旧", "part": "能源成本投资", "finding": "折旧年限与残值假设待接入财报/招股书数据", "viz": "line", "data_mode": "structure", "fields": ["设备型号", "购置年", "折旧年限", "残值率", "来源"]},
+    {"id": "17", "title": "算力租赁投资回报", "part": "能源成本投资", "finding": "租金与回本周期待接入真实合同与财报数据", "viz": "waterfall", "data_mode": "structure", "fields": ["收入项", "成本项", "毛利", "回本周期", "来源"]},
+    {"id": "18", "title": "算力上架率与利用率", "part": "能源成本投资", "finding": "全国设施上架率71.4%（2026-06），枢纽63%（2024-06），口径不可直接比", "viz": "kpi+concept-split", "data_mode": "real", "source": "facts.utilization + facts.hub_investment_2024", "date": "2024-06/2026-06", "warning": "口径与统计时间不同，禁止直接横向比较"},
+
+    {"id": "19", "title": "从电力到Token的产业链", "part": "Token经济", "finding": "七层转化：能源→基建→硬件→优化→模型→分发→应用", "viz": "flow-layer", "data_mode": "structure", "fields": ["层级", "核心问题", "数据状态"], "framework_ref": "content/04"},
+    {"id": "20", "title": "主流模型Token生产成本", "part": "Token经济", "finding": "每百万Token成本无公开可比数据，待接入", "viz": "bar", "data_mode": "structure", "fields": ["模型", "输入成本", "输出成本", "口径", "来源"]},
+    {"id": "21", "title": "国产算力Token经济性", "part": "Token经济", "finding": "国产芯片Token经济性待接入真实成本数据", "viz": "grouped-bar", "data_mode": "structure", "fields": ["芯片", "吞吐", "单Token成本", "能耗", "来源"]},
+    {"id": "22", "title": "全球Token服务价格", "part": "Token经济", "finding": "全球API定价待接入，作为出海判断的价格侧输入", "viz": "bar", "data_mode": "structure", "fields": ["服务商", "模型", "每百万Token价", "日期", "来源"]},
+    {"id": "23", "title": "中国算力与Token出海", "part": "Token经济", "finding": "成本侧/价格侧/分发侧三组数据接入前，出海结论均为推断", "viz": "three-gate", "data_mode": "structure", "fields": ["成本侧", "价格侧", "分发侧", "核验状态"]},
+    {"id": "24", "title": "算力产业商业机会地图", "part": "Token经济", "finding": "机会地图是前述研究的综合输出，待数据接入后生成", "viz": "matrix", "data_mode": "structure", "fields": ["环节", "机会点", "证据", "风险", "优先级"]}
+  ],
+  "summary": {
+    "total": 24,
+    "real_data": 6,
+    "structure_only": 18,
+    "note": "真数据图：02/04/05/08/18 + 19为定性框架。其余18张无真实数据，只给结构占位。"
+  }
+}
