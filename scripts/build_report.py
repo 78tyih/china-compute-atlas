@@ -238,6 +238,155 @@ def render_schematic_map(points, width=1200, height=520):
     return "".join(s)
 
 
+def render_dual_panel(left, right, left_max, right_max, left_unit, right_unit, width=1200, height=300):
+    """双面板对照条：两个独立量纲、各自零基线；实心 vs 描边区分状态，不靠颜色。"""
+    s = [svg_open(width, height), "<title>双面板对照</title>",
+         '<desc>左为项目数，右为算力规模，独立量纲各自从零起</desc>']
+    mid = width / 2
+    for panel, px, mx, unit in ((left, 40, left_max, left_unit), (right, mid + 40, right_max, right_unit)):
+        x0, x1 = px + 210, px + (width / 2) - 90
+        for i, r in enumerate(panel):
+            y = 70 + i * 62
+            val = r["value"]
+            w = (x1 - x0) * val / mx
+            fill = 'fill="var(--accent)" opacity="0.85"' if r.get("solid") else \
+                   'fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 3"'
+            s.append(f'<text x="{x0-12}" y="{y+22}" text-anchor="end" fill="var(--ink)" font-size="14">{esc(r["label"])}</text>')
+            s.append(f'<rect x="{x0}" y="{y}" width="{w:.1f}" height="30" {fill}/>')
+            s.append(f'<text x="{x0+w+10:.1f}" y="{y+22}" fill="var(--ink)" font-size="14" font-weight="600">{esc(r["display"])}</text>')
+            mark, _, _ = status_mark("sample")
+            s.append(f'<text x="{x0}" y="{y+52}" fill="var(--sub)" font-size="11">{esc(mark)} sample 样本</text>')
+        s.append(f'<text x="{px+210}" y="46" fill="var(--sub)" font-size="13">{esc(unit)}（0–{mx}）</text>')
+    s.append(f'<line x1="{mid}" y1="40" x2="{mid}" y2="{height-40}" stroke="var(--grid)" stroke-width="1"/>')
+    s.append(f'<text x="40" y="{height-20}" fill="var(--sub)" font-size="12">'
+             f'样本非全国统计；建立时间/精度口径确认后方可计算比例</text>')
+    s.append("</svg>")
+    return "".join(s)
+
+
+def render_observation(points, width=1200, height=400):
+    """观测点图：横轴按真实月序；官方实心圆、推算空心圆、换算菱形；精度不一致只画点不连线。"""
+    x0, x1, y0, y1 = 100, width - 70, 70, height - 90
+    month_idx = {"2026-03": 0, "2026-06": 3, "2026-08": 5, "2026-09": 6}
+    vals = [p["value"] for p in points]
+    vmin, vmax = 1800, 2700
+    ticks = [(i / 4, str(int(1800 + 900 * i / 4))) for i in range(5)]
+    s = [svg_open(width, height), "<title>全国智算规模观测点</title>",
+         '<desc>不同口径的观测点，不连成连续曲线；同比仅附着9月点</desc>',
+         gridlines(x0, x1, y0, y1, ticks)]
+    xs = {p["date"]: x0 + (x1 - x0) * month_idx[p["date"]] / 6 for p in points}
+    for p in points:
+        x = xs[p["date"]]
+        y = y1 - (y1 - y0) * (p["value"] - vmin) / (vmax - vmin)
+        st = p["status"]
+        if st == "official":
+            s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7" fill="var(--accent)"/>')
+        elif st == "derived":
+            s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7" fill="none" stroke="var(--accent)" stroke-width="2"/>')
+        else:
+            s.append(f'<path d="M{x:.1f},{y-8:.1f} l8,8 l-8,8 l-8,-8 z" fill="none" stroke="var(--accent)" stroke-width="2"/>')
+        s.append(f'<text x="{x:.1f}" y="{y-18:.1f}" text-anchor="middle" fill="var(--ink)" font-size="14" font-weight="600">{esc(p["display"])}</text>')
+        s.append(f'<text x="{x:.1f}" y="{height-50}" text-anchor="middle" fill="var(--sub)" font-size="13">{esc(p["date"])}</text>')
+        s.append(f'<text x="{x:.1f}" y="{height-28}" text-anchor="middle" fill="var(--sub)" font-size="11">{esc(st)}</text>')
+    s.append(f'<text x="{x0}" y="46" fill="var(--ink)" font-size="14" font-weight="600">'
+             f'观察点口径不一（含推算与换算），只列点不连线；9 月点同比 +146%</text>')
+    s.append(f'<text x="{x0-12}" y="{y0-16}" text-anchor="end" fill="var(--sub)" font-size="12">EFLOPS FP16</text>')
+    s.append("</svg>")
+    return "".join(s)
+
+
+def render_comparison_table(rows, headline, width=1200):
+    """对照表：不可比性做主结构，表头上方固定警示句；不做巨型KPI、不画差值。"""
+    rh = 62
+    h = 110 + len(rows) * rh + 30
+    s = [svg_open(width, h), "<title>统计口径对照表</title>"]
+    s.append(f'<text x="40" y="46" fill="var(--accent)" font-size="16" font-weight="600">{esc(headline)}</text>')
+    cols = [(40, "统计对象", 300), (360, "时间", 180), (560, "上架率", 180), (760, "比较限制", 400)]
+    for cx, label, cw in cols:
+        s.append(f'<text x="{cx}" y="82" fill="var(--sub)" font-size="13">{esc(label)}</text>')
+    s.append(f'<line x1="40" y1="92" x2="{width-40}" y2="92" stroke="var(--grid)" stroke-width="1"/>')
+    for i, r in enumerate(rows):
+        y = 100 + i * rh
+        s.append(f'<text x="40" y="{y+28}" fill="var(--ink)" font-size="16">{esc(r["obj"])}</text>')
+        s.append(f'<text x="360" y="{y+28}" fill="var(--ink)" font-size="16">{esc(r["date"])}</text>')
+        s.append(f'<text x="560" y="{y+28}" fill="var(--ink)" font-size="18" font-weight="600">{esc(r["value"])}</text>')
+        s.append(f'<text x="760" y="{y+28}" fill="var(--sub)" font-size="14">{esc(r["limit"])}</text>')
+        s.append(f'<line x1="40" y1="{y+rh-6}" x2="{width-40}" y2="{y+rh-6}" stroke="var(--grid)" stroke-width="1"/>')
+    s.append("</svg>")
+    return "".join(s)
+
+
+def render_decision_table(rows, cols, width=1200):
+    """定性决策表：文字+形状四态，不把定性转成数值热力。"""
+    cw = (width - 300) / len(cols)
+    rh = 48
+    h = 80 + len(rows) * rh + 20
+    s = [svg_open(width, h), "<title>工作负载适配决策表</title>",
+         '<desc>定性判断，不转换成数值分数</desc>']
+    for j, c in enumerate(cols):
+        s.append(f'<text x="{300+j*cw+cw/2:.1f}" y="50" text-anchor="middle" fill="var(--sub)" font-size="13">{esc(c)}</text>')
+    shapes = {"较高": "▲", "条件适用": "◆", "较低": "▼", "未知": "?"}
+    for i, r in enumerate(rows):
+        y = 62 + i * rh
+        s.append(f'<text x="280" y="{y+rh*0.65:.1f}" text-anchor="end" fill="var(--ink)" font-size="14">{esc(r["task"])}</text>')
+        fit = r["fit"]
+        mark = shapes.get(fit, "?")
+        s.append(f'<text x="{300+cw/2:.1f}" y="{y+rh*0.65:.1f}" text-anchor="middle" '
+                 f'fill="var(--ink)" font-size="14" font-weight="600">{esc(mark)} {esc(fit)}</text>')
+        s.append(f'<text x="{300+cw*1.5:.1f}" y="{y+rh*0.65:.1f}" text-anchor="middle" '
+                 f'fill="var(--sub)" font-size="12">{esc(r["reason"])}</text>')
+        s.append(f'<line x1="40" y1="{y+rh-6}" x2="{width-40}" y2="{y+rh-6}" stroke="var(--grid)" stroke-width="1"/>')
+    s.append("</svg>")
+    return "".join(s)
+
+
+def render_relation(nodes, width=1200, height=280):
+    """产业关系框架：固定节点、固定线宽，边写关系文字；不编码金额/规模。"""
+    s = [svg_open(width, height), "<title>产业关系框架</title>",
+         '<desc>关系框架，非金额流向；节点与线宽均不编码规模</desc>']
+    n = len(nodes)
+    cw = (width - 80) / n
+    for i, node in enumerate(nodes):
+        x = 40 + i * cw
+        s.append(f'<rect x="{x:.1f}" y="90" width="{cw-30:.1f}" height="56" fill="var(--panel)" '
+                 f'stroke="var(--grid)" stroke-width="1"/>')
+        s.append(f'<text x="{x+(cw-30)/2:.1f}" y="124" text-anchor="middle" '
+                 f'fill="var(--ink)" font-size="14">{esc(node)}</text>')
+        if i < n - 1:
+            ax = x + cw - 30
+            s.append(f'<line x1="{ax:.1f}" y1="118" x2="{ax+26:.1f}" y2="118" '
+                     f'stroke="var(--sub)" stroke-width="1.5"/>')
+            s.append(f'<text x="{ax+13:.1f}" y="108" text-anchor="middle" fill="var(--sub)" font-size="10">待核验</text>')
+    s.append(f'<text x="40" y="220" fill="var(--sub)" font-size="12">'
+             f'关系框架，非金额流向；来源与合同证据待接入后标注</text>')
+    s.append("</svg>")
+    return "".join(s)
+
+
+def render_evidence_matrix(title, rows, width=1200):
+    """研究问题—证据矩阵：命题/所需指标/现有证据/缺口/判定条件，五列全宽表。"""
+    rh = 54
+    h = 90 + len(rows) * rh + 20
+    s = [svg_open(width, h), "<title>研究问题与证据矩阵</title>",
+         f'<desc>{esc(title)}</desc>']
+    s.append(f'<text x="40" y="46" fill="var(--ink)" font-size="16" font-weight="600">{esc(title)}</text>')
+    cols = [(40, 260, "待判断命题"), (300, 220, "所需指标"), (520, 230, "现有证据"),
+            (750, 200, "证据缺口"), (950, 210, "判定条件")]
+    for x, cw, label in cols:
+        s.append(f'<text x="{x}" y="76" fill="var(--sub)" font-size="12">{esc(label)}</text>')
+    s.append(f'<line x1="40" y1="84" x2="{width-40}" y2="84" stroke="var(--grid)" stroke-width="1"/>')
+    for i, r in enumerate(rows):
+        y = 88 + i * rh
+        for (x, cw, _), key in zip(cols, ["claim", "metric", "evidence", "gap", "condition"]):
+            val = r.get(key, "—")
+            # 简单折行：超长文本截断到约 18 字，完整内容放数据表
+            disp = val if len(val) <= 16 else val[:15] + "…"
+            s.append(f'<text x="{x}" y="{y+rh*0.6:.1f}" fill="var(--ink)" font-size="13">{esc(disp)}</text>')
+        s.append(f'<line x1="40" y1="{y+rh-5}" x2="{width-40}" y2="{y+rh-5}" stroke="var(--grid)" stroke-width="1"/>')
+    s.append("</svg>")
+    return "".join(s)
+
+
 # ---------------------------------------------------------------- 图表定义
 
 # 真数据图直接绑定 FACTS；占位图给出 schema 字段清单（来自 Kimi 方案）。
@@ -270,12 +419,12 @@ PART_TITLES = {
 
 # 每张图的真实英文标题与发现（非中文复制品）
 EN_TEXT = {
-    "01": ("National Compute Industry Map", "Compute concentrates in the eight national hubs and the eastern coast, with 55.9% in the east; hotspot cities must be tagged separately from national cluster cities."),
+    "01": ("Regional Compute Share & National Hubs", "In 2026-06 the east holds 55.9% of intelligent compute; hub layout and scale share are two separate readings, not one map."),
     "02": ("Eight Hubs, Ten Clusters", "East-Data-West-Compute launched 2022-02; eight hubs carry ten national clusters. Investment and rack figures use the 2024-06 basis."),
     "03": ("Provincial Intelligent Compute", "Only four regional aggregates exist; provincial figures cannot be split or estimated, and no inter-provincial ranking is valid."),
-    "04": ("Regional Compute Growth", "National intelligent compute rose from ~1,900 EFLOPS (2026-03) to 2,592 (2026-09); regional time series not yet connected."),
-    "05": ("Project Construction & Commissioning", "The SMM index sample covers 642 projects: 341 operational, 301 planned/under construction. It cannot be extrapolated to a national total."),
-    "06": ("Compute Demand Distribution", "Demand scale, industry mix and regional flows lack consistent data; only a demand matrix schema is defined for now."),
+    "04": ("National Compute Observation Points", "Four points use mixed bases (estimates and conversions); points only, no connecting line. The +146% YoY attaches to the 2026-09 point alone."),
+    "05": ("Projects: Built vs Planned", "In the sample: 341 operational / 1,317 EFLOPS vs 301 planned / 1,258 EFLOPS. Planned capacity is not yet usable supply."),
+    "06": ("Workload Migration Decision Table", "Training/batch inference/distillation/rendering fit well; real-time inference depends on network; autonomous driving and HFT do not. Qualitative, not numeric."),
     "07": ("Compute Industry Chain", "The chain is organised by generic stages; company lists, shares and supply relationships await verifiable evidence."),
     "08": ("Data Center Investors", "In the 63-project sample: 20 operators, 16 third-party IDC, 13 cloud builders. This is not a national investment share."),
     "09": ("Three Telcos' Compute Layout", "Comparing operators requires consistent sites, commissioning status and precision basis; no company figures are filled in."),
@@ -287,7 +436,7 @@ EN_TEXT = {
     "15": ("Intelligent Compute Center Cost", "Costs must separate civil, MEP and IT equipment; no per-watt cost or cost share is filled in."),
     "16": ("GPU Server Depreciation", "Depreciation depends on purchase price, method, life and residual value; no life or residual rate is assumed."),
     "17": ("Compute Leasing Returns", "Returns must be computed from rent, billable utilisation, power and opex cash flow; no sample yield is shown."),
-    "18": ("Rack Occupancy & Utilisation", "National 71.4% (2026-06) and hubs ~63% (2024-06) use different periods and scopes; they can only be disclosed separately."),
+    "18": ("Why Two Occupancy Figures Can't Be Compared", "Different time, different scope — not a like-for-like comparison. Utilisation remains undefined and is listed as pending."),
     "19": ("From Power to Token", "Seven conversion layers: energy → infrastructure → hardware → optimisation → model → distribution → application; no conversion rates marked."),
     "20": ("Model Token Production Cost", "Cost must bind hardware, precision, batch, I/O structure and latency target; no cost ranking is made."),
     "21": ("Domestic Compute Token Economics", "Economics requires throughput, energy, utilisation and software adaptation; no cost-performance score is filled in."),
@@ -298,18 +447,18 @@ EN_TEXT = {
 
 # 每张图：id, part, title, finding, viz, mode, source, date, status, warning
 CHARTS = [
-    ("01", 1, "全国算力产业地图", "算力集中在八大枢纽与东部沿海，55.9% 在东部；热点城市与国家队集群需分开标记", "geoMap+kpi", "real",
-     "国新办发布会、枢纽集群名单、城市档案", "全国 2026-06；城市 2026-05/08/12", "official/reported/derived", "非城市排行榜"),
+    ("01", 1, "区域算力份额与国家枢纽布局", "2026-06 东部占智算规模 55.9%；枢纽布局与规模份额是两套信息，须分别阅读", "bar+mapMatrix", "real",
+     "国新办发布会区域占比、国家枢纽集群名单、城市档案", "占比 2026-06；城市 2026-05/08/12", "official/reported", "点位不代表规模，非城市排行榜"),
     ("02", 2, "八大枢纽十大集群", "2022-02 启动东数西算，八大枢纽承载十大国家集群；投资与机架为 2024-06 口径", "mapMatrix+kpi", "real",
      "枢纽集群名单、八大枢纽投资事实底座", "投资/机架 2024-06；占比 2026-08", "official/reported", "多日期分卡，不合并"),
     ("03", 1, "各省智能算力规模", "只有四大区域汇总，不能拆分推算各省规模，更不能生成省际排名", "bar", "placeholder",
      "区域分布事实底座；省级来源待接入", "区域 2026-06；省级待接入", "placeholder", ""),
-    ("04", 1, "各地区算力增长趋势", "全国智算从 2026-03 约 1900 升至 2026-09 的 2592 EFLOPS；区域序列未接入", "line", "real",
-     "全国智算规模趋势、庆阳增长趋势", "逐点显示", "official/derived/unverified", "庆阳趋势精度待统一"),
-    ("05", 1, "算力项目建设与投运", "SMM 索引样本收录 642 个项目：已投运 341、在建拟建 301；不能外推为全国总量", "bar", "real",
-     "SMM 智算中心地图搜索索引汇总", "索引记录为准，完整统计日期待补", "sample", "642 项目未逐一核实"),
-    ("06", 1, "中国算力需求分布", "需求规模、行业构成与区域流向缺同口径数据，当前只定义需求矩阵", "heatgrid", "placeholder",
-     "待接入", "待接入", "placeholder", ""),
+    ("04", 1, "全国智算规模观测点", "四个观测点口径不一（含推算与换算），只列点不连线；9 月点同比 +146%", "observation", "real",
+     "工信部、国家数据局、国新办发布会", "2026-03/06/08/09", "official/derived", "8月由PFLOPS换算，方法与精度待核"),
+    ("05", 1, "算力项目建设与投运", "样本内已投运 341 个/1317 EFLOPS，在建拟建 301 个/1258 EFLOPS——建设计划尚不构成可用供给", "dual-panel", "real",
+     "SMM 智算中心地图搜索索引汇总", "索引记录为准，完整统计日期待补", "sample", "642 项目未逐一核实；比例待口径确认后计算"),
+    ("06", 1, "计算任务西迁适配决策表", "训练/离线推理/蒸馏/渲染适配度高，实时交互视网络，自动驾驶与高频交易低——定性判断不转数值", "decision-table", "real",
+     "工作负载西迁适配度（定性分析）", "定性判断，无统计日期", "reported", "定性四态，不转百分比或雷达分数"),
     ("07", 2, "中国算力产业链全景", "产业链按通用环节组织，企业名单、份额与供应关系待证据接入", "flow", "placeholder",
      "待接入", "待接入", "placeholder", ""),
     ("08", 2, "数据中心投资主体", "63 项目样本：运营商 20、第三方 IDC 16、云厂商 13；不是全国投资份额", "bar", "real",
@@ -332,8 +481,8 @@ CHARTS = [
      "待接入", "待接入", "placeholder", ""),
     ("17", 3, "算力租赁投资回报", "回报须由租金、可计费利用率、电费与运维现金流共同计算，当前不展示示例收益率", "flow", "placeholder",
      "待接入", "待接入", "placeholder", ""),
-    ("18", 3, "算力上架率与利用率", "全国 71.4%（2026-06）与八大枢纽约 63%（2024-06）统计时间范围不同，只能分别披露", "kpi", "real",
-     "全国上架率、八大枢纽投资事实底座", "全国 2026-06；枢纽 2024-06", "official/derived", "禁止直接横向比较"),
+    ("18", 3, "上架率：两项公开统计为何不能直接比较", "不同时间、不同范围，不构成同口径比较；利用率定义未定，单列待接入", "comparison-table", "real",
+     "全国上架率、八大枢纽投资事实底座", "全国 2026-06；枢纽 2024-06", "official/derived", "不画差值/优劣箭头；72万架推算底数为「超195万架」"),
     ("19", 4, "从电力到 Token 的产业链", "七层转化：能源→基建→硬件→优化→模型→分发→应用；当前不标转化率", "flow", "placeholder",
      "待接入", "待接入", "placeholder", ""),
     ("20", 4, "主流模型 Token 生产成本", "成本须绑定硬件、精度、批量、输入输出结构与延迟目标，当前不排名", "bar", "placeholder",
@@ -349,22 +498,49 @@ CHARTS = [
 ]
 
 
+# 证据矩阵行：来自 GPT-6-astra 评审 Q2 方案 A，展示"研究设计/证据覆盖"而非编造数值
+EVIDENCE_MATRIX = {
+    "03": ("省级智算规模：为什么不做省际排名", [
+        {"claim": "各省规模可比较", "metric": "同口径EFLOPS", "evidence": "仅四区域汇总", "gap": "省级数据/精度/日期", "condition": "拿到统一口径省级披露"},
+        {"claim": "区域推算可分配省份", "metric": "省级份额", "evidence": "四区域占比", "gap": "无分配依据", "condition": "禁止按占比均摊"}]),
+    "13": ("绿电与算力是否存在空间耦合", [
+        {"claim": "西部绿电支撑算力", "metric": "绿电比例/电价/PUE", "evidence": "枢纽区位优势定性", "gap": "省级绿电与能耗数据", "condition": "需同时间同空间单元"}]),
+    "14": ("区域电价对比的口径前提", [
+        {"claim": "西部电价更低", "metric": "到户电价元/kWh", "evidence": "无", "gap": "电压等级/计费组成", "condition": "分电压等级比较"}]),
+    "15": ("智算中心单瓦成本", [
+        {"claim": "每MW资本投入", "metric": "土建/机电/IT分项", "evidence": "无", "gap": "项目级capex", "condition": "需项目决算数据"}]),
+    "16": ("GPU服务器折旧假设", [
+        {"claim": "折旧曲线", "metric": "采购价/年限/残值", "evidence": "无", "gap": "财报折旧政策", "condition": "需上市公司披露"}]),
+    "17": ("算力租赁是否赚钱", [
+        {"claim": "租赁IRR", "metric": "租金/利用率/电费", "evidence": "无", "gap": "合同价与现金流", "condition": "需真实租赁合同"}]),
+    "20": ("Token生产成本能否比较", [
+        {"claim": "每百万Token成本", "metric": "硬件/精度/批量", "evidence": "无", "gap": "统一测算口径", "condition": "需绑定延迟目标"}]),
+    "21": ("国产算力Token经济性", [
+        {"claim": "性价比优势", "metric": "吞吐/能耗/适配", "evidence": "无", "gap": "同条件实测", "condition": "需第三方基准"}]),
+    "22": ("全球Token价格对比", [
+        {"claim": "中国价格更低", "metric": "输入/输出/缓存价", "evidence": "无", "gap": "币种/汇率/日期", "condition": "同币种同日比较"}]),
+    "24": ("商业机会的证据门槛", [
+        {"claim": "某环节有机会", "metric": "规模/利润/壁垒", "evidence": "无", "gap": "市场与财务证据", "condition": "需可核验来源"}]),
+}
+RELATION_NODES = {
+    "07": ["能源", "制冷", "芯片", "服务器", "数据中心", "云服务", "模型", "应用"],
+    "11": ["芯片设计", "制造", "封测", "整机", "互联", "软件栈", "框架适配"],
+    "12": ["英伟达生态", "昇腾生态", "芯片", "互联", "服务器", "软件栈"],
+    "19": ["电力", "数据中心", "加速芯片", "推理服务", "模型API", "Token服务"],
+    "23": ["源地枢纽", "模型服务", "网络链路", "合规", "目的地", "客户"],
+}
+
+
 def chart_svg(cid):
     """返回 (svg字符串, 数据表HTML行)。"""
     series = FACTS["national_intelligent_compute"]["series"]
     if cid == "01":
-        hubs = FACTS["east_data_west_compute_hubs"]["hubs"]
-        pts = [
-            {"x": 700, "y": 130, "label": "京津冀·张家口", "sub": "京津冀枢纽"},
-            {"x": 800, "y": 300, "label": "长三角·芜湖", "sub": "长三角枢纽"},
-            {"x": 720, "y": 400, "label": "粤港澳·韶关", "sub": "大湾区枢纽"},
-            {"x": 480, "y": 150, "label": "内蒙古·和林格尔", "sub": "内蒙古枢纽"},
-            {"x": 400, "y": 340, "label": "甘肃·庆阳", "sub": "甘肃枢纽"},
-            {"x": 340, "y": 250, "label": "宁夏·中卫", "sub": "宁夏枢纽"},
-            {"x": 430, "y": 440, "label": "成渝·天府/重庆", "sub": "成渝枢纽"},
-            {"x": 520, "y": 480, "label": "贵州·贵安", "sub": "贵州枢纽"},
-        ]
-        return render_schematic_map(pts), ""
+        # GPT评审：点位图不能证明东密西疏，改为区域份额条形 + 枢纽归属矩阵并置
+        regs = FACTS["regional_distribution"]["regions"]
+        rows = [{"label": r["name"], "value": r["pct"], "display": f"{r['pct']}%", "status": "reported"} for r in regs]
+        return render_bar(rows, maxval=60, note="左：全国智算区域份额 2026-06；枢纽布局见数据表，两者分别阅读"), "".join(
+            f"<tr><td>{esc(h['hub'])}</td><td>{esc('、'.join(h['clusters']))}</td><td>{esc(h['advantage'])}</td></tr>"
+            for h in FACTS["east_data_west_compute_hubs"]["hubs"])
     if cid == "02":
         hubs = FACTS["east_data_west_compute_hubs"]["hubs"]
         return render_matrix(hubs), "".join(
@@ -372,47 +548,47 @@ def chart_svg(cid):
             for h in hubs)
     if cid == "03":
         regs = FACTS["regional_distribution"]["regions"]
-        rows = [{"label": r["name"], "value": None, "status": "placeholder"} for r in regs]
-        return render_bar(rows, unit="EFLOPS", note="省级数据待接入；下方仅四大区域官方占比可参考"), "".join(
+        return render_evidence_matrix(*EVIDENCE_MATRIX["03"]), "".join(
             f"<tr><td>{esc(r['name'])}</td><td>{r['pct']}%</td><td>{r['eflops']} EFLOPS（derived）</td></tr>"
             for r in regs)
     if cid == "04":
-        pts = [{"date": p["date"], "value": p["value"], "display": ("≈" if p["status"]=="derived" else "")+str(p["value"]), "status": p["status"]} for p in series]
+        pts = [{"date": p["date"], "value": p["value"],
+                "display": ("≈" if p["status"] == "derived" else "") + str(p["value"]), "status": p["status"]} for p in series]
         tbl = "".join(
-            f"<tr><td>{esc(p['date'])}</td><td>{p['value']} EFLOPS</td><td>{esc(p['status'])}</td><td>{esc(p.get('source', p.get('note','')))}</td></tr>"
+            f"<tr><td>{esc(p['date'])}</td><td>{p['value']} EFLOPS</td><td>{esc(p['status'])}</td><td>{esc(p.get('note',''))}</td></tr>"
             for p in series)
-        return render_line(pts, note="同比 +146%（2026-09）；8 月底由 249 万 PFLOPS 换算，方法待核"), tbl
+        return render_observation(pts), tbl
     if cid == "05":
         smm = FACTS["smm_map"]
-        return render_bar([
-            {"label": "已投运项目（个）", "value": smm["operational"]["count"], "display": str(smm["operational"]["count"]), "status": "sample"},
-            {"label": "在建及拟建（个）", "value": smm["planned"]["count"], "display": str(smm["planned"]["count"]), "status": "sample"},
-        ], note="样本非全国统计，不与全国 2185 EFLOPS 作覆盖率比较"), ""
+        return render_dual_panel(
+            [{"label": "已投运", "value": smm["operational"]["count"], "display": str(smm["operational"]["count"]), "solid": True},
+             {"label": "在建拟建", "value": smm["planned"]["count"], "display": str(smm["planned"]["count"]), "solid": False}],
+            [{"label": "已投运", "value": smm["operational"]["eflops"], "display": str(smm["operational"]["eflops"]), "solid": True},
+             {"label": "在建拟建", "value": smm["planned"]["eflops"], "display": str(smm["planned"]["eflops"]), "solid": False}],
+            400, 1500, "项目数（个）", "算力规模（EFLOPS）"), ""
+    if cid == "06":
+        fit = FACTS["workload_migration_fit"]
+        rows = [{"task": w["task"], "fit": {"较高": "较高", "较低": "较低", "视网络情况而定": "条件适用"}.get(w["fit"], w["fit"]), "reason": w["reason"]} for w in fit]
+        return render_decision_table(rows, ["西迁适配", "原因"]), "".join(
+            f"<tr><td>{esc(w['task'])}</td><td>{esc(w['fit'])}</td><td>{esc(w['reason'])}</td></tr>" for w in fit)
     if cid == "08":
         seg = FACTS["investor_mix_sample"]["segments"]
         rows = [{"label": f"{s['name']}（{s['count']}）", "value": s["pct"], "display": f"{s['pct']}%", "status": "sample"} for s in seg]
         tbl = "".join(f"<tr><td>{esc(s['name'])}</td><td>{s['count']}</td><td>{s['pct']}%</td></tr>" for s in seg)
-        return render_bar(rows, maxval=40, note="n=63 样本，原始清单未取得；合计 99.9% 不归一化"), tbl
+        return render_bar(rows, maxval=40, note="63 个项目样本的「数量」构成，非投资金额份额，合计 99.9% 不归一化"), tbl
     if cid == "18":
-        u = FACTS["utilization"]
-        h = FACTS["hub_investment_2024"]
-        cards = [
-            {"label": "全国算力设施上架率", "display": u["national_rack_occupancy"]["value"], "unit": "%", "date": "2026-06", "status": "official"},
-            {"label": "八大枢纽上架率", "display": h["occupancy_pct"], "unit": "%", "date": "2024-06", "status": "official"},
-            {"label": "八大枢纽机架规模", "display": "超"+str(h["racks_wan"]), "unit": "万架", "date": "2024-06", "status": "official"},
-            {"label": "推算未上架", "display": "约"+str(h["unoccupied_racks_wan"]["value"]), "unit": "万架", "date": "195×37%", "status": "derived"},
-        ]
-        return render_kpi(cards), ""
-    # 占位图
+        return render_comparison_table([
+            {"obj": "全国算力设施", "date": "2026-06", "value": "71.4%", "limit": "统计范围与下行不同"},
+            {"obj": "八大枢纽", "date": "2024-06", "value": "约63%", "limit": "不能判断枢纽落后或全国改善"},
+        ], "不同时间、不同范围，不构成同口径比较"), ""
+    # 占位图按 A/B/C 三类渲染，不再千篇一律
+    if cid in EVIDENCE_MATRIX:
+        title, rows = EVIDENCE_MATRIX[cid]
+        return render_evidence_matrix(title, rows), ""
+    if cid in RELATION_NODES:
+        return render_relation(RELATION_NODES[cid]), ""
     cols = PLACEHOLDER_SCHEMAS.get(cid, ["字段1", "字段2", "字段3"])
-    if cid in ("07", "11", "12", "17", "19", "23"):
-        return render_flow(cols[:6]), ""
-    if cid in ("06", "21", "24"):
-        return render_heatgrid(["行 A", "行 B", "行 C"], cols[:4]), ""
-    if cid in ("09",):
-        return render_matrix([{"hub": "运营商 A", "clusters": ["枢纽 1", "枢纽 2"], "advantage": "待接入"},
-                              {"hub": "运营商 B", "clusters": ["枢纽 3"], "advantage": "待接入"}]), ""
-    return render_bar([{"label": c, "value": None, "status": "placeholder"} for c in cols[:5]]), ""
+    return render_heatgrid(["维度 A", "维度 B", "维度 C"], cols[:4]), ""
 
 
 # ---------------------------------------------------------------- HTML 拼装
