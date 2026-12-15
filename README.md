@@ -35,7 +35,12 @@ china-compute-atlas/
 ## v3 修订（真地图 + 概念视觉）
 
 - **01 换真中国地图**：用阿里云 DataV 合规省级行政边界（含台湾省、港澳、海南），Mercator 投影转内联 SVG，叠加十大国家集群（实心）与产业热点（空心菱形）。生成脚本 `scripts/make_china_svg.py`，数据 `data/china_svg.json`。
-- **两张概念视觉 PNG**：`charts/东数西算概念图.png`、`charts/Token出海概念图.png`，base64 内嵌进单文件，caption 明确标注"概念视觉，非数据图"，不作为数据证据。
+- **五张概念视觉 PNG**（均 base64 内嵌进单文件，caption 标注"概念视觉，非数据图"，不作为数据证据）：
+  - `charts/东数西算概念图.png` — 西部绿电到东部算力
+  - `charts/Token出海概念图.png` — 算力到全球服务
+  - `charts/电力到Token概念图.png` — 七层转化链
+  - `charts/双算力生态概念图.png` — 国产与英伟达供应链结构对照
+  - `charts/智算中心剖面概念图.png` — 机柜、液冷、供配电与绿电
 - 说明：本机无 GPT-6.3，且 Codex/GPT 为纯文本模型无法出 PNG；概念图由本机图像生成工具产出。
 
 ## v2 修订（GPT-6-astra 评审后）

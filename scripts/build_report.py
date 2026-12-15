@@ -686,7 +686,7 @@ JS = """
     kicker:'SERAGPU RESEARCH · 中国算力产业地图',
     title:'从东数西算到 Token 出海',
     deck:'一套可核验、可追溯、可复用的中国算力产业数据库。每个数字带来源、统计时间与核验状态；推算值与官方值分离；无数据的图只给结构，绝不编造。',
-    visualIntro:'概念视觉 · 东数西算与 Token 出海（生成式信息艺术，非数据图，不含可核验数字）',
+    visualIntro:'概念视觉 · 东数西算、Token 出海与产业链（生成式信息艺术，非数据图，不含可核验数字）',
     part1:'第一部分 · 中国算力地理布局',part2:'第二部分 · 算力产业链与企业格局',
     part3:'第三部分 · 能源、成本与投资',part4:'第四部分 · Token 经济与商业化',
     k1:'全国智能算力',k2:'设施上架率',k3:'万卡以上设施',k4:'枢纽智算占比',
@@ -697,7 +697,7 @@ JS = """
     kicker:'SERAGPU RESEARCH · CHINA COMPUTE ATLAS',
     title:'From East-Data-West-Compute to Token Export',
     deck:'A verifiable, traceable, reusable database of China\\'s compute industry. Every figure carries source, date and verification status; estimates are separated from official values; charts without data show structure only, never invented numbers.',
-    visualIntro:'Concept Art · East-Data-West-Compute & Token Export (generative info-art, not data charts, no verifiable figures)',
+    visualIntro:'Concept Art · Compute Industry (generative info-art, not data charts, no verifiable figures)',
     part1:'Part I · Geographic Layout',part2:'Part II · Industry Chain & Players',
     part3:'Part III · Energy, Cost & Investment',part4:'Part IV · Token Economy',
     k1:'National Intelligent Compute',k2:'Facility Occupancy',k3:'10k-Card Facilities',k4:'Hub Compute Share',
@@ -769,14 +769,32 @@ def build_html():
         p = ROOT / "charts" / name
         return "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode("ascii") if p.exists() else ""
 
-    east, token = b64png("东数西算概念图.png"), b64png("Token出海概念图.png")
-    if east and token:
+    # 概念视觉清单：(文件名, 中文caption, 英文caption)
+    CONCEPT_IMAGES = [
+        ("东数西算概念图.png",
+         "东数西算 · 西部绿电到东部算力（概念视觉，非数据图）",
+         "East Data West Compute · western green power to eastern compute (concept art, not a data chart)"),
+        ("Token出海概念图.png",
+         "Token 出海 · 算力到全球服务（概念视觉，非数据图）",
+         "Token Export · compute to global services (concept art, not a data chart)"),
+        ("电力到Token概念图.png",
+         "从电力到 Token · 七层转化链（概念视觉，非数据图）",
+         "From Power to Token · seven-stage value chain (concept art, not a data chart)"),
+        ("双算力生态概念图.png",
+         "双算力生态 · 国产与英伟达供应链结构对照（概念视觉，非数据图）",
+         "Two Compute Ecosystems · domestic vs global supply structure (concept art, not a data chart)"),
+        ("智算中心剖面概念图.png",
+         "智算中心剖面 · 机柜、液冷、供配电与绿电（概念视觉，非数据图）",
+         "Inside an AI Compute Center · racks, liquid cooling, power and green energy (concept art, not a data chart)"),
+    ]
+    available = [(n, zh_cap, en_cap, b64png(n)) for n, zh_cap, en_cap in CONCEPT_IMAGES]
+    available = [x for x in available if x[3]]
+    if available:
         parts.append('<div class="part" data-i="visualIntro"></div>')
         parts.append('<div class="concepts">')
-        parts.append(f'<figure><img src="{east}" alt="东数西算概念图"/>'
-                     f'<figcaption data-i18n="{i18n("东数西算 · 西部绿电到东部算力（概念视觉，非数据图）", "East Data West Compute · western green power to eastern compute (concept art, not a data chart)")}"></figcaption></figure>')
-        parts.append(f'<figure><img src="{token}" alt="Token出海概念图"/>'
-                     f'<figcaption data-i18n="{i18n("Token 出海 · 算力到全球服务（概念视觉，非数据图）", "Token Export · compute to global services (concept art, not a data chart)")}"></figcaption></figure>')
+        for name, zh_cap, en_cap, b64 in available:
+            parts.append(f'<figure><img src="{b64}" alt="{esc(name)}"/>'
+                         f'<figcaption data-i18n="{i18n(zh_cap, en_cap)}"></figcaption></figure>')
         parts.append('</div>')
 
     cur_part = None
