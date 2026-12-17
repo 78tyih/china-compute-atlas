@@ -54,24 +54,37 @@ def ensure_folder():
 
 
 def collect_files():
+    """只交付图内零文字的资产：10 张概念动效 + 1 张图示化动态验收总览。"""
     mdir = ROOT / "charts/motion"
     files = []
     concept = json.loads((mdir / "manifest.json").read_text(encoding="utf-8"))
     for x in concept:
-        files.append((mdir / Path(x["out"]).name, f"概念动效 {x['id']} · {x['out'].split('/')[-1].split('-',1)[-1].removesuffix('.gif')}（6秒）", "蓝色光路 · 移动光斑+持久尾迹"))
-    chart = json.loads((mdir / "chart-manifest.json").read_text(encoding="utf-8"))
-    for x in chart:
-        files.append((mdir / Path(x["out"]).name, f"图表动效 {x['id']} · {x['title']}（6秒）", "揭示/通电 · 白纸逐段绘出完整图表"))
-    extras = [
-        ("流程与提示词.gif", "工作流与提示词 · 6秒动效", "流程示意 · 蓝色箭头通电"),
-        ("动态验收-概念图.gif", "动态验收总览 · 10 张概念动效同步播放", "验收图 · 10 格同步 6 秒"),
-        ("动态验收-数据图表.gif", "动态验收总览 · 24 张图表动效同步播放", "验收图 · 24 格同步 6 秒"),
-        ("contact-sheet.png", "静态联系表 · 概念动效首中尾帧", "验收参考 · 非动图"),
-        ("chart-contact-sheet.png", "静态联系表 · 图表动效首中尾帧", "验收参考 · 非动图"),
-    ]
-    for name, caption, note in extras:
-        files.append((mdir / name, caption, note))
+        files.append((mdir / Path(x["out"]).name,
+                      f"概念动效 {x['id']} · {x['out'].split('/')[-1].split('-',1)[-1].removesuffix('.gif')}（6秒）",
+                      "零文字图示 · 通电波 + 960px 移动扫描头"))
+    files.append((mdir / "动态验收-概念图.gif",
+                  "动态验收总览 · 10 张概念动效同步播放",
+                  "零文字图示 · 10 格同步 6 秒"))
     return [(p, n, note) for p, n, note in files if p.exists()]
+
+
+def reset_folder(folder_id):
+    """把文件夹内现有条目移入 Eagle 回收站（可恢复），并写审计清单。"""
+    r = req("GET", f"/api/item/list?limit=1000&folders={folder_id}")
+    items = r.get("data", [])
+    audit = ROOT / "charts/motion/eagle-retired.json"
+    audit.write_text(json.dumps({"folder": FOLDER_NAME, "folder_id": folder_id,
+                                 "retired_count": len(items),
+                                 "items": [{"id": x.get("id"), "name": x.get("name"),
+                                            "ext": x.get("ext")} for x in items]},
+                                ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    ids = [x["id"] for x in items if x.get("id")]
+    for i in range(0, len(ids), 20):
+        req("POST", "/api/item/moveToTrash", {"itemIds": ids[i:i + 20]})
+        time.sleep(0.4)
+    left = req("GET", f"/api/item/list?limit=1000&folders={folder_id}").get("data", [])
+    print(f"已移入回收站 {len(ids)} 项，文件夹剩余 {len(left)} 项；审计 {audit.relative_to(ROOT)}")
+    return len(left) == 0
 
 
 def attach(item_id, folder_id):
@@ -89,6 +102,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--reset", action="store_true",
+                    help="先清空验收集合（移入 Eagle 回收站）再全量重导")
     a = ap.parse_args()
 
     lib = req("GET", "/api/library/info")["data"]["library"]
@@ -97,7 +112,7 @@ def main():
     # 幂等：已成功导入的文件不再重复写入（Eagle 重复导入会造孤儿项）
     out = ROOT / "charts/motion/eagle-import-result.json"
     prior = []
-    if out.exists():
+    if out.exists() and not a.reset:
         try:
             prior = [x for x in json.loads(out.read_text(encoding="utf-8")).get("items", [])
                      if x.get("ok")]
@@ -115,6 +130,8 @@ def main():
 
     fid = ensure_folder()
     print(f"目标文件夹: {FOLDER_NAME} ({fid})")
+    if a.reset and not reset_folder(fid):
+        raise SystemExit("文件夹清空失败，停止导入")
     results = []
     for i, (p, name, note) in enumerate(files, 1):
         ann = f"{note}\n规格：6.0 秒 / 90 帧 / 15fps / 单次播放不循环\n来源：china-compute-atlas · {p.name}"

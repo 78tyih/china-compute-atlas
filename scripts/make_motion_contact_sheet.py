@@ -47,6 +47,8 @@ def main():
     ap.add_argument("--cell-w", type=int, default=240)
     ap.add_argument("--cell-h", type=int, default=155)
     ap.add_argument("--title", default="动效同步验收")
+    ap.add_argument("--no-text", action="store_true",
+                    help="图内零文字：去掉标题栏、编号与说明，只保留图示化网格")
     ap.add_argument("--fps", type=int, default=15)
     ap.add_argument("--sec", type=float, default=6.0)
     a = ap.parse_args()
@@ -59,9 +61,9 @@ def main():
 
     n_frames = int(a.fps * a.sec)
     rows = (len(items) + a.cols - 1) // a.cols
-    head_h = 58
+    head_h = 0 if a.no_text else 58
     W, H = a.cols * a.cell_w, head_h + rows * a.cell_h
-    label_h = 20
+    label_h = 0 if a.no_text else 20
     img_h = a.cell_h - label_h
 
     font_title = ImageFont.truetype(FONT, 20)
@@ -76,9 +78,10 @@ def main():
         for f in range(n_frames):
             sheet = Image.new("RGB", (W, H), "white")
             d = ImageDraw.Draw(sheet)
-            d.text((16, 16), a.title, font=font_title, fill=INK)
-            d.text((W - 210, 22), f"6s · single play · {len(items)} items", font=font_label, fill=SUB)
-            d.line([(16, head_h - 8), (W - 16, head_h - 8)], fill=GRID, width=1)
+            if not a.no_text:
+                d.text((16, 16), a.title, font=font_title, fill=INK)
+                d.text((W - 210, 22), f"6s · single play · {len(items)} items", font=font_label, fill=SUB)
+                d.line([(16, head_h - 8), (W - 16, head_h - 8)], fill=GRID, width=1)
             for k, (label, im) in enumerate(opened):
                 col, row = k % a.cols, k // a.cols
                 x0, y0 = col * a.cell_w, head_h + row * a.cell_h
@@ -88,7 +91,8 @@ def main():
                 fr = fit(fr, a.cell_w - 12, img_h - 6)
                 sheet.paste(fr, (x0 + (a.cell_w - fr.width) // 2,
                                  y0 + (img_h - fr.height) // 2))
-                d.text((x0 + 8, y0 + img_h + 1), label, font=font_label, fill=BLUE)
+                if not a.no_text:
+                    d.text((x0 + 8, y0 + img_h + 1), label, font=font_label, fill=BLUE)
             sheet.save(td / f"f_{f:04d}.png")
 
         subprocess.run([

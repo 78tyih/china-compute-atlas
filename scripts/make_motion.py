@@ -3,11 +3,13 @@
 """
 make_motion.py — 代码驱动动效：让蓝色光点沿概念图的蓝色数据流跑动。
 
-原理：静态 PNG 线稿完全不动；只在蓝色像素上叠加两层效果：
-1) 一个高斯光斑从左向右运行；2) 光斑经过处留下短暂但可见的蓝色尾迹。
-- 零漂移 / 零乱码 / 零新增物件（只改已有蓝色像素的亮度）
+原理：静态 PNG 线稿完全不动，叠加两个明确动作：
+1) 通电波：蓝色光路从左到右逐段由原蓝变为高饱和深蓝，波过后保持通电状态；
+2) 移动扫描头：一条 3px 细蓝竖线全宽扫过 960px，6 秒内走完，末帧撤掉。
+- 零文字 / 零漂移 / 零乱码；线稿坐标与内容完全不变
+- 只用既有蓝色系（#4F8CFF 扫描头、深蓝通电态），不引入第三种颜色
 - 6 秒单次不循环（GIF 不写 loop 扩展）
-- 结尾与开头明显不同（蓝色流线被逐段点亮并保留尾迹）
+- 动作可见度比"只微调蓝像素亮度"高一个量级：扫描头每帧位移约 11px
 
 用法：
   python3 scripts/make_motion.py <src.png> <out.gif> [--width 960] [--fps 15] [--sec 6]
@@ -34,7 +36,10 @@ def blue_mask(arr):
     return np.where(m, strength, 0).astype(np.float32)
 
 
-def make_motion(src, out, width=960, fps=15, sec=6.0, target=(28, 88, 228)):
+HEAD_BLUE = np.array([79, 140, 255], dtype=np.float32)  # #4F8CFF，报告既有强调色
+
+
+def make_motion(src, out, width=960, fps=15, sec=6.0, target=(20, 70, 225)):
     im = Image.open(src).convert("RGB")
     h = round(width * im.height / im.width)
     im = im.resize((width, h), Image.LANCZOS)
@@ -54,16 +59,18 @@ def make_motion(src, out, width=960, fps=15, sec=6.0, target=(28, 88, 228)):
     frames = []
     for i in range(n_frames):
         t = i / (n_frames - 1)
-        head = xmin + (xmax - xmin) * t
+        # 扫描头走满全宽，位移 W px，动作不依赖蓝色像素密度
+        head = (W - 1) * t
         d = X - head
-        # 移动光斑：头窄尾宽，形成"彗尾"；只在蓝色像素上生效
-        sigma = np.where(d > 0, W * 0.090, W * 0.028)
-        pulse = np.exp(-((d / sigma) ** 2))
-        # 持久尾迹：光斑扫过之后，已有蓝色像素保持一段可见提亮
-        behind = np.clip((head - X) / (W * 0.16) + 1.0, 0, 1)
-        glow = mask * (0.45 * behind + 1.00 * pulse)
-        glow = np.clip(glow, 0, 1)[..., None]
-        new = arr + glow * (target - arr) * 0.95
+        wave = np.exp(-((d / (W * 0.055)) ** 2))
+        behind = np.clip((head - X) / (W * 0.10) + 1.0, 0, 1)
+        power = mask * np.clip(0.85 * behind + 0.60 * wave, 0, 1)
+        power = power[..., None]
+        new = arr + power * (target - arr) * 0.95
+        # 移动扫描头：明确的运动主体；末帧撤掉形成静止终态
+        if t < 0.98:
+            line = (np.exp(-((d / 1.6) ** 2)) * 0.90)[..., None]
+            new = new * (1 - line) + HEAD_BLUE * line
         frames.append(Image.fromarray(np.clip(new, 0, 255).astype(np.uint8)))
 
     out.parent.mkdir(parents=True, exist_ok=True)

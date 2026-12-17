@@ -689,7 +689,7 @@ JS = """
     title:'从东数西算到 Token 出海',
     deck:'一套可核验、可追溯、可复用的中国算力产业数据库。每个数字带来源、统计时间与核验状态；推算值与官方值分离；无数据的图只给结构，绝不编造。',
     visualIntro:'概念视觉 · 10 张 6 秒单次动效（生成式信息艺术，非数据图，不含可核验数字）',
-    workflowIntro:'工作流 · 从提示词到代码动效',
+    workflowIntro:'动效验收 · 10 格同步图示（图内零文字）',
     part1:'第一部分 · 中国算力地理布局',part2:'第二部分 · 算力产业链与企业格局',
     part3:'第三部分 · 能源、成本与投资',part4:'第四部分 · Token 经济与商业化',
     k1:'全国智能算力',k2:'设施上架率',k3:'万卡以上设施',k4:'枢纽智算占比',
@@ -701,7 +701,7 @@ JS = """
     title:'From East-Data-West-Compute to Token Export',
     deck:'A verifiable, traceable, reusable database of China\\'s compute industry. Every figure carries source, date and verification status; estimates are separated from official values; charts without data show structure only, never invented numbers.',
     visualIntro:'Concept Art · 10 six-second single-play motions (generative info-art, not data charts, no verifiable figures)',
-    workflowIntro:'Workflow · From prompt to code-driven motion',
+    workflowIntro:'Motion Acceptance · 10 synchronized cells (no text inside image)',
     part1:'Part I · Geographic Layout',part2:'Part II · Industry Chain & Players',
     part3:'Part III · Energy, Cost & Investment',part4:'Part IV · Token Economy',
     k1:'National Intelligent Compute',k2:'Facility Occupancy',k3:'10k-Card Facilities',k4:'Hub Compute Share',
@@ -819,13 +819,13 @@ def build_html():
                          f'<figcaption data-i18n="{i18n(zh_cap, en_cap)}"></figcaption></figure>')
         parts.append('</div>')
 
-    # 工作流与提示词：同一套代码动效，展示可复用流程
-    workflow = b64asset("charts/motion/流程与提示词.gif")
-    if workflow:
+    # 图示化动效验收：图内零文字，10 格同步播放
+    overview = b64asset("charts/motion/动态验收-概念图.gif")
+    if overview:
         parts.append('<div class="part" data-i="workflowIntro"></div>')
         parts.append('<div class="concepts"><figure>'
-                     f'<img src="{workflow}" alt="Workflow and prompt tokens"/>'
-                     f'<figcaption data-i18n="{i18n("工作流与提示词 · 从选题到 GIF 验收（流程示意，非数据图）", "Workflow & Prompt Tokens · from topic to GIF verification (process diagram, not a data chart)")}"></figcaption>'
+                     f'<img src="{overview}" alt="Ten synchronized concept motions"/>'
+                     f'<figcaption data-i18n="{i18n("10 张概念动效同步验收 · 6 秒单次播放（图示化，图内零文字）", "10 synchronized concept motions · 6s single play (diagram, no text inside image)")}"></figcaption>'
                      '</figure></div>')
 
     cur_part = None
@@ -846,10 +846,6 @@ def build_html():
                      f'<span class="badge">{esc(viz)}</span></div>')
         parts.append(f'<p class="finding" data-i18n="{i18n(finding, en_finding)}">{esc(finding)}</p>')
         parts.append(f'<div class="canvas">{svg}</div>')
-        motion_gif = b64asset(f"charts/motion/chart-{cid}.gif")
-        if motion_gif:
-            parts.append(f'<details class="motion"><summary data-i18n="{i18n("查看 6 秒动效（单次播放，不循环）", "View 6s motion (single play, no loop)")}">查看 6 秒动效（单次播放，不循环）</summary>'
-                         f'<img src="{motion_gif}" alt="{esc(title)} 6s motion"/></details>')
         parts.append(f'<div class="src"><span><b data-i="source">来源</b>：{esc(source)}</span>'
                      f'<span><b data-i="date">统计日期</b>：{esc(date)}</span>'
                      f'<span><b data-i="status">核验</b>：{esc(status)}</span>{warn_html}</div>')

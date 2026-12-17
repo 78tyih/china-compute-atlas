@@ -12,273 +12,77 @@
     {
       "file": "01-东数西算.gif",
       "name": "概念动效 01 · 东数西算（6秒）",
-      "eagle_item_id": "MXRID4Z5KSC0A",
+      "eagle_item_id": "MXRIR77686LCT",
       "folder_ok": true,
       "ok": true
     },
     {
       "file": "02-Token出海.gif",
       "name": "概念动效 02 · Token出海（6秒）",
-      "eagle_item_id": "MXRIDJ41L1ZS9",
+      "eagle_item_id": "MXRIR85BU82QS",
       "folder_ok": true,
       "ok": true
     },
     {
       "file": "03-电力到Token.gif",
       "name": "概念动效 03 · 电力到Token（6秒）",
-      "eagle_item_id": "MXRIDK238IRG8",
+      "eagle_item_id": "MXRIR93BCH8M0",
       "folder_ok": true,
       "ok": true
     },
     {
       "file": "04-双算力生态.gif",
       "name": "概念动效 04 · 双算力生态（6秒）",
-      "eagle_item_id": "MXRIDKZZJO64Z",
+      "eagle_item_id": "MXRIRA15TP33S",
       "folder_ok": true,
       "ok": true
     },
     {
       "file": "05-智算中心剖面.gif",
       "name": "概念动效 05 · 智算中心剖面（6秒）",
-      "eagle_item_id": "MXRIDLYBG8IZ6",
+      "eagle_item_id": "MXRIRAZ4ILGKD",
       "folder_ok": true,
       "ok": true
     },
     {
       "file": "06-绿电与算力.gif",
       "name": "概念动效 06 · 绿电与算力（6秒）",
-      "eagle_item_id": "MXRIDMWGKHYV6",
+      "eagle_item_id": "MXRIRBWZNDKEQ",
       "folder_ok": true,
       "ok": true
     },
     {
       "file": "07-GPU服务器资产.gif",
       "name": "概念动效 07 · GPU服务器资产（6秒）",
-      "eagle_item_id": "MXRIDNUIWVYSU",
+      "eagle_item_id": "MXRIRCVKZRABU",
       "folder_ok": true,
       "ok": true
     },
     {
       "file": "08-三大运营商算力.gif",
       "name": "概念动效 08 · 三大运营商算力（6秒）",
-      "eagle_item_id": "MXRIDOSGOEYKK",
+      "eagle_item_id": "MXRIRDTPYPSBZ",
       "folder_ok": true,
       "ok": true
     },
     {
       "file": "09-全球Token价格.gif",
       "name": "概念动效 09 · 全球Token价格（6秒）",
-      "eagle_item_id": "MXRIDPQI8H8AU",
+      "eagle_item_id": "MXRIRERMAFC2A",
       "folder_ok": true,
       "ok": true
     },
     {
       "file": "10-算力机会.gif",
       "name": "概念动效 10 · 算力机会（6秒）",
-      "eagle_item_id": "MXRIDQOHGGAXD",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-01.gif",
-      "name": "图表动效 01 · 中国算力枢纽分布图（6秒）",
-      "eagle_item_id": "MXRIDRMEF2O0G",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-02.gif",
-      "name": "图表动效 02 · 八大枢纽十大集群（6秒）",
-      "eagle_item_id": "MXRIDSKH346FZ",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-03.gif",
-      "name": "图表动效 03 · 各省智能算力规模（6秒）",
-      "eagle_item_id": "MXRIDTIMIVCU1",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-04.gif",
-      "name": "图表动效 04 · 全国智算规模观测点（6秒）",
-      "eagle_item_id": "MXRIDUGMUK9QC",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-05.gif",
-      "name": "图表动效 05 · 算力项目建设与投运（6秒）",
-      "eagle_item_id": "MXRIDVEOXSTV0",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-06.gif",
-      "name": "图表动效 06 · 计算任务西迁适配决策表（6秒）",
-      "eagle_item_id": "MXRIDWCNEMA75",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-07.gif",
-      "name": "图表动效 07 · 中国算力产业链全景（6秒）",
-      "eagle_item_id": "MXRIDXAKR0N3E",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-08.gif",
-      "name": "图表动效 08 · 数据中心投资主体（6秒）",
-      "eagle_item_id": "MXRIDY8OYAUW3",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-09.gif",
-      "name": "图表动效 09 · 三大运营商算力布局（6秒）",
-      "eagle_item_id": "MXRIDZ6SFSZDC",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-10.gif",
-      "name": "图表动效 10 · 第三方 IDC 企业地图（6秒）",
-      "eagle_item_id": "MXRIE04XLG3V8",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-11.gif",
-      "name": "图表动效 11 · 国产算力芯片生态（6秒）",
-      "eagle_item_id": "MXRIE130WD8QA",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-12.gif",
-      "name": "图表动效 12 · 英伟达与昇腾供应链（6秒）",
-      "eagle_item_id": "MXRIE214DZPKP",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-13.gif",
-      "name": "图表动效 13 · 中国绿电与算力地图（6秒）",
-      "eagle_item_id": "MXRIE2Z6TPVFX",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-14.gif",
-      "name": "图表动效 14 · 各区域工业电价对比（6秒）",
-      "eagle_item_id": "MXRIE3X2IMTBL",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-15.gif",
-      "name": "图表动效 15 · 智算中心建设成本（6秒）",
-      "eagle_item_id": "MXRIE4V9J0ZVU",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-16.gif",
-      "name": "图表动效 16 · GPU 服务器资产折旧（6秒）",
-      "eagle_item_id": "MXRIE5TIQEVZX",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-17.gif",
-      "name": "图表动效 17 · 算力租赁投资回报（6秒）",
-      "eagle_item_id": "MXRIE6RMRERW9",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-18.gif",
-      "name": "图表动效 18 · 上架率：两项公开统计为何不能直接比较（6秒）",
-      "eagle_item_id": "MXRIE7Q3UJ5D6",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-19.gif",
-      "name": "图表动效 19 · 从电力到 Token 的产业链（6秒）",
-      "eagle_item_id": "MXRIE8O90YEJB",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-20.gif",
-      "name": "图表动效 20 · 主流模型 Token 生产成本（6秒）",
-      "eagle_item_id": "MXRIE9M9E7Q9K",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-21.gif",
-      "name": "图表动效 21 · 国产算力 Token 经济性（6秒）",
-      "eagle_item_id": "MXRIEAKBI26ID",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-22.gif",
-      "name": "图表动效 22 · 全球 Token 服务价格（6秒）",
-      "eagle_item_id": "MXRIEBI86L4FK",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-23.gif",
-      "name": "图表动效 23 · 中国算力与 Token 出海（6秒）",
-      "eagle_item_id": "MXRIECGCNZA1A",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-24.gif",
-      "name": "图表动效 24 · 算力产业商业机会地图（6秒）",
-      "eagle_item_id": "MXRIEDEIJJTK0",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "流程与提示词.gif",
-      "name": "工作流与提示词 · 6秒动效",
-      "eagle_item_id": "MXRIEECRK9DXW",
+      "eagle_item_id": "MXRIRFPQYYT1O",
       "folder_ok": true,
       "ok": true
     },
     {
       "file": "动态验收-概念图.gif",
       "name": "动态验收总览 · 10 张概念动效同步播放",
-      "eagle_item_id": "MXRIEFAPAJLXC",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "动态验收-数据图表.gif",
-      "name": "动态验收总览 · 24 张图表动效同步播放",
-      "eagle_item_id": "MXRIEG8QA2ZCW",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "contact-sheet.png",
-      "name": "静态联系表 · 概念动效首中尾帧",
-      "eagle_item_id": "MXRIEH6XHN8GT",
-      "folder_ok": true,
-      "ok": true
-    },
-    {
-      "file": "chart-contact-sheet.png",
-      "name": "静态联系表 · 图表动效首中尾帧",
-      "eagle_item_id": "MXRIEI4ZA3USC",
+      "eagle_item_id": "MXRIRGNS4QW5I",
       "folder_ok": true,
       "ok": true
     }
