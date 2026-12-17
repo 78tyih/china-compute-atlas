@@ -34,6 +34,14 @@ china-compute-atlas/
 └── .gitignore
 ```
 
+## v3.4 修订（动态验收图 + Eagle 验收入口）
+
+- **问题**：静态联系表只能看首/中/尾帧，不能证明「图真的在动」；Eagle 偏好里 `alwaysPlayGIF=off`，网格里也看不出动画。
+- **补两张自己会动的总览**：`charts/motion/动态验收-概念图.gif`（10 格同步）、`动态验收-数据图表.gif`（24 格同步）。每格按源 GIF 的第 i 帧同步播放，仍是 90 帧 / 6.0 秒 / 无 loop；脚本 `scripts/make_motion_contact_sheet.py`。
+- **Minara**：`.miora` 画布已登记 11 个资产（含两张动态验收图）；`Minara.app` 已启动。该格式未注册 LaunchServices 文档类型，不能用 `open -a Minara <file>` 直接打开，需从 Minara 内载入画布。
+- **Eagle 验收入口**：「Sera 资源库」顶层文件夹 **「动态GIF · 中国算力产业地图 v3.3 验收」**，共 39 项（37 个 GIF + 2 张静态联系表）。`scripts/eagle_import_motion.py` 按 V2 add + V2 update 绑文件夹 + V1 读回校验三条实测结论实现，幂等可重跑；结果归档 `charts/motion/eagle-import-result.json`。
+- **在 Eagle 里看动画**：本机偏好「自动播放 GIF」为关，双击点开预览会播放；若想网格里直接动，需在 Eagle 偏好中打开。
+
 ## v3.3 修订（24 张数据图表也动起来）
 
 - **补齐报告里最后一批静态图**：24 张图表原本只有内联 SVG，现在每张都有 6 秒、单次播放、不循环的 GIF 版本，挂在对应图表下方折叠区。
