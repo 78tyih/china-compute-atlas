@@ -25,12 +25,23 @@ china-compute-atlas/
 │   ├── 02-national-landscape.md
 │   ├── 03-players-and-capital.md
 │   └── 04-token-economics.md
-├── charts/                # 24 张产业图表（数据驱动的 SVG）
-├── scripts/               # 图表生成脚本（换数据即可重画）
+├── charts/                # 24 张产业图表（SVG）+ 10 张概念图 PNG + 11 个 GIF
+│   └── motion/            # 代码驱动动效与验收记录
+├── scripts/               # 报告、地图、动效生成与验收脚本
 ├── reviews/               # 外部模型评审归档（brief 与原始答案）
 ├── site/                  # 单文件 HTML 报告（主交付物，可离线打开）
 └── .gitignore
 ```
+
+## v3.2 修订（10 张概念动效 + Skill）
+
+- **10 张概念图全部动化**：路线由 Sera 拍板为「代码驱动动效」，不用图生视频。`scripts/make_motion.py` 只提亮已有蓝色像素，线稿、文字、构图完全不动；移动光斑 + 持久尾迹让动作明显。
+- **统一规格**：960×549、90 帧、15fps、精确 6.0 秒、GIF 不写 loop 扩展。全部 10 张通过 `scripts/verify_motion.py`：帧数、时长、loop、帧间差异四项合格。
+- **工作流与提示词 GIF**：`charts/motion/流程与提示词.gif` 把选题 → 提示词 → ImageGen → 视觉验收 → 代码动效 → GIF 验收，以及提示词骨架与动效参数画成同一风格的动图。
+- **主报告**：`site/index.html` 改为内嵌 10 个 GIF + 工作流 GIF，仍为单文件离线打开；中英/日夜切换与 `?lang=&theme=` 参数保留。概念图 caption 明确标注「6秒单次动效，非数据图」。
+- **Skill**：整套流程固化到用户级 Skill `concept-art-motion`，含提示词模板、动效脚本、manifest 格式、验收脚本和独立工作流 GIF 生成器。
+
+新增 5 张概念图：`绿电与算力`、`GPU服务器资产`、`三大运营商算力`、`全球Token价格`、`算力机会`。至此概念视觉共 10 张，全部有对应 GIF。
 
 ## v3 修订（真地图 + 概念视觉）
 
@@ -76,9 +87,10 @@ china-compute-atlas/
 ## 如何更新
 
 1. 新数据先写入 `data/facts.json`，逐条标注 source / date / status。
-2. 修改后运行 `python3 scripts/build_charts.py` 重新生成 `charts/` 与 `site/index.html`。
-3. 更新 `content/` 中对应章节的论述，保持结论与事实底座一致。
-4. 大改前先看 `reviews/` 里的评审归档，必要时走外部评审流程。
+2. 修改后运行 `python3 scripts/build_report.py` 重新生成 `site/index.html`。
+3. 新增概念图后，追加到 `scripts/build_report.py` 的 `CONCEPT_IMAGES` 与 `charts/motion/manifest.json`，重跑 `make_motion.py --batch`、`verify_motion.py`、`build_report.py`。
+4. 更新 `content/` 中对应章节的论述，保持结论与事实底座一致。
+5. 大改前先看 `reviews/` 里的评审归档，必要时走外部评审流程。
 
 ## 数据来源
 

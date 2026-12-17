@@ -1,0 +1,12 @@
+[
+  {"id": "01", "src": "charts/东数西算概念图.png", "out": "charts/motion/01-东数西算.gif"},
+  {"id": "02", "src": "charts/Token出海概念图.png", "out": "charts/motion/02-Token出海.gif"},
+  {"id": "03", "src": "charts/电力到Token概念图.png", "out": "charts/motion/03-电力到Token.gif"},
+  {"id": "04", "src": "charts/双算力生态概念图.png", "out": "charts/motion/04-双算力生态.gif"},
+  {"id": "05", "src": "charts/智算中心剖面概念图.png", "out": "charts/motion/05-智算中心剖面.gif"},
+  {"id": "06", "src": "charts/绿电与算力概念图.png", "out": "charts/motion/06-绿电与算力.gif"},
+  {"id": "07", "src": "charts/GPU服务器资产概念图.png", "out": "charts/motion/07-GPU服务器资产.gif"},
+  {"id": "08", "src": "charts/三大运营商算力概念图.png", "out": "charts/motion/08-三大运营商算力.gif"},
+  {"id": "09", "src": "charts/全球Token价格概念图.png", "out": "charts/motion/09-全球Token价格.gif"},
+  {"id": "10", "src": "charts/算力机会图.png", "out": "charts/motion/10-算力机会.gif"}
+]

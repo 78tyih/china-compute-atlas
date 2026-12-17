@@ -11,6 +11,7 @@ __pycache__/
 # 临时与草稿
 tmp/
 draft/
+dist/
 
 # 大二进制与编译产物不入库
 *.zip
