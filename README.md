@@ -25,13 +25,23 @@ china-compute-atlas/
 │   ├── 02-national-landscape.md
 │   ├── 03-players-and-capital.md
 │   └── 04-token-economics.md
-├── charts/                # 24 张产业图表（SVG）+ 10 张概念图 PNG + 11 个 GIF
-│   └── motion/            # 代码驱动动效与验收记录
-├── scripts/               # 报告、地图、动效生成与验收脚本
+├── charts/                # 10 张概念图 PNG + 35 个 GIF + 24 张图表源帧
+│   ├── motion/            # 代码驱动动效、清单、联系表与验收记录
+│   └── chart-stills/      # SVG 经浏览器渲染的 PNG 源帧
+├── scripts/               # 报告、地图、渲染、动效生成与验收脚本
 ├── reviews/               # 外部模型评审归档（brief 与原始答案）
 ├── site/                  # 单文件 HTML 报告（主交付物，可离线打开）
 └── .gitignore
 ```
+
+## v3.3 修订（24 张数据图表也动起来）
+
+- **补齐报告里最后一批静态图**：24 张图表原本只有内联 SVG，现在每张都有 6 秒、单次播放、不循环的 GIF 版本，挂在对应图表下方折叠区。
+- **动效是「揭示/通电」，不是蓝色像素流**：`scripts/render_chart_svg.py` 用本机 headless Chrome 把 SVG 渲染成保持中文与 CSS 变量的 PNG 源帧；`scripts/make_chart_motion.py` 让白纸从左到右逐段绘出原图，头部一条细蓝扫描线，最后一帧去掉扫描线并定格完整图。
+- **零漂移保证**：不重画文字、不改数字、不新增物件，扫描线颜色沿用报告强调色 `#4F8CFF`；所有元素坐标来自原 SVG 渲染结果。
+- **规格与验收**：1200 宽（高度按各图真实比例）、90 帧、15fps、精确 6.0 秒、无 loop。24/24 通过 `scripts/verify_motion.py`，帧间变化像素最少 5526；`charts/motion/chart-contact-sheet.png` 为 24 行首/中/尾联系表。
+- **主报告**仍是单文件离线 HTML，内嵌 35 个 GIF（10 概念 + 1 工作流 + 24 图表），中英/日夜切换与 `?lang=&theme=` 参数保持可用。
+- **Skill 升级**：`concept-art-motion` 增加 Route B（SVG 图表揭示动效），含 `render_chart_svg.py`、`make_chart_motion.py`、`chart-motion.md` 与图表清单示例；两条动效路线在决策表里分开，不再混用。
 
 ## v3.2 修订（10 张概念动效 + Skill）
 
@@ -89,8 +99,9 @@ china-compute-atlas/
 1. 新数据先写入 `data/facts.json`，逐条标注 source / date / status。
 2. 修改后运行 `python3 scripts/build_report.py` 重新生成 `site/index.html`。
 3. 新增概念图后，追加到 `scripts/build_report.py` 的 `CONCEPT_IMAGES` 与 `charts/motion/manifest.json`，重跑 `make_motion.py --batch`、`verify_motion.py`、`build_report.py`。
-4. 更新 `content/` 中对应章节的论述，保持结论与事实底座一致。
-5. 大改前先看 `reviews/` 里的评审归档，必要时走外部评审流程。
+4. 数据图表改动后，依次重跑 `render_chart_svg.py --all`、`make_chart_motion.py --batch charts/motion/chart-manifest.json`、`verify_motion.py charts/motion/chart-manifest.json`、`build_report.py`。
+5. 更新 `content/` 中对应章节的论述，保持结论与事实底座一致。
+6. 大改前先看 `reviews/` 里的评审归档，必要时走外部评审流程。
 
 ## 数据来源
 

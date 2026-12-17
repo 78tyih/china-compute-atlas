@@ -1,0 +1,146 @@
+[
+  {
+    "id": "01",
+    "title": "中国算力枢纽分布图",
+    "src": "charts/chart-stills/chart-01.png",
+    "out": "charts/motion/chart-01.gif"
+  },
+  {
+    "id": "02",
+    "title": "八大枢纽十大集群",
+    "src": "charts/chart-stills/chart-02.png",
+    "out": "charts/motion/chart-02.gif"
+  },
+  {
+    "id": "03",
+    "title": "各省智能算力规模",
+    "src": "charts/chart-stills/chart-03.png",
+    "out": "charts/motion/chart-03.gif"
+  },
+  {
+    "id": "04",
+    "title": "全国智算规模观测点",
+    "src": "charts/chart-stills/chart-04.png",
+    "out": "charts/motion/chart-04.gif"
+  },
+  {
+    "id": "05",
+    "title": "算力项目建设与投运",
+    "src": "charts/chart-stills/chart-05.png",
+    "out": "charts/motion/chart-05.gif"
+  },
+  {
+    "id": "06",
+    "title": "计算任务西迁适配决策表",
+    "src": "charts/chart-stills/chart-06.png",
+    "out": "charts/motion/chart-06.gif"
+  },
+  {
+    "id": "07",
+    "title": "中国算力产业链全景",
+    "src": "charts/chart-stills/chart-07.png",
+    "out": "charts/motion/chart-07.gif"
+  },
+  {
+    "id": "08",
+    "title": "数据中心投资主体",
+    "src": "charts/chart-stills/chart-08.png",
+    "out": "charts/motion/chart-08.gif"
+  },
+  {
+    "id": "09",
+    "title": "三大运营商算力布局",
+    "src": "charts/chart-stills/chart-09.png",
+    "out": "charts/motion/chart-09.gif"
+  },
+  {
+    "id": "10",
+    "title": "第三方 IDC 企业地图",
+    "src": "charts/chart-stills/chart-10.png",
+    "out": "charts/motion/chart-10.gif"
+  },
+  {
+    "id": "11",
+    "title": "国产算力芯片生态",
+    "src": "charts/chart-stills/chart-11.png",
+    "out": "charts/motion/chart-11.gif"
+  },
+  {
+    "id": "12",
+    "title": "英伟达与昇腾供应链",
+    "src": "charts/chart-stills/chart-12.png",
+    "out": "charts/motion/chart-12.gif"
+  },
+  {
+    "id": "13",
+    "title": "中国绿电与算力地图",
+    "src": "charts/chart-stills/chart-13.png",
+    "out": "charts/motion/chart-13.gif"
+  },
+  {
+    "id": "14",
+    "title": "各区域工业电价对比",
+    "src": "charts/chart-stills/chart-14.png",
+    "out": "charts/motion/chart-14.gif"
+  },
+  {
+    "id": "15",
+    "title": "智算中心建设成本",
+    "src": "charts/chart-stills/chart-15.png",
+    "out": "charts/motion/chart-15.gif"
+  },
+  {
+    "id": "16",
+    "title": "GPU 服务器资产折旧",
+    "src": "charts/chart-stills/chart-16.png",
+    "out": "charts/motion/chart-16.gif"
+  },
+  {
+    "id": "17",
+    "title": "算力租赁投资回报",
+    "src": "charts/chart-stills/chart-17.png",
+    "out": "charts/motion/chart-17.gif"
+  },
+  {
+    "id": "18",
+    "title": "上架率：两项公开统计为何不能直接比较",
+    "src": "charts/chart-stills/chart-18.png",
+    "out": "charts/motion/chart-18.gif"
+  },
+  {
+    "id": "19",
+    "title": "从电力到 Token 的产业链",
+    "src": "charts/chart-stills/chart-19.png",
+    "out": "charts/motion/chart-19.gif"
+  },
+  {
+    "id": "20",
+    "title": "主流模型 Token 生产成本",
+    "src": "charts/chart-stills/chart-20.png",
+    "out": "charts/motion/chart-20.gif"
+  },
+  {
+    "id": "21",
+    "title": "国产算力 Token 经济性",
+    "src": "charts/chart-stills/chart-21.png",
+    "out": "charts/motion/chart-21.gif"
+  },
+  {
+    "id": "22",
+    "title": "全球 Token 服务价格",
+    "src": "charts/chart-stills/chart-22.png",
+    "out": "charts/motion/chart-22.gif"
+  },
+  {
+    "id": "23",
+    "title": "中国算力与 Token 出海",
+    "src": "charts/chart-stills/chart-23.png",
+    "out": "charts/motion/chart-23.gif"
+  },
+  {
+    "id": "24",
+    "title": "算力产业商业机会地图",
+    "src": "charts/chart-stills/chart-24.png",
+    "out": "charts/motion/chart-24.gif"
+  }
+]

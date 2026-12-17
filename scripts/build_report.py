@@ -676,6 +676,8 @@ th{background:var(--panel);color:var(--ink);font-weight:600}
 .concepts figure{margin:0}
 .concepts img{width:100%;height:auto;display:block;border:1px solid var(--grid)}
 .concepts figcaption{font-size:13px;color:var(--sub);margin-top:10px}
+.motion{margin-top:14px;font-size:13px;color:var(--sub)}
+.motion img{width:100%;height:auto;display:block;border:1px solid var(--grid);margin-top:10px}
 .foot{margin-top:72px;padding-top:24px;border-top:1px solid var(--grid);font-size:12px;color:var(--sub)}
 @media(max-width:720px){.wrap{padding:32px 18px 80px}h1{font-size:30px}.kpis{grid-template-columns:repeat(2,1fr)}.chart{padding:20px 16px}}
 """
@@ -844,6 +846,10 @@ def build_html():
                      f'<span class="badge">{esc(viz)}</span></div>')
         parts.append(f'<p class="finding" data-i18n="{i18n(finding, en_finding)}">{esc(finding)}</p>')
         parts.append(f'<div class="canvas">{svg}</div>')
+        motion_gif = b64asset(f"charts/motion/chart-{cid}.gif")
+        if motion_gif:
+            parts.append(f'<details class="motion"><summary data-i18n="{i18n("查看 6 秒动效（单次播放，不循环）", "View 6s motion (single play, no loop)")}">查看 6 秒动效（单次播放，不循环）</summary>'
+                         f'<img src="{motion_gif}" alt="{esc(title)} 6s motion"/></details>')
         parts.append(f'<div class="src"><span><b data-i="source">来源</b>：{esc(source)}</span>'
                      f'<span><b data-i="date">统计日期</b>：{esc(date)}</span>'
                      f'<span><b data-i="status">核验</b>：{esc(status)}</span>{warn_html}</div>')
