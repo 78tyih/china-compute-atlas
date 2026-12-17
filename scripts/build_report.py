@@ -688,8 +688,8 @@ JS = """
     kicker:'SERAGPU RESEARCH · 中国算力产业地图',
     title:'从东数西算到 Token 出海',
     deck:'一套可核验、可追溯、可复用的中国算力产业数据库。每个数字带来源、统计时间与核验状态；推算值与官方值分离；无数据的图只给结构，绝不编造。',
-    visualIntro:'概念视觉 · 10 张 6 秒单次动效（生成式信息艺术，非数据图，不含可核验数字）',
-    workflowIntro:'动效验收 · 10 格同步图示（图内零文字）',
+    visualIntro:'概念视觉 · 10 张 6 秒单次动效，逐图独立动作（10 种几何互不重复；生成式信息艺术，非数据图，不含可核验数字）',
+    workflowIntro:'动效验收 · 10 格同步图示（10 套独立动作；变化热力图两两相关最高 0.494；图内零文字）',
     part1:'第一部分 · 中国算力地理布局',part2:'第二部分 · 算力产业链与企业格局',
     part3:'第三部分 · 能源、成本与投资',part4:'第四部分 · Token 经济与商业化',
     k1:'全国智能算力',k2:'设施上架率',k3:'万卡以上设施',k4:'枢纽智算占比',
@@ -700,8 +700,8 @@ JS = """
     kicker:'SERAGPU RESEARCH · CHINA COMPUTE ATLAS',
     title:'From East-Data-West-Compute to Token Export',
     deck:'A verifiable, traceable, reusable database of China\\'s compute industry. Every figure carries source, date and verification status; estimates are separated from official values; charts without data show structure only, never invented numbers.',
-    visualIntro:'Concept Art · 10 six-second single-play motions (generative info-art, not data charts, no verifiable figures)',
-    workflowIntro:'Motion Acceptance · 10 synchronized cells (no text inside image)',
+    visualIntro:'Concept Art · 10 six-second single-play motions, one unique motion recipe per image (10 distinct geometries; generative info-art, not data charts, no verifiable figures)',
+    workflowIntro:'Motion Acceptance · 10 synchronized cells (10 independent recipes; max pairwise heatmap correlation 0.494; no text inside image)',
     part1:'Part I · Geographic Layout',part2:'Part II · Industry Chain & Players',
     part3:'Part III · Energy, Cost & Investment',part4:'Part IV · Token Economy',
     k1:'National Intelligent Compute',k2:'Facility Occupancy',k3:'10k-Card Facilities',k4:'Hub Compute Share',
@@ -811,12 +811,19 @@ def build_html():
     ]
     available = [(n, zh_cap, en_cap, b64asset(n)) for n, zh_cap, en_cap in CONCEPT_IMAGES]
     available = [x for x in available if x[3]]
+    # 每张图标出自己的 recipe，证明不是同一套模板套十张图
+    rp = ROOT / "charts/motion/motion-recipes.json"
+    recipe_by_out = ({r["out"]: r["recipe"] for r in json.loads(rp.read_text(encoding="utf-8"))}
+                     if rp.exists() else {})
     if available:
         parts.append('<div class="part" data-i="visualIntro"></div>')
         parts.append('<div class="concepts">')
         for name, zh_cap, en_cap, b64 in available:
+            rid = recipe_by_out.get(name, "")
+            zh = zh_cap + (f" · 独立动作 {rid}" if rid else "")
+            en = en_cap + (f" · unique motion: {rid}" if rid else "")
             parts.append(f'<figure><img src="{b64}" alt="{esc(Path(name).stem)}"/>'
-                         f'<figcaption data-i18n="{i18n(zh_cap, en_cap)}"></figcaption></figure>')
+                         f'<figcaption data-i18n="{i18n(zh, en)}"></figcaption></figure>')
         parts.append('</div>')
 
     # 图示化动效验收：图内零文字，10 格同步播放

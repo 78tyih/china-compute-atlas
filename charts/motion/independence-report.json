@@ -1,0 +1,408 @@
+{
+  "thresholds": {
+    "cumulative_mean": 0.8,
+    "max_frame_diff": 0.08,
+    "motion_spread": 0.02,
+    "fl": 0.009,
+    "corr": 0.9
+  },
+  "baseline_note": "mean_frame_diff_ref 仅作参考；v3.5 全宽扫描线基线 0.845-0.883，v3.6 取消统一模板后改用累积幅度/瞬时峰值/变化范围三项判据",
+  "items": [
+    {
+      "id": "01",
+      "recipe": "west-east-flow",
+      "engine": "lane_particles",
+      "file": "charts/motion/01-东数西算.gif",
+      "frames": 90,
+      "mean_frame_diff_ref": 0.495,
+      "cumulative_mean": 3.918,
+      "max_frame_diff": 0.914,
+      "motion_spread": 0.3867,
+      "first_last_ratio": 0.1257,
+      "heatmap_raw_sum": 853.0,
+      "loop": null,
+      "bytes": 1836283,
+      "ok": true
+    },
+    {
+      "id": "02",
+      "recipe": "arc-relay",
+      "engine": "bezier_relay",
+      "file": "charts/motion/02-Token出海.gif",
+      "frames": 90,
+      "mean_frame_diff_ref": 0.205,
+      "cumulative_mean": 1.254,
+      "max_frame_diff": 0.415,
+      "motion_spread": 0.1214,
+      "first_last_ratio": 0.0497,
+      "heatmap_raw_sum": 389.0,
+      "loop": null,
+      "bytes": 799132,
+      "ok": true
+    },
+    {
+      "id": "03",
+      "recipe": "stage-relay",
+      "engine": "segment_relay",
+      "file": "charts/motion/03-电力到Token.gif",
+      "frames": 90,
+      "mean_frame_diff_ref": 0.04,
+      "cumulative_mean": 1.918,
+      "max_frame_diff": 0.159,
+      "motion_spread": 0.0792,
+      "first_last_ratio": 0.079,
+      "heatmap_raw_sum": 19.0,
+      "loop": null,
+      "bytes": 462272,
+      "ok": true
+    },
+    {
+      "id": "04",
+      "recipe": "radial-burst",
+      "engine": "radial_wave",
+      "file": "charts/motion/04-双算力生态.gif",
+      "frames": 90,
+      "mean_frame_diff_ref": 0.807,
+      "cumulative_mean": 1.454,
+      "max_frame_diff": 1.887,
+      "motion_spread": 0.5072,
+      "first_last_ratio": 0.0367,
+      "heatmap_raw_sum": 1422.0,
+      "loop": null,
+      "bytes": 1209899,
+      "ok": true
+    },
+    {
+      "id": "05",
+      "recipe": "vertical-fall",
+      "engine": "column_injection",
+      "file": "charts/motion/05-智算中心剖面.gif",
+      "frames": 90,
+      "mean_frame_diff_ref": 0.106,
+      "cumulative_mean": 1.722,
+      "max_frame_diff": 0.19,
+      "motion_spread": 0.1215,
+      "first_last_ratio": 0.0913,
+      "heatmap_raw_sum": 139.0,
+      "loop": null,
+      "bytes": 659009,
+      "ok": true
+    },
+    {
+      "id": "06",
+      "recipe": "ring-expand",
+      "engine": "concentric_rings",
+      "file": "charts/motion/06-绿电与算力.gif",
+      "frames": 90,
+      "mean_frame_diff_ref": 0.765,
+      "cumulative_mean": 1.054,
+      "max_frame_diff": 1.567,
+      "motion_spread": 0.2308,
+      "first_last_ratio": 0.0239,
+      "heatmap_raw_sum": 1625.0,
+      "loop": null,
+      "bytes": 1181139,
+      "ok": true
+    },
+    {
+      "id": "07",
+      "recipe": "band-reveal",
+      "engine": "band_draw",
+      "file": "charts/motion/07-GPU服务器资产.gif",
+      "frames": 90,
+      "mean_frame_diff_ref": 0.102,
+      "cumulative_mean": 4.908,
+      "max_frame_diff": 0.257,
+      "motion_spread": 0.131,
+      "first_last_ratio": 0.1254,
+      "heatmap_raw_sum": 16.0,
+      "loop": null,
+      "bytes": 1268310,
+      "ok": true
+    },
+    {
+      "id": "08",
+      "recipe": "column-cascade",
+      "engine": "three_column_cascade",
+      "file": "charts/motion/08-三大运营商算力.gif",
+      "frames": 90,
+      "mean_frame_diff_ref": 0.844,
+      "cumulative_mean": 1.604,
+      "max_frame_diff": 1.471,
+      "motion_spread": 0.5522,
+      "first_last_ratio": 0.0348,
+      "heatmap_raw_sum": 1638.0,
+      "loop": null,
+      "bytes": 1093032,
+      "ok": true
+    },
+    {
+      "id": "09",
+      "recipe": "bar-fill",
+      "engine": "card_level_fill",
+      "file": "charts/motion/09-全球Token价格.gif",
+      "frames": 90,
+      "mean_frame_diff_ref": 0.287,
+      "cumulative_mean": 3.476,
+      "max_frame_diff": 0.544,
+      "motion_spread": 0.2181,
+      "first_last_ratio": 0.2103,
+      "heatmap_raw_sum": 465.0,
+      "loop": null,
+      "bytes": 708650,
+      "ok": true
+    },
+    {
+      "id": "10",
+      "recipe": "loop-relay",
+      "engine": "closed_loop_relay",
+      "file": "charts/motion/10-算力机会.gif",
+      "frames": 90,
+      "mean_frame_diff_ref": 0.45,
+      "cumulative_mean": 0.972,
+      "max_frame_diff": 1.109,
+      "motion_spread": 0.1568,
+      "first_last_ratio": 0.0409,
+      "heatmap_raw_sum": 891.0,
+      "loop": null,
+      "bytes": 1148174,
+      "ok": true
+    }
+  ],
+  "pairs": [
+    {
+      "a": "01",
+      "b": "02",
+      "corr": 0.18
+    },
+    {
+      "a": "01",
+      "b": "03",
+      "corr": 0.061
+    },
+    {
+      "a": "01",
+      "b": "04",
+      "corr": -0.494
+    },
+    {
+      "a": "01",
+      "b": "05",
+      "corr": 0.087
+    },
+    {
+      "a": "01",
+      "b": "06",
+      "corr": 0.433
+    },
+    {
+      "a": "01",
+      "b": "07",
+      "corr": 0.116
+    },
+    {
+      "a": "01",
+      "b": "08",
+      "corr": 0.253
+    },
+    {
+      "a": "01",
+      "b": "09",
+      "corr": 0.494
+    },
+    {
+      "a": "01",
+      "b": "10",
+      "corr": -0.083
+    },
+    {
+      "a": "02",
+      "b": "03",
+      "corr": 0.055
+    },
+    {
+      "a": "02",
+      "b": "04",
+      "corr": -0.157
+    },
+    {
+      "a": "02",
+      "b": "05",
+      "corr": 0.054
+    },
+    {
+      "a": "02",
+      "b": "06",
+      "corr": 0.087
+    },
+    {
+      "a": "02",
+      "b": "07",
+      "corr": 0.043
+    },
+    {
+      "a": "02",
+      "b": "08",
+      "corr": 0.107
+    },
+    {
+      "a": "02",
+      "b": "09",
+      "corr": 0.185
+    },
+    {
+      "a": "02",
+      "b": "10",
+      "corr": -0.123
+    },
+    {
+      "a": "03",
+      "b": "04",
+      "corr": -0.129
+    },
+    {
+      "a": "03",
+      "b": "05",
+      "corr": 0.039
+    },
+    {
+      "a": "03",
+      "b": "06",
+      "corr": 0.023
+    },
+    {
+      "a": "03",
+      "b": "07",
+      "corr": 0.045
+    },
+    {
+      "a": "03",
+      "b": "08",
+      "corr": 0.022
+    },
+    {
+      "a": "03",
+      "b": "09",
+      "corr": 0.174
+    },
+    {
+      "a": "03",
+      "b": "10",
+      "corr": -0.025
+    },
+    {
+      "a": "04",
+      "b": "05",
+      "corr": -0.101
+    },
+    {
+      "a": "04",
+      "b": "06",
+      "corr": -0.256
+    },
+    {
+      "a": "04",
+      "b": "07",
+      "corr": -0.056
+    },
+    {
+      "a": "04",
+      "b": "08",
+      "corr": -0.038
+    },
+    {
+      "a": "04",
+      "b": "09",
+      "corr": -0.483
+    },
+    {
+      "a": "04",
+      "b": "10",
+      "corr": 0.194
+    },
+    {
+      "a": "05",
+      "b": "06",
+      "corr": 0.222
+    },
+    {
+      "a": "05",
+      "b": "07",
+      "corr": 0.028
+    },
+    {
+      "a": "05",
+      "b": "08",
+      "corr": 0.054
+    },
+    {
+      "a": "05",
+      "b": "09",
+      "corr": 0.154
+    },
+    {
+      "a": "05",
+      "b": "10",
+      "corr": -0.118
+    },
+    {
+      "a": "06",
+      "b": "07",
+      "corr": 0.085
+    },
+    {
+      "a": "06",
+      "b": "08",
+      "corr": 0.165
+    },
+    {
+      "a": "06",
+      "b": "09",
+      "corr": 0.404
+    },
+    {
+      "a": "06",
+      "b": "10",
+      "corr": -0.19
+    },
+    {
+      "a": "07",
+      "b": "08",
+      "corr": 0.021
+    },
+    {
+      "a": "07",
+      "b": "09",
+      "corr": 0.108
+    },
+    {
+      "a": "07",
+      "b": "10",
+      "corr": -0.035
+    },
+    {
+      "a": "08",
+      "b": "09",
+      "corr": 0.225
+    },
+    {
+      "a": "08",
+      "b": "10",
+      "corr": -0.114
+    },
+    {
+      "a": "09",
+      "b": "10",
+      "corr": -0.189
+    }
+  ],
+  "max_corr_pair": {
+    "a": "01",
+    "b": "09",
+    "corr": 0.494
+  },
+  "mean_corr": 0.034,
+  "all_motion_ok": true,
+  "independent": true,
+  "ok": true
+}

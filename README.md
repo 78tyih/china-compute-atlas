@@ -25,14 +25,39 @@ china-compute-atlas/
 │   ├── 02-national-landscape.md
 │   ├── 03-players-and-capital.md
 │   └── 04-token-economics.md
-├── charts/                # 10 张概念图 PNG + 35 个 GIF + 24 张图表源帧
-│   ├── motion/            # 代码驱动动效、清单、联系表与验收记录
-│   └── chart-stills/      # SVG 经浏览器渲染的 PNG 源帧
+├── charts/                # 10 张概念图 PNG + 12 个零文字 GIF
+│   ├── motion/            # 10 套独立动效、recipe 表、验收总览与验收记录
+│   └── chart-stills/      # SVG 经浏览器渲染的 PNG 源帧（零文字约束后已清空）
 ├── scripts/               # 报告、地图、渲染、动效生成与验收脚本
 ├── reviews/               # 外部模型评审归档（brief 与原始答案）
 ├── site/                  # 单文件 HTML 报告（主交付物，可离线打开）
 └── .gitignore
 ```
+
+## v3.6 修订（逐图独立动效，取消统一扫描线）
+
+Sera 反馈「你这动画怎么全都是一样的线条」：v3.5 的强动效虽然可见，但 10 张图共用 `head = (W-1)*t` 的蓝色竖线扫描头，只有蓝色像素分布不同。借鉴 `editorial-comic-motion` 的「逐图写真实画面 brief / 动作只给一个 / 小样是硬门槛」与 `motion-recipe` 的 recipe 生命周期重做。
+
+- **10 张图 = 10 个独立 engine**，见 `scripts/motion_engines.py`；不再是同一个函数换参数。完整逐图 brief（画面实况/固定结构/允许移动部件/期望动作/Camera/Prompt/params）在 `charts/motion/motion-recipes.json` 与 `independent-motion-briefs.md`。
+
+  | ID | 唯一动作 | 几何主运动 | engine |
+  |---|---|---|---|
+  | 01 | 三组流光点分道东进、末端汇聚 | 水平多道不同速 | `lane_particles` |
+  | 02 | 五条弧错时逐点接力 | 贝塞尔弧长 | `bezier_relay` |
+  | 03 | 七段整段通电接力 | 离散水平跳段 | `segment_relay` |
+  | 04 | 半径波：上外扩、下内收 | 径向正反 | `radial_wave` |
+  | 05 | 冷却液沿多根竖管错时下落 | 垂直向下 | `column_injection` |
+  | 06 | 三圈同心环外扩 + 六分支接力 | 同心圆扩张 | `concentric_rings` |
+  | 07 | 四横带由淡到实 + 折线自绘 | 分带 + 弧长 + 角度 | `band_draw` |
+  | 08 | 三列错时自上而下瀑布 | 三列垂直错时 | `three_column_cascade` |
+  | 09 | 六卡液位由下往上涨 | 卡内垂直填充 | `card_level_fill` |
+  | 10 | 接力点沿闭环顺时针跑满一圈 | 圆角矩形周游 | `closed_loop_relay` |
+
+- **独立性可量化，不靠肉眼**：`scripts/verify_independence.py` 对每张 GIF 算「变化热力图」并两两求 Pearson 相关。45 对里最高 0.494、平均 0.034（阈值 <0.90），归档 `charts/motion/independence-report.json`。
+- **验收指标修订**：v3.5 的逐帧均差 0.845 是「全宽竖线每帧平移 11px」制造的瞬时速度；用它当阈值会逼着所有图回到同一种线条。改为累积幅度 `cumulative_mean ≥0.8`、瞬时峰值 `max_frame_diff ≥0.08`、动作波及范围 `motion_spread ≥0.02`、首尾差 `first_last_ratio ≥0.009` 四项，逐帧均差只作参考。10/10 通过；`verify_motion.py` 的帧数/时长/loop/帧间差异也 10/10 通过，规格仍是 960×549 / 90 帧 / 15fps / 6.0 秒 / 单次不循环。
+- **小样门槛**：先跑 01（横向）、05（垂直）、06（同心环）三张不同构图自查，再全量；本地代码渲染无生成式视频成本，故未额外卡人工放行。
+- **零文字与线稿不变硬约束保留**：所有叠色只在既有蓝像素或白底上的小面积蓝色部件生效（`allow` 掩码），黑灰线稿逐帧不动；不引入第三种颜色，图内零文字。
+- **交付链路同步**：`make_motion.py` 改成 recipe 驱动并按 `manifest.json` 校验 recipe 表一致性；动态验收总览重建；报告 caption 逐图标出 recipe 名；Eagle 验收集合清空重导 11 项，annotation 写入各自 recipe/engine；`concept-art-motion` Skill 增加「逐图独立 recipe」硬约束。
 
 ## v3.5 修订（零文字图示化 + 强动效）
 
@@ -114,7 +139,7 @@ china-compute-atlas/
 
 1. 新数据先写入 `data/facts.json`，逐条标注 source / date / status。
 2. 修改后运行 `python3 scripts/build_report.py` 重新生成 `site/index.html`。
-3. 新增概念图后，追加到 `scripts/build_report.py` 的 `CONCEPT_IMAGES` 与 `charts/motion/manifest.json`，重跑 `make_motion.py --batch`、`verify_motion.py`、`build_report.py`。
+3. 新增概念图后：在 `charts/motion/motion-recipes.json` 写一条独立 recipe（含画面实况、唯一动作、params），在 `scripts/motion_engines.py` 实现对应 engine，再同步 `charts/motion/manifest.json` 与 `scripts/build_report.py` 的 `CONCEPT_IMAGES`；依次重跑 `make_motion.py --batch charts/motion/manifest.json`、`verify_motion.py`、`verify_independence.py`、`make_motion_contact_sheet.py --no-text`、`build_report.py`。**不允许新图复用已有 engine 或改用统一扫描线。**
 4. 数据图表改动后，依次重跑 `render_chart_svg.py --all`、`make_chart_motion.py --batch charts/motion/chart-manifest.json`、`verify_motion.py charts/motion/chart-manifest.json`、`build_report.py`。
 5. 更新 `content/` 中对应章节的论述，保持结论与事实底座一致。
 6. 大改前先看 `reviews/` 里的评审归档，必要时走外部评审流程。

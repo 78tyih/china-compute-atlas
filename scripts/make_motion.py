@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-make_motion.py — 代码驱动动效：让蓝色光点沿概念图的蓝色数据流跑动。
+make_motion.py — recipe 驱动的代码动效：一张图一个独立引擎，不再共用扫描线模板。
 
-原理：静态 PNG 线稿完全不动，叠加两个明确动作：
-1) 通电波：蓝色光路从左到右逐段由原蓝变为高饱和深蓝，波过后保持通电状态；
-2) 移动扫描头：一条 3px 细蓝竖线全宽扫过 960px，6 秒内走完，末帧撤掉。
-- 零文字 / 零漂移 / 零乱码；线稿坐标与内容完全不变
-- 只用既有蓝色系（#4F8CFF 扫描头、深蓝通电态），不引入第三种颜色
-- 6 秒单次不循环（GIF 不写 loop 扩展）
-- 动作可见度比"只微调蓝像素亮度"高一个量级：扫描头每帧位移约 11px
+v3.6 变更（对照 v3.5 的"全都是一样的线条"）：
+- 10 张概念图对应 10 个独立 engine（motion_engines.py），各自有不同几何主运动与时序；
+- recipe 元数据集中在 charts/motion/motion-recipes.json（含画面实况/固定结构/期望动作/params）；
+- manifest.json 每条带 recipe + engine，指定用哪个引擎；
+- 静态 PNG 黑灰线稿不变，变化只落在既有蓝像素与白底上的蓝色移动部件；
+- 6 秒 / 90 帧 / 15fps / 单次播放不循环（GIF 不写 loop 扩展）。
 
 用法：
-  python3 scripts/make_motion.py <src.png> <out.gif> [--width 960] [--fps 15] [--sec 6]
-  python3 scripts/make_motion.py --batch charts/manifest.json
+  python3 scripts/make_motion.py --batch charts/motion/manifest.json
+  python3 scripts/make_motion.py --batch charts/motion/manifest.json --only 01,05,06
+  python3 scripts/make_motion.py <src.png> <out.gif> --recipe arc-relay
 """
-import sys
-import json
 import argparse
+import json
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -26,6 +26,10 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from motion_engines import Ctx, ENGINES  # noqa: E402
+
+RECIPES_PATH = ROOT / "charts/motion/motion-recipes.json"
 
 
 def blue_mask(arr):
@@ -36,47 +40,21 @@ def blue_mask(arr):
     return np.where(m, strength, 0).astype(np.float32)
 
 
-HEAD_BLUE = np.array([79, 140, 255], dtype=np.float32)  # #4F8CFF，报告既有强调色
-
-
-def make_motion(src, out, width=960, fps=15, sec=6.0, target=(20, 70, 225)):
-    im = Image.open(src).convert("RGB")
+def build_ctx(im, width):
     h = round(width * im.height / im.width)
     im = im.resize((width, h), Image.LANCZOS)
     arr = np.array(im).astype(np.float32)
     mask = blue_mask(arr)
-
-    ys, xs = np.where(mask > 0.25)
-    if len(xs) == 0:
-        raise ValueError(f"{src}: 未找到蓝色数据流像素，无法生成动效")
-    xmin, xmax = int(xs.min()), int(xs.max())
-
     H, W = mask.shape
     Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
-    target = np.array(target, dtype=np.float32)
-    n_frames = int(fps * sec)
+    white = (arr.min(axis=2) > 225).astype(np.float32)
+    allow = np.clip(mask + white * 0.85, 0, 1).astype(np.float32)
+    return Ctx(arr=arr, mask=mask, allow=allow, X=X, Y=Y, H=H, W=W)
 
-    frames = []
-    for i in range(n_frames):
-        t = i / (n_frames - 1)
-        # 扫描头走满全宽，位移 W px，动作不依赖蓝色像素密度
-        head = (W - 1) * t
-        d = X - head
-        wave = np.exp(-((d / (W * 0.055)) ** 2))
-        behind = np.clip((head - X) / (W * 0.10) + 1.0, 0, 1)
-        power = mask * np.clip(0.85 * behind + 0.60 * wave, 0, 1)
-        power = power[..., None]
-        new = arr + power * (target - arr) * 0.95
-        # 移动扫描头：明确的运动主体；末帧撤掉形成静止终态
-        if t < 0.98:
-            line = (np.exp(-((d / 1.6) ** 2)) * 0.90)[..., None]
-            new = new * (1 - line) + HEAD_BLUE * line
-        frames.append(Image.fromarray(np.clip(new, 0, 255).astype(np.uint8)))
 
+def encode_gif(frames, out, fps):
+    """逐帧落盘 + ffmpeg 双遍调色板编码：精确 fps、无 loop 扩展、体积可控。"""
     out.parent.mkdir(parents=True, exist_ok=True)
-    # 先用 Pillow 逐帧落盘，再用 ffmpeg 双遍调色板编码 GIF：
-    # - 精确控制 fps（Pillow 会把 66.7ms 取整成 60ms，导致总时长偏短）
-    # - -loop -1 省略循环扩展；palettegen 控制体积
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         for i, fr in enumerate(frames):
@@ -87,8 +65,6 @@ def make_motion(src, out, width=960, fps=15, sec=6.0, target=(20, 70, 225)):
             "-vf", "split[s0][s1];[s0]palettegen=max_colors=128[p];[s1][p]paletteuse=dither=bayer",
             "-loop", "-1", "-an", str(out),
         ], check=True)
-    return {"out": str(out), "frames": n_frames, "size": [W, H],
-            "span": [xmin, xmax], "bytes": out.stat().st_size}
 
 
 def verify(out):
@@ -102,28 +78,67 @@ def verify(out):
             "total_sec": round(sum(durations) / 1000, 2)}
 
 
+def make_motion(src, out, recipe, width=960, fps=15, sec=6.0):
+    engine_name = recipe["engine"]
+    if engine_name not in ENGINES:
+        raise ValueError(f"未知 engine: {engine_name}；可用: {sorted(ENGINES)}")
+    ctx = build_ctx(Image.open(src).convert("RGB"), width)
+    if float((ctx.mask > 0.25).sum()) < 100:
+        raise ValueError(f"{src}: 蓝色像素过少，recipe 无法生效")
+    fn = ENGINES[engine_name]
+    params = recipe.get("params", {})
+    n_frames = int(fps * sec)
+    frames = []
+    for i in range(n_frames):
+        t = i / (n_frames - 1)
+        frame = fn(ctx, t, params)
+        frames.append(Image.fromarray(np.clip(frame, 0, 255).astype(np.uint8)))
+    encode_gif(frames, out, fps)
+    return {"out": str(out), "recipe": recipe["recipe"], "engine": engine_name,
+            "frames": n_frames, "size": [ctx.W, ctx.H], "bytes": out.stat().st_size}
+
+
+def load_recipes():
+    return {r["recipe"]: r for r in json.loads(RECIPES_PATH.read_text(encoding="utf-8"))}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("src", nargs="?")
     ap.add_argument("out", nargs="?")
+    ap.add_argument("--recipe", help="单文件模式指定 recipe 名")
+    ap.add_argument("--batch", help="清单路径（每条需含 src/out/recipe）")
+    ap.add_argument("--only", help="只生成这些 id，逗号分隔（小样用）")
     ap.add_argument("--width", type=int, default=960)
     ap.add_argument("--fps", type=int, default=15)
     ap.add_argument("--sec", type=float, default=6.0)
-    ap.add_argument("--batch")
     a = ap.parse_args()
 
+    recipes = load_recipes()
     if a.batch:
         manifest = json.loads((ROOT / a.batch).read_text(encoding="utf-8"))
+        only = set(a.only.split(",")) if a.only else None
         for item in manifest:
-            src = ROOT / item["src"]
-            out = ROOT / item["out"]
-            info = make_motion(src, out, a.width, a.fps, a.sec)
-            print(json.dumps({"id": item.get("id"), **info, **verify(out)}, ensure_ascii=False))
+            if only and item.get("id") not in only:
+                continue
+            r = recipes.get(item.get("recipe"))
+            if not r:
+                raise SystemExit(f"recipe 缺失: {item.get('recipe')}")
+            # manifest 与 recipe 表必须一致，避免"改了一边忘另一边"
+            if r["engine"] != item.get("engine") or r["src"] != item["src"]:
+                raise SystemExit(f"清单与 recipe 表不一致: {item['id']}")
+            info = make_motion(ROOT / item["src"], ROOT / item["out"], r,
+                               a.width, a.fps, a.sec)
+            print(json.dumps({"id": item["id"], **info, **verify(ROOT / item["out"])},
+                             ensure_ascii=False))
         return
 
-    if not a.src or not a.out:
-        ap.error("需要 src 与 out，或 --batch")
-    info = make_motion(Path(a.src), Path(a.out), a.width, a.fps, a.sec)
+    if not a.src or not a.out or not a.recipe:
+        ap.error("单文件模式需要 src / out / --recipe，或使用 --batch")
+    r = recipes.get(a.recipe)
+    if not r:
+        raise SystemExit(f"未知 recipe: {a.recipe}")
+    info = make_motion(Path(a.src), Path(a.out), r, a.width, a.fps, a.sec)
     print(json.dumps({**info, **verify(Path(a.out))}, ensure_ascii=False))
 
 

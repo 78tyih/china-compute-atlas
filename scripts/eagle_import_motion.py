@@ -54,17 +54,17 @@ def ensure_folder():
 
 
 def collect_files():
-    """只交付图内零文字的资产：10 张概念动效 + 1 张图示化动态验收总览。"""
+    """只交付图内零文字的资产：10 张逐图独立动效 + 1 张图示化动态验收总览。"""
     mdir = ROOT / "charts/motion"
     files = []
     concept = json.loads((mdir / "manifest.json").read_text(encoding="utf-8"))
     for x in concept:
         files.append((mdir / Path(x["out"]).name,
                       f"概念动效 {x['id']} · {x['out'].split('/')[-1].split('-',1)[-1].removesuffix('.gif')}（6秒）",
-                      "零文字图示 · 通电波 + 960px 移动扫描头"))
+                      f"零文字图示 · 独立 recipe {x['recipe']} / {x['engine']}"))
     files.append((mdir / "动态验收-概念图.gif",
-                  "动态验收总览 · 10 张概念动效同步播放",
-                  "零文字图示 · 10 格同步 6 秒"))
+                  "动态验收总览 · 10 套独立动效同步播放",
+                  "零文字图示 · 10 格同步 6 秒 · 10 种几何互不重复"))
     return [(p, n, note) for p, n, note in files if p.exists()]
 
 
