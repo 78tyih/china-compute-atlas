@@ -19,3 +19,10 @@ dist/
 *.mp4
 *.exe
 *.png.bak
+
+# 分镜/语义小样的中间二进制只在本地验收用，不进仓库
+# 只保留正式分镜小样 GIF 与其五拍对比图
+charts/motion/semantic/*.gif
+!charts/motion/semantic/01-分镜小样.gif
+charts/motion/semantic/*.png
+!charts/motion/semantic/01-分镜小样-四拍对比.png

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "01",
+    "mp4": "01-风机旋转.mp4",
+    "caption": "风机叶轮旋转 90°",
+    "group": "小样-横向大场景",
+    "risk": "low",
+    "status": "pass",
+    "retries": 0,
+    "task_id": null,
+    "src": "charts/东数西算概念图.png"
+  },
+  {
+    "id": "03",
+    "mp4": "03-方块嵌入.mp4",
+    "caption": "数据方块沿链停靠手机",
+    "group": "小样-跨场景平移",
+    "risk": "medium",
+    "status": "pass",
+    "retries": 0,
+    "task_id": null,
+    "src": "charts/电力到Token概念图.png"
+  },
+  {
+    "id": "07",
+    "mp4": "07-GPU装配.mp4",
+    "caption": "GPU 顶层元件下落装配",
+    "group": "小样-高风险装配合拢",
+    "risk": "high",
+    "status": "pass",
+    "retries": 0,
+    "task_id": null,
+    "src": "charts/GPU服务器资产概念图.png"
+  }
+]

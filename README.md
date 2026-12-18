@@ -27,12 +27,29 @@ china-compute-atlas/
 │   └── 04-token-economics.md
 ├── charts/                # 10 张概念图 PNG + 12 个零文字 GIF
 │   ├── motion/            # 10 套独立动效、recipe 表、验收总览与验收记录
+│   │   └── semantic/      # 生成式真运动小样、40 拍分镜、分镜合成小样与验收
 │   └── chart-stills/      # SVG 经浏览器渲染的 PNG 源帧（零文字约束后已清空）
-├── scripts/               # 报告、地图、渲染、动效生成与验收脚本
-├── reviews/               # 外部模型评审归档（brief 与原始答案）
-├── site/                  # 单文件 HTML 报告（主交付物，可离线打开）
+├── scripts/               # 报告、地图、渲染、动效生成、分镜与验收脚本
+├── reviews/               # 外部模型评审归档（brief 与原始答案，含 round3 分镜）
+├── site/
+│   ├── index.html         # 单文件 HTML 报告（主交付物，可离线打开）
+│   └── storyboard.html    # 单文件可视化分镜（40 拍时间轴 + 10 张源图 + 提示词）
 └── .gitignore
 ```
+
+## v3.8 分镜编排（整幅画面动感，2026-12-18）
+
+Sera 反馈「整个画面的动感还是太微弱了。除了风轮，其实电力也要有一种类似光纤通电的感觉。我们的画面其实整个都应该动起来，你再用 kimi 给我们的整个画面做一些动画分镜，包括每个分镜的提示词」。
+
+- **先证伪一层光效**：`scripts/composite_power_layer.py` 在 01 生成式小样上叠通电波，逐帧均差 0.856→0.872、累积幅度 4.307→4.492，**只提升约 4%**；动作仍集中在 2.46% 面积的细蓝线上。证据见 `reviews/round3/composite-evidence.md`。结论：整幅动感靠**多个有因果/时序关系的事件编排**，不是再叠一层蓝色光效。
+- **Kimi Round 3**（实际模型 `kimi-code/k3.1-pro`，brief/原答/收敛记录见 `reviews/round3/`）：Q0 裁定「每张图一个固定机位 6 秒单镜头，镜头内部用 beat 编排动作」；Q1 给出 **10 图 × 4 beat = 40 条分镜**，每条含时间区间、动作层（主体/电力/次级/静止）、中文动作、Camera、英文 <110 words Prompt；Q2 推荐路线 B（生成式主体层 + 代码通电层）；Q4 建议小样 01 / 05 / 10。
+- **交付**：`charts/motion/semantic/storyboard.json`（机器可读 40 拍）、`分镜提示词.md`（中文优先，可直接给图生视频模型）、`site/storyboard.html`（单文件可视化：40 拍时间轴矩阵、10 张源图、逐条提示词、播放节拍、中英/日夜 + `?lang=&theme=`）、`分镜计划验收.json`。
+- **计划层验收** `scripts/verify_storyboard.py`：10 图 / 40 拍，时间连续覆盖 0–6s，每图 ≥1 主体 + ≥1 电力，末拍静止，Camera 全「固定」，Prompt 42–59 词，跨图词集合 45 对最大 Jaccard 0.456（阈值 <0.75），`ok: true`。
+- **01 分镜小样** `scripts/compose_storyboard_beats.py`（规格驱动，`beat-specs.json`）：复用已验收的 01 生成式风轮主体层，按 beat 时间编排西段通电 → 东段通电 → 底部电路线依次通电 → 城市端响应 → 5.2s 起所有层冻结。规格 720×405 / 91 帧 / 6.07s / 无 loop。
+- **成片层验收**：规划区域参与率 4/4；onset 顺序 0.20s 风轮 → 2.40s 西段 → 3.93s 东段 → 4.67s 底部 → 5.07s 城市；西段/东段波前单调 0.853 / 0.976；路径外新增蓝像素 0.00128；末段逐帧差 0.000。归档 `charts/motion/semantic/分镜小样验收.json`，五拍对比 `01-分镜小样-四拍对比.png`。
+- **状态**：正式 10 张资产、报告、Eagle 集合仍为 v3.6 未动；05 / 10 分镜小样与全量成片未放行。
+
+**新经验**：全帧幅度只作参考——生成式主体层持续重绘会主导整帧差，分镜验收要看「规划区域是否在计划时间参与」与到达顺序；指标修订（初版用整帧差测代码层事件，误判 onsets 与波前趋势）已写进脚本头注释，保留旧口径作参考，不静默放宽。
 
 ## v3.6 修订（逐图独立动效，取消统一扫描线）
 
@@ -142,7 +159,8 @@ Sera 反馈「你这动画怎么全都是一样的线条」：v3.5 的强动效�
 3. 新增概念图后：在 `charts/motion/motion-recipes.json` 写一条独立 recipe（含画面实况、唯一动作、params），在 `scripts/motion_engines.py` 实现对应 engine，再同步 `charts/motion/manifest.json` 与 `scripts/build_report.py` 的 `CONCEPT_IMAGES`；依次重跑 `make_motion.py --batch charts/motion/manifest.json`、`verify_motion.py`、`verify_independence.py`、`make_motion_contact_sheet.py --no-text`、`build_report.py`。**不允许新图复用已有 engine 或改用统一扫描线。**
 4. 数据图表改动后，依次重跑 `render_chart_svg.py --all`、`make_chart_motion.py --batch charts/motion/chart-manifest.json`、`verify_motion.py charts/motion/chart-manifest.json`、`build_report.py`。
 5. 更新 `content/` 中对应章节的论述，保持结论与事实底座一致。
-6. 大改前先看 `reviews/` 里的评审归档，必要时走外部评审流程。
+6. 改分镜：`charts/motion/semantic/storyboard.json` 或 `beat-specs.json` → `python3 scripts/export_storyboard_md.py` → `python3 scripts/verify_storyboard.py` → `python3 scripts/compose_storyboard_beats.py --image <ID>` → `python3 scripts/build_storyboard_site.py`。分镜数据改一处，文档/验收/预览都从同一份数据重生成。
+7. 大改前先看 `reviews/` 里的评审归档，必要时走外部评审流程。
 
 ## 数据来源
 

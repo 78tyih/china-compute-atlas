@@ -1,0 +1,488 @@
+{
+  "source": "reviews/round3/answer-kimi.md (kimi-code/k3.1-pro)",
+  "shot": "每张图一个固定机位 6 秒单镜头；beat 为镜头内动作分段，不是机位切换",
+  "images": {
+    "01": {
+      "部件": "左侧风机叶片",
+      "语义": "风机叶片绕固定轮毂顺时针旋转 90°，减速停住；不用 120°，避免三叶风机首尾看似相同"
+    },
+    "02": {
+      "部件": "右侧线稿地球",
+      "语义": "地球在画面平面内绕圆心顺时针旋转 25° 后停住；脑形芯片与弧线不动"
+    },
+    "03": {
+      "部件": "一枚既有数据方块",
+      "语义": "一枚数据方块离开中部方块组，沿七层链水平移动，停靠在手机面板左缘（嵌入动作）"
+    },
+    "04": {
+      "部件": "上下两块中央芯片",
+      "语义": "两块芯片短距离垂直相向合拢，贴住水平分隔线上下两侧，形成闭合堆叠"
+    },
+    "05": {
+      "部件": "右侧冷却柜风机叶轮",
+      "语义": "冷却柜风机叶轮绕固定轴旋转 135°，加速再减速，停在新的叶片角度"
+    },
+    "06": {
+      "部件": "左侧风机能源卡",
+      "语义": "风机能源卡沿既有汇入箭头方向平移到中央闪电圆章边缘，完成一次能源输入后停住"
+    },
+    "07": {
+      "部件": "GPU 爆炸图最上层元件",
+      "语义": "顶部爆炸图最上层元件沿原装配轴下落，贴合 GPU 主体，完成装配并保持终态"
+    },
+    "08": {
+      "部件": "三列开关节点环",
+      "语义": "三列开关节点环依次顺时针转动 60°，像三个机械拨盘接力切换，最后保持新节点位置"
+    },
+    "09": {
+      "部件": "第六卡胶囊内液位柱的既有液面边界",
+      "语义": "液面边界沿既有轨道从低位升到高位并停住，形成明确的参数状态切换。注：GPT 证伪了「独立 knob」，原图没有，禁止补画"
+    },
+    "10": {
+      "部件": "中央算力卡内齿轮",
+      "语义": "齿轮绕固定轴旋转 35° 后停住；非整齿距角度，避免首尾因齿形对称看似相同"
+    }
+  },
+  "beats": [
+    {
+      "id": "01-B1",
+      "image": "01",
+      "beat": "起势·风轮",
+      "t0": 0.0,
+      "t1": 1.2,
+      "layer": "主体",
+      "zh": "风机叶轮顺时针转 90° 并停稳，建立西侧能源输入。",
+      "camera": "固定",
+      "prompt": "Locked camera. Rotate only the existing wind-turbine rotor clockwise by 90 degrees, then stop. Keep every other object still, the background pure white, and non-moving line art exact. Use only #4F8CFF; no new objects, text, glow, blur, trails, or blue spread."
+    },
+    {
+      "id": "01-B2",
+      "image": "01",
+      "beat": "汇流·西段",
+      "t0": 1.2,
+      "t1": 3.2,
+      "layer": "电力",
+      "zh": "波前从蓝色管路左端向东推进，经过光伏侧，抵达中部枢纽。",
+      "camera": "固定",
+      "prompt": "Locked camera. Move one directional energizing front from the left end of the existing horizontal blue pipe eastward to the central hub. Passed pipe pixels remain solid #4F8CFF. Keep the rotor and city still. Preserve white and line art; no off-path blue, glow, blur, trails, new objects, or text."
+    },
+    {
+      "id": "01-B3",
+      "image": "01",
+      "beat": "输送·东段",
+      "t0": 3.2,
+      "t1": 5.2,
+      "layer": "电力＋次级",
+      "zh": "电力先由枢纽到城市端，随后底部电路线自西向东依次通电，城市既有蓝点最后响应。",
+      "camera": "固定",
+      "prompt": "Locked camera. Continue the front from the central hub along the existing blue pipe to the city endpoint. Then energize the bottom parallel circuit lines west to east in sequence. After arrival, switch only existing city blue details to solid #4F8CFF. Preserve masks, white background, and line art; no glow or spreading blue."
+    },
+    {
+      "id": "01-B4",
+      "image": "01",
+      "beat": "终态定格",
+      "t0": 5.2,
+      "t1": 6.0,
+      "layer": "静止",
+      "zh": "风轮保持新角度，全部目标管路保持通电，城市端稳定。",
+      "camera": "固定",
+      "prompt": "Locked camera. Hold the rotated rotor, fully energized routes, and city destination states completely still. Preserve pure white, original black-gray line art, and only #4F8CFF. No new motion, objects, text, glow, blur, trails, blue spread, or reset to the opening state."
+    },
+    {
+      "id": "02-B1",
+      "image": "02",
+      "beat": "起势·核心收束",
+      "t0": 0.0,
+      "t1": 1.3,
+      "layer": "主体",
+      "zh": "脑形轮廓内的黑点核心有序收拢成更紧凑的稳定点簇。",
+      "camera": "固定",
+      "prompt": "Locked camera. Contract only the existing black-dot core inside the brain outline into a compact, orderly cluster, then lock it. Do not move the brain outline, arcs, globe, or star cloud. Preserve pure white and original line art; no new dots, symbols, text, colors, glow, blur, or trails."
+    },
+    {
+      "id": "02-B2",
+      "image": "02",
+      "beat": "弧桥通电",
+      "t0": 1.3,
+      "t1": 3.8,
+      "layer": "电力",
+      "zh": "从弧线群最左端蓝点起，沿既有点线弧由上至下逐条传向地球左侧节点。",
+      "camera": "固定",
+      "prompt": "Locked camera. Energize from the leftmost existing blue sample in the arc group, along the existing dotted arcs, toward the globe’s left-side nodes. Run the upper arc first, then lower arcs. Passed samples remain solid #4F8CFF. Never connect gaps with new lines; preserve white, line art, and all other objects."
+    },
+    {
+      "id": "02-B3",
+      "image": "02",
+      "beat": "地球响应",
+      "t0": 3.8,
+      "t1": 5.2,
+      "layer": "主体＋次级",
+      "zh": "地球到达电力后绕竖直轴转 20° 停止，左下星点云从属于该到达事件逐颗转为通电态。",
+      "camera": "固定",
+      "prompt": "Locked camera. After arc arrival, rotate only the existing wireframe globe around its vertical axis by 20 degrees, then stop. Subsequently switch existing blue stars in the lower-left cloud to solid #4F8CFF one by one. Add nothing. Preserve white, black-gray lines, sharp edges, and fixed composition."
+    },
+    {
+      "id": "02-B4",
+      "image": "02",
+      "beat": "终态定格",
+      "t0": 5.2,
+      "t1": 6.0,
+      "layer": "静止",
+      "zh": "核心保持收束，弧线保持通电，地球与星点云停在新状态。",
+      "camera": "固定",
+      "prompt": "Locked camera. Hold the contracted core, energized arcs, rotated globe, and activated star cloud completely still. Preserve pure white, original black-gray line art, and only #4F8CFF. No further rotation, flicker, new objects, text, glow, blur, trails, blue spread, or loop reset."
+    },
+    {
+      "id": "03-B1",
+      "image": "03",
+      "beat": "起势·方块启程",
+      "t0": 0.0,
+      "t1": 1.1,
+      "layer": "主体",
+      "zh": "数据方块先沿链移动到网络立方体之后的中继位置并短暂停顿。",
+      "camera": "固定",
+      "prompt": "Locked camera. Move only the existing data square along the established chain to an intermediate position just after the network cube, then pause. Keep all seven stages and the phone in place. Preserve pure white and original line art; no new objects, text, colors, glow, blur, trails, or camera motion."
+    },
+    {
+      "id": "03-B2",
+      "image": "03",
+      "beat": "波浪线接力",
+      "t0": 1.1,
+      "t1": 3.6,
+      "layer": "电力",
+      "zh": "波前从风机、光伏旁的波浪线左端向右，穿过大楼、机柜芯片和网络立方体，追上数据方块。",
+      "camera": "固定",
+      "prompt": "Locked camera. Move an energizing front from the left end of the existing blue wave line beside wind and solar, rightward through the building, rack-chip, and network-cube stages, ending at the waiting data square. Passed wave pixels remain solid #4F8CFF. Do not move other objects or paint outside the wave mask."
+    },
+    {
+      "id": "03-B3",
+      "image": "03",
+      "beat": "方块停靠",
+      "t0": 3.6,
+      "t1": 5.3,
+      "layer": "主体＋次级",
+      "zh": "数据方块继续向右嵌入手机面板，停靠后小图标群从左到右切换既有蓝色状态。",
+      "camera": "固定",
+      "prompt": "Locked camera. Continue the same data square rightward along the chain and dock it precisely into the existing phone panel, then stop. After docking, activate only existing blue details in the small icon group from left to right. Preserve white, line art, phone geometry, and the energized wave; no extra squares or effects."
+    },
+    {
+      "id": "03-B4",
+      "image": "03",
+      "beat": "终态定格",
+      "t0": 5.3,
+      "t1": 6.0,
+      "layer": "静止",
+      "zh": "方块保持嵌入，波浪线保持通电，右侧图标保持响应状态。",
+      "camera": "固定",
+      "prompt": "Locked camera. Hold the docked square, energized wave line, and activated icon states completely still. Preserve pure white, original black-gray line art, and only #4F8CFF. No rebound, further movement, new objects, text, glow, blur, trails, blue spread, or return to the initial frame."
+    },
+    {
+      "id": "04-B1",
+      "image": "04",
+      "beat": "起势·芯片转向",
+      "t0": 0.0,
+      "t1": 1.4,
+      "layer": "主体",
+      "zh": "上层中央芯片在画面平面内顺时针转 45° 并锁定，形成明确新姿态。",
+      "camera": "固定",
+      "prompt": "Locked camera. Rotate only the upper central chip clockwise by 45 degrees in the image plane, then lock its orientation. Keep the lower chip, separator, and all fan lines fixed. Preserve pure white and non-moving line art; no new components, text, symbols, colors, glow, blur, trails, or camera motion."
+    },
+    {
+      "id": "04-B2",
+      "image": "04",
+      "beat": "上层汇聚",
+      "t0": 1.4,
+      "t1": 3.4,
+      "layer": "电力",
+      "zh": "上层左右扇形路径从外侧端点同时向中央芯片汇入，波前方向为向心。",
+      "camera": "固定",
+      "prompt": "Locked camera. On the upper ecosystem only, move two inward energizing fronts from the far left and far right ends of existing blue fan-line segments toward the rotated central chip. Passed segments remain solid #4F8CFF. Do not cross the horizontal separator or invent missing connectors. Preserve white and all black-gray lines."
+    },
+    {
+      "id": "04-B3",
+      "image": "04",
+      "beat": "下层分发",
+      "t0": 3.4,
+      "t1": 5.2,
+      "layer": "电力＋次级",
+      "zh": "随后下层从中央芯片向左右外端分发，外侧既有节点在波前到达后响应，不虚构上下层连接。",
+      "camera": "固定",
+      "prompt": "Locked camera. On the separate lower ecosystem, energize existing blue fan-line samples outward from the central chip toward both left and right outer endpoints. Activate only existing endpoint blue details upon arrival. Do not create a vertical connection between ecosystems. Keep passed samples solid #4F8CFF and all other pixels unchanged."
+    },
+    {
+      "id": "04-B4",
+      "image": "04",
+      "beat": "终态定格",
+      "t0": 5.2,
+      "t1": 6.0,
+      "layer": "静止",
+      "zh": "上汇聚、下分发均完成，中央芯片保持转向后的稳定状态。",
+      "camera": "固定",
+      "prompt": "Locked camera. Hold the rotated upper chip, inward-energized upper fan lines, outward-energized lower fan lines, and endpoint states completely still. Preserve pure white, original black-gray line art, and only #4F8CFF. No new motion, connections, objects, text, glow, blur, trails, or blue expansion."
+    },
+    {
+      "id": "05-B1",
+      "image": "05",
+      "beat": "顶桥起势",
+      "t0": 0.0,
+      "t1": 1.1,
+      "layer": "电力",
+      "zh": "顶部桥架中的既有蓝色走线从左向右推进，依次到达各竖管入口。",
+      "camera": "固定",
+      "prompt": "Locked camera. Move one energizing front left to right along the existing blue route in the top cable tray, stopping sequentially at each vertical pipe entrance. Passed route pixels remain solid #4F8CFF. Keep pipes, racks, cooling cabinet, and fan still. Preserve white, line art, and exact path masks; no glow or trails."
+    },
+    {
+      "id": "05-B2",
+      "image": "05",
+      "beat": "竖管下送",
+      "t0": 1.1,
+      "t1": 3.6,
+      "layer": "电力＋主体",
+      "zh": "各粗蓝竖管按从左到右顺序自上而下通电，右侧支路到达后冷却风机转 120°。",
+      "camera": "固定",
+      "prompt": "Locked camera. Energize the existing thick vertical blue pipes top to bottom, one pipe at a time from left to right. When the right branch reaches the cooling cabinet, rotate only its existing fan by 120 degrees. Passed pipe pixels remain solid #4F8CFF. Preserve white, line art, pipe widths, and all unrelated objects."
+    },
+    {
+      "id": "05-B3",
+      "image": "05",
+      "beat": "地面分配",
+      "t0": 3.6,
+      "t1": 5.2,
+      "layer": "电力＋主体＋次级",
+      "zh": "电力由竖管底部沿地面管线送往左侧机柜和右侧冷却端，风机停止，机柜蓝点随后响应。",
+      "camera": "固定",
+      "prompt": "Locked camera. Continue from the vertical pipe feet along existing floor pipes toward the left rack array and right cooling endpoint. Stop the cooling fan at its new orientation. After floor arrival, activate only existing rack blue indicators. Keep every passed route solid #4F8CFF; no off-path blue, glow, blur, or new objects."
+    },
+    {
+      "id": "05-B4",
+      "image": "05",
+      "beat": "终态定格",
+      "t0": 5.2,
+      "t1": 6.0,
+      "layer": "静止",
+      "zh": "顶桥、竖管、地面管线全部保持通电，风机与机柜响应稳定。",
+      "camera": "固定",
+      "prompt": "Locked camera. Hold the energized tray, vertical pipes, floor routes, rotated cooling fan, and rack indicators completely still. Preserve pure white, original black-gray line art, and only #4F8CFF. No continued rotation, flicker, new objects, text, glow, blur, trails, blue spread, or loop reset."
+    },
+    {
+      "id": "06-B1",
+      "image": "06",
+      "beat": "起势·中心下压",
+      "t0": 0.0,
+      "t1": 1.0,
+      "layer": "主体",
+      "zh": "中央闪电圆章垂直下压一小段距离并保持在按下终态，闪电本身不变形。",
+      "camera": "固定",
+      "prompt": "Locked camera. Move only the central lightning circular badge downward by a small distance, like a deliberate button press, and keep it pressed. Do not rotate or distort the lightning symbol. Keep all cards and arrows fixed. Preserve pure white, line art, and #4F8CFF only; no new symbols, text, glow, blur, or trails."
+    },
+    {
+      "id": "06-B2",
+      "image": "06",
+      "beat": "能源汇入",
+      "t0": 1.0,
+      "t1": 3.2,
+      "layer": "电力",
+      "zh": "左侧风、光、水三张卡按上中下顺序，沿各自点线箭头向中心通电。",
+      "camera": "固定",
+      "prompt": "Locked camera. Energize the three existing left-side dotted arrows in top, middle, bottom order, from each energy card toward the central badge. Follow each arrow’s actual curvature and direction. Passed dots remain solid #4F8CFF. Do not draw new connectors or move cards. Preserve white, line art, and sharp dot shapes."
+    },
+    {
+      "id": "06-B3",
+      "image": "06",
+      "beat": "算力分发",
+      "t0": 3.2,
+      "t1": 5.1,
+      "layer": "电力＋次级",
+      "zh": "中心再按上中下顺序向右侧楼宇、机柜、芯片卡分发，底部图标从属于输出完成依次响应。",
+      "camera": "固定",
+      "prompt": "Locked camera. After all inputs arrive, energize the three existing right-side dotted arrows from the central badge toward the building, rack, and chip cards in top, middle, bottom order. Then activate existing blue details in the bottom icon row left to right. Keep passed dots solid #4F8CFF; add no lines, objects, glow, or text."
+    },
+    {
+      "id": "06-B4",
+      "image": "06",
+      "beat": "终态定格",
+      "t0": 5.1,
+      "t1": 6.0,
+      "layer": "静止",
+      "zh": "中心保持按下，六张卡与底部图标保持各自的新通电状态。",
+      "camera": "固定",
+      "prompt": "Locked camera. Hold the pressed central badge, all six energized arrows, destination card states, and bottom icon states completely still. Preserve pure white, original black-gray line art, and only #4F8CFF. No badge release, new motion, objects, text, glow, blur, trails, blue spread, or loop reset."
+    },
+    {
+      "id": "07-B1",
+      "image": "07",
+      "beat": "起势·盖板装配",
+      "t0": 0.0,
+      "t1": 1.4,
+      "layer": "主体",
+      "zh": "GPU 顶层盖板垂直下降并准确贴合，形成明确装配终态。",
+      "camera": "固定",
+      "prompt": "Locked camera. Lower only the existing GPU top cover vertically until it seats precisely on the GPU assembly, then stop. Keep every callout, panel, and chart fixed. Preserve pure white and non-moving line art; no new components, text, symbols, colors, glow, blur, trails, or camera motion."
+    },
+    {
+      "id": "07-B2",
+      "image": "07",
+      "beat": "标注回路",
+      "t0": 1.4,
+      "t1": 2.8,
+      "layer": "电力",
+      "zh": "电力从既有圆形标注沿各自点线引向 GPU 元件，按先左后右顺序到达。",
+      "camera": "固定",
+      "prompt": "Locked camera. Energize only existing blue samples on the GPU callout leaders, moving from each circular callout along its existing dotted leader toward the corresponding GPU component, left callouts before right. Passed samples remain solid #4F8CFF. Never create new leader lines or cross empty gaps. Preserve the assembled GPU and white background."
+    },
+    {
+      "id": "07-B3",
+      "image": "07",
+      "beat": "分区扫描",
+      "t0": 2.8,
+      "t1": 5.2,
+      "layer": "电力＋次级",
+      "zh": "中部四格从左到右、底部两格再从左到右逐段通电，折线终点只作从属响应，跨格不补线。",
+      "camera": "固定",
+      "prompt": "Locked camera. Energize existing blue dotted segments in the four middle panels left to right, then the two bottom panels left to right. Treat disconnected segments separately and never draw across gaps. Activate only existing blue chart endpoints upon arrival. Passed segments remain solid #4F8CFF; preserve white, black-gray dividers, charts, and assembled GPU."
+    },
+    {
+      "id": "07-B4",
+      "image": "07",
+      "beat": "终态定格",
+      "t0": 5.2,
+      "t1": 6.0,
+      "layer": "静止",
+      "zh": "GPU 保持装配完成，各分格保留逐段扫描后的稳定终态。",
+      "camera": "固定",
+      "prompt": "Locked camera. Hold the assembled GPU, energized callout samples, middle and bottom panel states, and chart endpoints completely still. Preserve pure white, original black-gray line art, and only #4F8CFF. No further scanning, new objects, text, glow, blur, trails, blue expansion, or reset to the exploded opening state."
+    },
+    {
+      "id": "08-B1",
+      "image": "08",
+      "beat": "起势·开关锁定",
+      "t0": 0.0,
+      "t1": 1.4,
+      "layer": "主体",
+      "zh": "左、中、右三列的开关节点依次沿节点环顺时针转 90° 并锁定。",
+      "camera": "固定",
+      "prompt": "Locked camera. Move the existing node on each switch ring clockwise by 90 degrees, left column first, then center, then right, locking each node at its new position. Keep rings and all stacked components fixed. Preserve pure white and original line art; no new nodes, symbols, text, colors, glow, blur, or trails."
+    },
+    {
+      "id": "08-B2",
+      "image": "08",
+      "beat": "边框巡检",
+      "t0": 1.4,
+      "t1": 3.7,
+      "layer": "电力",
+      "zh": "波前从外框左上角既有蓝点出发，沿点线边框顺时针走一圈，仅执行一次。",
+      "camera": "固定",
+      "prompt": "Locked camera. Start at the existing blue dot nearest the outer frame’s upper-left corner and move one energizing front clockwise around the existing dotted border, returning to the start only once. Passed dots remain solid #4F8CFF. Do not continue looping or invent border segments. Preserve all three columns, white background, and line art."
+    },
+    {
+      "id": "08-B3",
+      "image": "08",
+      "beat": "三列级联",
+      "t0": 3.7,
+      "t1": 5.2,
+      "layer": "次级",
+      "zh": "开关与边框完成后，三列错拍地从天线、机柜、芯片、数据库到终端屏幕切换既有蓝色细节。",
+      "camera": "固定",
+      "prompt": "Locked camera. After the border pass, activate existing blue details within each column from antenna to racks, chips, databases, and terminal screen. Stagger columns left, center, right. This is node-state activation only: do not invent vertical connectors or move components. Preserve white, black-gray geometry, and solid #4F8CFF without area growth."
+    },
+    {
+      "id": "08-B4",
+      "image": "08",
+      "beat": "终态定格",
+      "t0": 5.2,
+      "t1": 6.0,
+      "layer": "静止",
+      "zh": "三列开关保持新位置，边框与纵向节点保持完成后的状态。",
+      "camera": "固定",
+      "prompt": "Locked camera. Hold the locked switch nodes, completed border, and all top-to-bottom column states completely still. Preserve pure white, original black-gray line art, and only #4F8CFF. No second loop, further activation, new objects, text, glow, blur, trails, blue spread, or return to the opening state."
+    },
+    {
+      "id": "09-B1",
+      "image": "09",
+      "beat": "弧线下送",
+      "t0": 0.0,
+      "t1": 1.6,
+      "layer": "电力",
+      "zh": "六条点线弧从地球下方节点向下发散，按从左到右顺序抵达六张卡片。",
+      "camera": "固定",
+      "prompt": "Locked camera. Energize the six existing downward dotted arcs from their globe-side nodes toward the six cards, in left-to-right card order. Follow only existing blue samples; passed samples remain solid #4F8CFF. Keep the globe and cards fixed. Do not connect gaps, add paths, create glow, or alter white and black-gray line art."
+    },
+    {
+      "id": "09-B2",
+      "image": "09",
+      "beat": "液位到位",
+      "t0": 1.6,
+      "t1": 3.1,
+      "layer": "主体",
+      "zh": "第二张液位柱在电力到达后升至明确的中高位置并停止，不新增蓝色填充块。",
+      "camera": "固定",
+      "prompt": "Locked camera. After its arc arrives, raise only the existing liquid level inside the second card to a fixed medium-high position, then stop. Preserve the column’s original thin-line style and do not introduce a new filled blue area. Keep all other cards still, background pure white, and original line art intact; no glow, blur, or trails."
+    },
+    {
+      "id": "09-B3",
+      "image": "09",
+      "beat": "柱状响应",
+      "t0": 3.1,
+      "t1": 5.2,
+      "layer": "次级",
+      "zh": "从属于六卡通电事件，三张柱状图卡片从左到右拉高既有柱形轮廓并停在各自终高。",
+      "camera": "固定",
+      "prompt": "Locked camera. In the first, third, and fifth cards, raise the existing bar outlines sequentially from left to right to distinct final heights, then stop. Preserve outline-only rendering and original geometry elsewhere. Do not fill bars with new blue areas or animate the list and slider. Preserve white, #4F8CFF only, and sharp static edges."
+    },
+    {
+      "id": "09-B4",
+      "image": "09",
+      "beat": "终态定格",
+      "t0": 5.2,
+      "t1": 6.0,
+      "layer": "静止",
+      "zh": "六条弧保持通电，液位与柱状图保持新高度，其余卡片和底部流程链静止。",
+      "camera": "固定",
+      "prompt": "Locked camera. Hold the six energized arcs, final liquid level, and raised bar outlines completely still. Keep the list, slider, globe, and bottom process icons unchanged. Preserve pure white, original black-gray line art, and only #4F8CFF. No further filling, new objects, text, glow, blur, trails, or blue expansion."
+    },
+    {
+      "id": "10-B1",
+      "image": "10",
+      "beat": "起势·齿轮锁定",
+      "t0": 0.0,
+      "t1": 1.2,
+      "layer": "主体",
+      "zh": "中央算力卡内的既有齿轮顺时针转 120° 并停在新齿位。",
+      "camera": "固定",
+      "prompt": "Locked camera. Rotate only the existing gear inside the central compute card clockwise by 120 degrees, then lock it at the new tooth position. Keep all cards, arrows, outer icons, and dotted loop fixed. Preserve pure white and original line art; no new parts, symbols, text, colors, glow, blur, or trails."
+    },
+    {
+      "id": "10-B2",
+      "image": "10",
+      "beat": "主箭头传导",
+      "t0": 1.2,
+      "t1": 3.2,
+      "layer": "电力",
+      "zh": "电力先沿左支粗蓝箭头由能源卡到齿轮卡，再沿右支箭头由齿轮卡到商业场景卡。",
+      "camera": "固定",
+      "prompt": "Locked camera. Energize the left existing thick blue arrow from the green-energy card toward the compute card, then the right thick arrow from compute toward the business card. Keep wavefronts inside the original arrow masks and passed pixels solid #4F8CFF. Do not widen arrows or move cards. Preserve white, line art, and sharp edges."
+    },
+    {
+      "id": "10-B3",
+      "image": "10",
+      "beat": "外圈闭环",
+      "t0": 3.2,
+      "t1": 5.3,
+      "layer": "电力＋次级",
+      "zh": "从外圈最上方既有蓝点起顺时针通电一整圈，途经图标仅作到达响应，完成一次后停止。",
+      "camera": "固定",
+      "prompt": "Locked camera. Start at the topmost existing blue dot of the outer dotted loop and move one front clockwise around the complete loop exactly once. Activate existing blue details in file, chart, shield, coin, and bar icons only when reached. Passed dots remain solid #4F8CFF. No continuous looping, new connectors, glow, blur, or trails."
+    },
+    {
+      "id": "10-B4",
+      "image": "10",
+      "beat": "终态定格",
+      "t0": 5.3,
+      "t1": 6.0,
+      "layer": "静止",
+      "zh": "齿轮保持新齿位，两支主箭头与整圈外环保持通电，视频不循环。",
+      "camera": "固定",
+      "prompt": "Locked camera. Hold the locked gear, both energized thick arrows, completed outer loop, and reached icon states completely still. Preserve pure white, original black-gray line art, and only #4F8CFF. No second circuit, further rotation, new objects, text, glow, blur, trails, blue spread, or reset to the opening frame."
+    }
+  ]
+}

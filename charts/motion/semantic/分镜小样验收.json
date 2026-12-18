@@ -1,0 +1,123 @@
+{
+  "image": "01",
+  "frames": 91,
+  "size": [
+    720,
+    405
+  ],
+  "total_sec": 6.07,
+  "cumulative_mean_ref": 4.675,
+  "mean_frame_diff_ref": 0.731,
+  "first_last_ratio_ref": 0.1695,
+  "roi_terminal_change": {
+    "rotor": 0.2181,
+    "west_pipe": 0.3081,
+    "east_pipe": 0.378,
+    "bottom_lines": 0.1972,
+    "city": 0.4268
+  },
+  "planned_roi_participation": [
+    {
+      "beat": "01-B2",
+      "path": "west",
+      "roi": "west_pipe",
+      "window": [
+        1.2,
+        3.2
+      ],
+      "layer_diff": 0.209,
+      "active": true
+    },
+    {
+      "beat": "01-B3",
+      "path": "east",
+      "roi": "east_pipe",
+      "window": [
+        3.2,
+        4.3
+      ],
+      "layer_diff": 0.46,
+      "active": true
+    },
+    {
+      "beat": "01-B3",
+      "path": "bottom",
+      "roi": "bottom_lines",
+      "window": [
+        4.3,
+        5.05
+      ],
+      "layer_diff": 0.144,
+      "active": true
+    },
+    {
+      "beat": "01-B3",
+      "path": "city",
+      "roi": "city",
+      "window": [
+        4.9,
+        5.2
+      ],
+      "layer_diff": 0.282,
+      "active": true
+    }
+  ],
+  "participation_rate": 1.0,
+  "onsets_sec": {
+    "rotor": 0.2,
+    "west_pipe": 2.4,
+    "east_pipe": 3.93,
+    "bottom_lines": 4.67,
+    "city": 5.07
+  },
+  "onset_order_ok": true,
+  "front_x_trend": {
+    "west": {
+      "spearman_trend_in_window": 0.853,
+      "first_x": 144,
+      "last_x": 153,
+      "window": [
+        1.2,
+        3.2
+      ]
+    },
+    "east": {
+      "spearman_trend_in_window": 0.976,
+      "first_x": 382,
+      "last_x": 624,
+      "window": [
+        3.2,
+        4.3
+      ]
+    }
+  },
+  "off_path_growth_new_blue": 0.00128,
+  "any_change_off_path_ref": 0.05862,
+  "terminal_hold": {
+    "from_sec": 5.27,
+    "mean_frame_diff": 0.0,
+    "boundary_frame_diff_ref": 1.9442
+  },
+  "beat_plan_source": "charts/motion/semantic/storyboard.json",
+  "ok": true,
+  "out": "charts/motion/semantic/01-分镜小样.gif",
+  "single_power_layer_ref": {
+    "cumulative_mean": 4.492,
+    "mean_frame_diff": 0.872,
+    "roi_terminal_change": {
+      "rotor": 0.1915,
+      "west_pipe": 0.2679,
+      "east_pipe": 0.3349,
+      "bottom_lines": 0.1592,
+      "city": 0.3767
+    }
+  },
+  "cumulative_gain_vs_single_layer_ref": 0.041,
+  "newly_active_rois_vs_single_layer": [
+    "rotor",
+    "west_pipe",
+    "east_pipe",
+    "bottom_lines",
+    "city"
+  ]
+}

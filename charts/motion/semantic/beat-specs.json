@@ -1,0 +1,32 @@
+{
+  "note": "分镜成片规格：把 storyboard.json 的 beat 编排翻译成代码动效层事件。新增图只加条目，不改脚本。坐标均为归一化 0–1。",
+  "source": "reviews/round3/answer-kimi.md / charts/motion/semantic/storyboard.json",
+  "images": {
+    "01": {
+      "部件": "左侧风机叶片",
+      "base": "01-风机旋转.gif",
+      "out": "01-分镜小样.gif",
+      "base_layer": "生成式主体层：风轮真运动（已三层验收通过）",
+      "freeze_at": 5.2,
+      "rois": {
+        "rotor": [0.02, 0.14, 0.34, 0.62],
+        "west_pipe": [0.20, 0.35, 0.54, 0.68],
+        "east_pipe": [0.52, 0.30, 0.92, 0.68],
+        "bottom_lines": [0.05, 0.56, 0.95, 0.90],
+        "city": [0.76, 0.20, 0.98, 0.62]
+      },
+      "paths": {
+        "west": {"mask": "strict_blue", "axis": "x", "from": 0.10, "to": 0.52, "x": [0.08, 0.53], "y": [0.33, 0.70]},
+        "east": {"mask": "strict_blue", "axis": "x", "from": 0.52, "to": 0.93, "x": [0.51, 0.94], "y": [0.28, 0.70]},
+        "bottom": {"mask": "blue_ish", "axis": "x", "from": 0.06, "to": 0.94, "x": [0.04, 0.96], "y": [0.56, 0.90], "line_stagger": 0.035},
+        "city": {"mask": "strict_blue", "axis": "x", "from": 0.76, "to": 0.98, "x": [0.76, 0.99], "y": [0.20, 0.62], "mode": "hold"}
+      },
+      "events": [
+        {"beat": "01-B2", "layer": "电力", "path": "west", "t0": 1.2, "t1": 3.2},
+        {"beat": "01-B3", "layer": "电力", "path": "east", "t0": 3.2, "t1": 4.3},
+        {"beat": "01-B3", "layer": "电力", "path": "bottom", "t0": 4.3, "t1": 5.05},
+        {"beat": "01-B3", "layer": "次级", "path": "city", "t0": 4.9, "t1": 5.2}
+      ]
+    }
+  }
+}

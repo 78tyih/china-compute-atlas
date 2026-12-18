@@ -1,0 +1,24 @@
+[
+  {
+    "id": "01",
+    "src": "charts/东数西算概念图.png",
+    "out": "charts/motion/semantic/01-风机旋转.gif",
+    "action": "rotate",
+    "hub": [
+      0.16,
+      0.361
+    ],
+    "radius": 0.038,
+    "inner": 0.008,
+    "bright_threshold": 165,
+    "exclude_tower": true,
+    "tower_half": 0.0035,
+    "angle": 200,
+    "语义": "左侧中间那台风机的白色叶轮绕原轮毂转动 200°（避开三叶片 120° 对称终态），塔架、雪山、树林、光伏、城市与蓝色管路全部逐帧不变",
+    "solid": [
+      255,
+      255,
+      255
+    ]
+  }
+]

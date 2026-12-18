@@ -1,0 +1,735 @@
+{
+  "source": "reviews/round3/answer-kimi.md (kimi-code/k3.1-pro)",
+  "shot": "每张图一个固定机位 6 秒单镜头；beat 为镜头内动作分段，不是机位切换",
+  "images": 10,
+  "beats": 40,
+  "prompt_words": {
+    "min": 42,
+    "max": 59,
+    "limit": 110
+  },
+  "camera": [
+    "固定"
+  ],
+  "cross_image_prompt_jaccard": {
+    "max": 0.456,
+    "mean": 0.337,
+    "pairs": 45,
+    "top5": [
+      {
+        "a": "01",
+        "b": "05",
+        "jaccard": 0.456
+      },
+      {
+        "a": "06",
+        "b": "10",
+        "jaccard": 0.429
+      },
+      {
+        "a": "08",
+        "b": "10",
+        "jaccard": 0.418
+      },
+      {
+        "a": "04",
+        "b": "07",
+        "jaccard": 0.399
+      },
+      {
+        "a": "02",
+        "b": "09",
+        "jaccard": 0.392
+      }
+    ]
+  },
+  "layer_combinations_unique": false,
+  "layer_combinations_note": "节奏模板有意统一；动作独立性看 部件/语义 与 prompt Jaccard，本字段仅参考，不作阈值",
+  "protection_style": {
+    "01-B1": [
+      "white",
+      "line art",
+      "no glow / blur"
+    ],
+    "01-B2": [
+      "white",
+      "line art",
+      "preserve",
+      "off-path",
+      "remain solid",
+      "no glow / blur"
+    ],
+    "01-B3": [
+      "white",
+      "line art",
+      "preserve",
+      "no glow / blur"
+    ],
+    "01-B4": [
+      "white",
+      "line art",
+      "preserve",
+      "no glow / blur"
+    ],
+    "02-B1": [
+      "white",
+      "line art",
+      "preserve",
+      "no glow / blur"
+    ],
+    "02-B2": [
+      "white",
+      "line art",
+      "preserve",
+      "remain solid"
+    ],
+    "02-B3": [
+      "white",
+      "preserve",
+      "add no lines"
+    ],
+    "02-B4": [
+      "white",
+      "line art",
+      "preserve",
+      "no glow / blur"
+    ],
+    "03-B1": [
+      "white",
+      "line art",
+      "preserve",
+      "no glow / blur"
+    ],
+    "03-B2": [
+      "outside the ... mask",
+      "remain solid"
+    ],
+    "03-B3": [
+      "white",
+      "line art",
+      "preserve",
+      "no glow / blur"
+    ],
+    "03-B4": [
+      "white",
+      "line art",
+      "preserve",
+      "no glow / blur"
+    ],
+    "04-B1": [
+      "white",
+      "line art",
+      "preserve",
+      "no glow / blur"
+    ],
+    "04-B2": [
+      "white",
+      "preserve",
+      "remain solid"
+    ],
+    "04-B3": [
+      "unchanged"
+    ],
+    "04-B4": [
+      "white",
+      "line art",
+      "preserve",
+      "no glow / blur"
+    ],
+    "05-B1": [
+      "white",
+      "line art",
+      "preserve",
+      "remain solid",
+      "no glow / blur"
+    ],
+    "05-B2": [
+      "white",
+      "line art",
+      "preserve",
+      "remain solid"
+    ],
+    "05-B3": [
+      "off-path",
+      "no glow / blur"
+    ],
+    "05-B4": [
+      "white",
+      "line art",
+      "preserve",
+      "no glow / blur"
+    ],
+    "06-B1": [
+      "white",
+      "line art",
+      "preserve",
+      "no glow / blur"
+    ],
+    "06-B2": [
+      "white",
+      "line art",
+      "preserve",
+      "remain solid"
+    ],
+    "06-B3": [
+      "no glow / blur",
+      "add no lines"
+    ],
+    "06-B4": [
+      "white",
+      "line art",
+      "preserve",
+      "no glow / blur"
+    ],
+    "07-B1": [
+      "white",
+      "line art",
+      "preserve",
+      "no glow / blur"
+    ],
+    "07-B2": [
+      "white",
+      "preserve",
+      "remain solid"
+    ],
+    "07-B3": [
+      "white",
+      "preserve",
+      "remain solid"
+    ],
+    "07-B4": [
+      "white",
+      "line art",
+      "preserve",
+      "no glow / blur"
+    ],
+    "08-B1": [
+      "white",
+      "line art",
+      "preserve",
+      "no glow / blur"
+    ],
+    "08-B2": [
+      "white",
+      "line art",
+      "preserve",
+      "remain solid"
+    ],
+    "08-B3": [
+      "white",
+      "preserve"
+    ],
+    "08-B4": [
+      "white",
+      "line art",
+      "preserve",
+      "no glow / blur"
+    ],
+    "09-B1": [
+      "white",
+      "line art",
+      "remain solid"
+    ],
+    "09-B2": [
+      "white",
+      "line art",
+      "preserve",
+      "no glow / blur"
+    ],
+    "09-B3": [
+      "white",
+      "preserve"
+    ],
+    "09-B4": [
+      "white",
+      "line art",
+      "preserve",
+      "unchanged",
+      "no glow / blur"
+    ],
+    "10-B1": [
+      "white",
+      "line art",
+      "preserve",
+      "no glow / blur"
+    ],
+    "10-B2": [
+      "white",
+      "line art",
+      "preserve"
+    ],
+    "10-B3": [
+      "remain solid",
+      "no glow / blur"
+    ],
+    "10-B4": [
+      "white",
+      "line art",
+      "preserve",
+      "no glow / blur"
+    ]
+  },
+  "by_image": {
+    "01": {
+      "部件": "左侧风机叶片",
+      "beats": 4,
+      "layers": [
+        "主体",
+        "电力",
+        "电力＋次级",
+        "静止"
+      ],
+      "planned_template": [
+        {
+          "id": "01-B1",
+          "t0": 0.0,
+          "t1": 1.2,
+          "layers": [
+            "主体"
+          ]
+        },
+        {
+          "id": "01-B2",
+          "t0": 1.2,
+          "t1": 3.2,
+          "layers": [
+            "电力"
+          ]
+        },
+        {
+          "id": "01-B3",
+          "t0": 3.2,
+          "t1": 5.2,
+          "layers": [
+            "电力",
+            "次级"
+          ]
+        },
+        {
+          "id": "01-B4",
+          "t0": 5.2,
+          "t1": 6.0,
+          "layers": [
+            "静止"
+          ]
+        }
+      ]
+    },
+    "02": {
+      "部件": "右侧线稿地球",
+      "beats": 4,
+      "layers": [
+        "主体",
+        "电力",
+        "主体＋次级",
+        "静止"
+      ],
+      "planned_template": [
+        {
+          "id": "02-B1",
+          "t0": 0.0,
+          "t1": 1.3,
+          "layers": [
+            "主体"
+          ]
+        },
+        {
+          "id": "02-B2",
+          "t0": 1.3,
+          "t1": 3.8,
+          "layers": [
+            "电力"
+          ]
+        },
+        {
+          "id": "02-B3",
+          "t0": 3.8,
+          "t1": 5.2,
+          "layers": [
+            "主体",
+            "次级"
+          ]
+        },
+        {
+          "id": "02-B4",
+          "t0": 5.2,
+          "t1": 6.0,
+          "layers": [
+            "静止"
+          ]
+        }
+      ]
+    },
+    "03": {
+      "部件": "一枚既有数据方块",
+      "beats": 4,
+      "layers": [
+        "主体",
+        "电力",
+        "主体＋次级",
+        "静止"
+      ],
+      "planned_template": [
+        {
+          "id": "03-B1",
+          "t0": 0.0,
+          "t1": 1.1,
+          "layers": [
+            "主体"
+          ]
+        },
+        {
+          "id": "03-B2",
+          "t0": 1.1,
+          "t1": 3.6,
+          "layers": [
+            "电力"
+          ]
+        },
+        {
+          "id": "03-B3",
+          "t0": 3.6,
+          "t1": 5.3,
+          "layers": [
+            "主体",
+            "次级"
+          ]
+        },
+        {
+          "id": "03-B4",
+          "t0": 5.3,
+          "t1": 6.0,
+          "layers": [
+            "静止"
+          ]
+        }
+      ]
+    },
+    "04": {
+      "部件": "上下两块中央芯片",
+      "beats": 4,
+      "layers": [
+        "主体",
+        "电力",
+        "电力＋次级",
+        "静止"
+      ],
+      "planned_template": [
+        {
+          "id": "04-B1",
+          "t0": 0.0,
+          "t1": 1.4,
+          "layers": [
+            "主体"
+          ]
+        },
+        {
+          "id": "04-B2",
+          "t0": 1.4,
+          "t1": 3.4,
+          "layers": [
+            "电力"
+          ]
+        },
+        {
+          "id": "04-B3",
+          "t0": 3.4,
+          "t1": 5.2,
+          "layers": [
+            "电力",
+            "次级"
+          ]
+        },
+        {
+          "id": "04-B4",
+          "t0": 5.2,
+          "t1": 6.0,
+          "layers": [
+            "静止"
+          ]
+        }
+      ]
+    },
+    "05": {
+      "部件": "右侧冷却柜风机叶轮",
+      "beats": 4,
+      "layers": [
+        "电力",
+        "电力＋主体",
+        "电力＋主体＋次级",
+        "静止"
+      ],
+      "planned_template": [
+        {
+          "id": "05-B1",
+          "t0": 0.0,
+          "t1": 1.1,
+          "layers": [
+            "电力"
+          ]
+        },
+        {
+          "id": "05-B2",
+          "t0": 1.1,
+          "t1": 3.6,
+          "layers": [
+            "主体",
+            "电力"
+          ]
+        },
+        {
+          "id": "05-B3",
+          "t0": 3.6,
+          "t1": 5.2,
+          "layers": [
+            "主体",
+            "电力",
+            "次级"
+          ]
+        },
+        {
+          "id": "05-B4",
+          "t0": 5.2,
+          "t1": 6.0,
+          "layers": [
+            "静止"
+          ]
+        }
+      ]
+    },
+    "06": {
+      "部件": "左侧风机能源卡",
+      "beats": 4,
+      "layers": [
+        "主体",
+        "电力",
+        "电力＋次级",
+        "静止"
+      ],
+      "planned_template": [
+        {
+          "id": "06-B1",
+          "t0": 0.0,
+          "t1": 1.0,
+          "layers": [
+            "主体"
+          ]
+        },
+        {
+          "id": "06-B2",
+          "t0": 1.0,
+          "t1": 3.2,
+          "layers": [
+            "电力"
+          ]
+        },
+        {
+          "id": "06-B3",
+          "t0": 3.2,
+          "t1": 5.1,
+          "layers": [
+            "电力",
+            "次级"
+          ]
+        },
+        {
+          "id": "06-B4",
+          "t0": 5.1,
+          "t1": 6.0,
+          "layers": [
+            "静止"
+          ]
+        }
+      ]
+    },
+    "07": {
+      "部件": "GPU 爆炸图最上层元件",
+      "beats": 4,
+      "layers": [
+        "主体",
+        "电力",
+        "电力＋次级",
+        "静止"
+      ],
+      "planned_template": [
+        {
+          "id": "07-B1",
+          "t0": 0.0,
+          "t1": 1.4,
+          "layers": [
+            "主体"
+          ]
+        },
+        {
+          "id": "07-B2",
+          "t0": 1.4,
+          "t1": 2.8,
+          "layers": [
+            "电力"
+          ]
+        },
+        {
+          "id": "07-B3",
+          "t0": 2.8,
+          "t1": 5.2,
+          "layers": [
+            "电力",
+            "次级"
+          ]
+        },
+        {
+          "id": "07-B4",
+          "t0": 5.2,
+          "t1": 6.0,
+          "layers": [
+            "静止"
+          ]
+        }
+      ]
+    },
+    "08": {
+      "部件": "三列开关节点环",
+      "beats": 4,
+      "layers": [
+        "主体",
+        "电力",
+        "次级",
+        "静止"
+      ],
+      "planned_template": [
+        {
+          "id": "08-B1",
+          "t0": 0.0,
+          "t1": 1.4,
+          "layers": [
+            "主体"
+          ]
+        },
+        {
+          "id": "08-B2",
+          "t0": 1.4,
+          "t1": 3.7,
+          "layers": [
+            "电力"
+          ]
+        },
+        {
+          "id": "08-B3",
+          "t0": 3.7,
+          "t1": 5.2,
+          "layers": [
+            "次级"
+          ]
+        },
+        {
+          "id": "08-B4",
+          "t0": 5.2,
+          "t1": 6.0,
+          "layers": [
+            "静止"
+          ]
+        }
+      ]
+    },
+    "09": {
+      "部件": "第六卡胶囊内液位柱的既有液面边界",
+      "beats": 4,
+      "layers": [
+        "电力",
+        "主体",
+        "次级",
+        "静止"
+      ],
+      "planned_template": [
+        {
+          "id": "09-B1",
+          "t0": 0.0,
+          "t1": 1.6,
+          "layers": [
+            "电力"
+          ]
+        },
+        {
+          "id": "09-B2",
+          "t0": 1.6,
+          "t1": 3.1,
+          "layers": [
+            "主体"
+          ]
+        },
+        {
+          "id": "09-B3",
+          "t0": 3.1,
+          "t1": 5.2,
+          "layers": [
+            "次级"
+          ]
+        },
+        {
+          "id": "09-B4",
+          "t0": 5.2,
+          "t1": 6.0,
+          "layers": [
+            "静止"
+          ]
+        }
+      ]
+    },
+    "10": {
+      "部件": "中央算力卡内齿轮",
+      "beats": 4,
+      "layers": [
+        "主体",
+        "电力",
+        "电力＋次级",
+        "静止"
+      ],
+      "planned_template": [
+        {
+          "id": "10-B1",
+          "t0": 0.0,
+          "t1": 1.2,
+          "layers": [
+            "主体"
+          ]
+        },
+        {
+          "id": "10-B2",
+          "t0": 1.2,
+          "t1": 3.2,
+          "layers": [
+            "电力"
+          ]
+        },
+        {
+          "id": "10-B3",
+          "t0": 3.2,
+          "t1": 5.3,
+          "layers": [
+            "电力",
+            "次级"
+          ]
+        },
+        {
+          "id": "10-B4",
+          "t0": 5.3,
+          "t1": 6.0,
+          "layers": [
+            "静止"
+          ]
+        }
+      ]
+    }
+  },
+  "ok": true,
+  "errors": [],
+  "pending_footage_checks": [
+    "terminal_state_hit（主体几何终态命中且末段持续）",
+    "beat_onset_order（主体起势 → 路径检查点 → 终点 → 次级响应，±2 帧容差）",
+    "on_path_ratio / path_coverage / front_monotonicity / arrival_order",
+    "post_wave_persistence / off_path_growth",
+    "planned_roi_participation（每个规划区域在对应时间段出现有效事件）",
+    "camera_transform（无缩放/平移/呼吸式 reframing）",
+    "terminal_hold（末 0.6–0.8s 近似逐帧无变化，不回到首帧）"
+  ]
+}

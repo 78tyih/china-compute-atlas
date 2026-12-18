@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生成式真运动 · 小样验收</title>
+<style>
+:root{--bg:#fff;--ink:#111;--sub:#666;--grid:#e6e8ec;--blue:#4f8cff;--panel:#fafafa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:56px 32px 80px}
+.kicker{font-size:11px;letter-spacing:.18em;color:var(--blue);font-weight:600;text-transform:uppercase}
+h1{font-size:32px;letter-spacing:-.02em;margin:14px 0 10px;font-weight:650}
+.deck{font-size:14px;line-height:1.8;color:var(--sub);max-width:760px;margin:0 0 40px}
+.rule{height:1px;background:var(--grid);margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{border:1px solid var(--grid);background:var(--panel);padding:14px}
+.card img{width:100%;height:auto;display:block;background:#fff}
+.id{font-size:11px;letter-spacing:.1em;color:var(--blue);font-weight:700;margin:14px 0 6px}
+.name{font-size:16px;font-weight:600;margin:0 0 8px}
+.desc{font-size:12.5px;line-height:1.7;color:var(--sub);min-height:66px}
+.metrics{border-top:1px solid var(--grid);margin-top:12px;padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.m{font-size:11px;color:var(--sub)}
+.m b{display:block;font-size:14px;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.foot{margin-top:44px;border-top:1px solid var(--grid);padding-top:20px;font-size:12px;line-height:1.9;color:var(--sub)}
+.foot b{color:var(--ink)}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.wrap{padding:36px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">CHINA COMPUTE ATLAS · MOTION SAMPLE</div>
+  <h1>生成式真运动 · 三张小样</h1>
+  <p class="deck">路线 A：以静态概念图为 first_frame，逐图一条主体动作提示词，图生视频后转 6 秒单次不循环 GIF。动作由画面里既有部件完成，不再叠加蓝色光效。三张覆盖横向大场景、跨场景平移与高风险装配合拢。</p>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card">
+      <img src="01-风机旋转.gif" alt="风机叶轮旋转">
+      <div class="id">01 · LOW RISK</div>
+      <div class="name">风机叶轮旋转 90°</div>
+      <div class="desc">左侧风机叶片绕固定轮毂顺时针转 90°，减速停住；塔架、雪山、光伏、城市与管路保持静止。避开三叶片 120° 对称终态。</div>
+      <div class="metrics">
+        <div class="m">累积幅度<b>4.307</b></div><div class="m">首尾差<b>13.3%</b></div>
+        <div class="m">新增蓝块<b>0.098</b></div><div class="m">静态区漂移<b>0.467</b></div>
+      </div>
+    </div>
+    <div class="card">
+      <img src="03-方块嵌入.gif" alt="数据方块沿链停靠">
+      <div class="id">03 · MEDIUM RISK</div>
+      <div class="name">数据方块嵌入终端</div>
+      <div class="desc">一枚既有数据方块离开中部方块组，沿七层链水平移动，最终停靠在手机面板左缘，表达一个数据单元交付到终端。</div>
+      <div class="metrics">
+        <div class="m">累积幅度<b>2.821</b></div><div class="m">首尾差<b>5.95%</b></div>
+        <div class="m">新增蓝块<b>0.035</b></div><div class="m">静态区漂移<b>1.385</b></div>
+      </div>
+    </div>
+    <div class="card">
+      <img src="07-GPU装配.gif" alt="GPU 顶层元件下落装配">
+      <div class="id">07 · HIGH RISK</div>
+      <div class="name">GPU 顶层元件合拢</div>
+      <div class="desc">爆炸图最上层盖板沿原装配轴下落，贴合 GPU 主体；内部风扇随盖板落下被合理遮挡，完成装配并保持终态。</div>
+      <div class="metrics">
+        <div class="m">累积幅度<b>2.515</b></div><div class="m">首尾差<b>6.49%</b></div>
+        <div class="m">新增蓝块<b>0.388</b></div><div class="m">静态区漂移<b>1.712</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <b>规格</b>　720×405 · 91 帧 · 15fps · 6.07 秒 · 无 loop 扩展 · MP4 源片同目录保留。<br>
+    <b>验收</b>　机器规格 + 四帧初筛（0/2/4/5.8s）+ 完整播放抽样（每 0.6s 一帧）三层全过；3/3 pass，无黑帧、无串图、无文字闪现、无大面积蓝块扩散。<br>
+    <b>如实披露</b>　生成式路线会重绘局部线稿，静态区无法做到逐像素不变（参照区漂移 0.467–1.712）；03 的波浪线与蓝点群、07 的标注线有轻微重绘，属已知代价而非验收漏检。<br>
+    <b>来源</b>　Kling 4.0 Flash 图生视频 · prompts.json · tasks.json · 验收报告.json · 依据 editorial-comic-motion 技能流程。
+  </div>
+</div>
+</body>
+</html>

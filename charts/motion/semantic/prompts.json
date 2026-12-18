@@ -1,0 +1,62 @@
+[
+  {
+    "id": "01", "src": "charts/东数西算概念图.png", "动作部件": "左侧风机叶片",
+    "语义": "风机叶片绕固定轮毂顺时针旋转 90°，减速停住；不用 120°，避免三叶风机首尾看似相同",
+    "risk": "low",
+    "prompt": "Over six seconds, rotate only the existing wind-turbine blades clockwise by 90 degrees around the fixed hub, easing into a final hold. Keep the tower, mountains, solar panels, racks, bridge, city, pipes and circuit lines perfectly static. Preserve the white background, fine black-gray technical linework and single muted blue #4F8CFF. No new objects, text, glow, trails, color spread, camera motion or looping."
+  },
+  {
+    "id": "02", "src": "charts/Token出海概念图.png", "动作部件": "右侧线稿地球",
+    "语义": "地球在画面平面内绕圆心顺时针旋转 25° 后停住；脑形芯片与弧线不动",
+    "risk": "low",
+    "prompt": "Rotate only the existing line-art globe clockwise in the image plane by 25 degrees around its center, then stop and hold. Keep the brain-shaped chip outline, dense dot core, arc network and independent star cloud perfectly static. Preserve the original white background, fine black-gray linework and muted blue #4F8CFF. No axial redraw, new continents, text, particles, glow, blue diffusion, camera motion or looping."
+  },
+  {
+    "id": "03", "src": "charts/电力到Token概念图.png", "动作部件": "一枚既有数据方块",
+    "语义": "一枚数据方块离开中部方块组，沿七层链水平移动，停靠在手机面板左缘（嵌入动作）",
+    "risk": "medium",
+    "prompt": "Move one existing cube from the central data-block group horizontally along the established chain to the phone panel's left edge, dock beside the phone and hold. Keep the energy sources, building, rack chip, network cube, remaining blocks, icons, phone and wave line fixed. Preserve the white technical-line style and only muted blue #4F8CFF. No new path, object, text, trail, glow, color spread, camera motion or looping."
+  },
+  {
+    "id": "04", "src": "charts/双算力生态概念图.png", "动作部件": "上下两块中央芯片",
+    "语义": "两块芯片短距离垂直相向合拢，贴住水平分隔线上下两侧，形成闭合堆叠",
+    "risk": "high",
+    "prompt": "Move the two existing central square chips vertically toward each other like a closing two-part package, stopping immediately above and below the horizontal divider. Hold the assembled final pose. Keep every fan-shaped line, separator and surrounding detail fixed. Preserve the white background, upper blue linework, lower black-gray linework and single accent #4F8CFF. No new components, text, glow, color bleeding, structural drift, camera motion or looping."
+  },
+  {
+    "id": "05", "src": "charts/智算中心剖面概念图.png", "动作部件": "右侧冷却柜风机叶轮",
+    "语义": "冷却柜风机叶轮绕固定轴旋转 135°，加速再减速，停在新的叶片角度",
+    "risk": "medium",
+    "prompt": "Rotate only the existing impeller inside the right-side cooling fan by 135 degrees around its fixed axle, accelerating gently and then easing to a final hold. Keep the fan housing, cooling cabinet, overhead trays, vertical pipes, server racks and floor piping perfectly static. Preserve the white background, precise black-gray linework and muted blue #4F8CFF. No airflow effects, new objects, text, glow, blue spread, camera motion or looping."
+  },
+  {
+    "id": "06", "src": "charts/绿电与算力概念图.png", "动作部件": "左侧风机能源卡",
+    "语义": "风机能源卡沿既有汇入箭头方向平移到中央闪电圆章边缘，完成一次能源输入后停住",
+    "risk": "medium",
+    "prompt": "Slide the existing wind-energy card from the left energy group along the established incoming arrow direction until it docks at the edge of the central lightning medallion, then hold. Keep the other energy cards, all computing cards, medallion, arrows and bottom icons fixed. Preserve the white background, fine black-gray technical linework and single muted blue #4F8CFF. No new cards, text, trails, glow, color diffusion, camera motion or looping."
+  },
+  {
+    "id": "07", "src": "charts/GPU服务器资产概念图.png", "动作部件": "GPU 爆炸图最上层元件",
+    "语义": "顶部爆炸图最上层元件沿原装配轴下落，贴合 GPU 主体，完成装配并保持终态",
+    "risk": "high",
+    "prompt": "Lower the uppermost existing component of the exploded GPU along its established assembly axis until it seats onto the GPU body, then hold the completed assembly. Keep all other exploded components, circular callouts, middle panels, bottom charts and dotted dividers perfectly static. Preserve the white background, precise black-gray linework and muted blue #4F8CFF. No new parts, labels, glow, blue diffusion, perspective change, camera motion or looping."
+  },
+  {
+    "id": "08", "src": "charts/三大运营商算力概念图.png", "动作部件": "三列开关节点环",
+    "语义": "三列开关节点环依次顺时针转动 60°，像三个机械拨盘接力切换，最后保持新节点位置",
+    "risk": "medium",
+    "prompt": "Turn the three existing switch-node rings clockwise in left-to-right sequence, each by 60 degrees around its own fixed center, until all three hold their new node positions. Keep antennas, rack rows, chips, databases, terminal screens, border and corner marks perfectly static. Preserve the white background, fine black-gray linework and single muted blue #4F8CFF. No new nodes, text, pulses, glow, color spread, camera motion or looping."
+  },
+  {
+    "id": "09", "src": "charts/全球Token价格概念图.png", "动作部件": "第六卡胶囊内液位柱的既有液面边界",
+    "语义": "液面边界沿既有轨道从低位升到高位并停住，形成明确的参数状态切换。注：GPT 证伪了「独立 knob」，原图没有，禁止补画",
+    "risk": "medium",
+    "prompt": "Raise only the existing blue liquid-level boundary inside the sixth card's capsule from its lower position to a clearly higher position along the original track, then stop and hold the new state. Keep the capsule outline, globe, six downward arcs, other five cards, all charts, lists and bottom process icons perfectly static. Preserve the white background and fine black-gray technical linework with muted blue #4F8CFF. Do not add a knob or handle. No text, glow, color diffusion, camera motion or looping."
+  },
+  {
+    "id": "10", "src": "charts/算力机会图.png", "动作部件": "中央算力卡内齿轮",
+    "语义": "齿轮绕固定轴旋转 35° 后停住；非整齿距角度，避免首尾因齿形对称看似相同",
+    "risk": "low",
+    "prompt": "Rotate only the existing gear inside the central computing card by 35 degrees around its fixed axle, then ease to a stop and hold. Keep the three main cards, both thick arrows, outer dotted loop, documents, charts, shield, coins, bar icons and side icons perfectly static. Preserve the white background, precise black-gray linework and single muted blue #4F8CFF. No new objects, text, glow, color diffusion, camera motion or looping."
+  }
+]

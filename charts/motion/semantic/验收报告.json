@@ -1,0 +1,98 @@
+{
+  "items": [
+    {
+      "id": "01",
+      "file": "charts/motion/semantic/01-风机旋转.gif",
+      "frames": 91,
+      "size": [
+        720,
+        405
+      ],
+      "loop": null,
+      "total_sec": 6.07,
+      "mean_frame_diff": 0.856,
+      "max_frame_diff": 4.36,
+      "cumulative_mean": 4.307,
+      "first_last_ratio": 0.133,
+      "blue_ratio_range": [
+        0.3604,
+        0.3897
+      ],
+      "blue_swing_ref": 0.0293,
+      "max_blue_blob_gain": 0.098,
+      "white_ratio_range": [
+        0.605,
+        0.646
+      ],
+      "white_swing_ref": 0.04,
+      "min_frame_luma": 220.3,
+      "action_first_last_ratio": 0.1826,
+      "static_ref_drift": 0.467,
+      "bytes": 5916741,
+      "ok": true
+    },
+    {
+      "id": "03",
+      "file": "charts/motion/semantic/03-方块嵌入.gif",
+      "frames": 91,
+      "size": [
+        720,
+        405
+      ],
+      "loop": null,
+      "total_sec": 6.07,
+      "mean_frame_diff": 0.716,
+      "max_frame_diff": 2.281,
+      "cumulative_mean": 2.821,
+      "first_last_ratio": 0.0595,
+      "blue_ratio_range": [
+        0.2043,
+        0.3224
+      ],
+      "blue_swing_ref": 0.1181,
+      "max_blue_blob_gain": 0.0353,
+      "white_ratio_range": [
+        0.546,
+        0.65
+      ],
+      "white_swing_ref": 0.103,
+      "min_frame_luma": 237.5,
+      "action_first_last_ratio": 0.0961,
+      "static_ref_drift": 1.385,
+      "bytes": 5193033,
+      "ok": true
+    },
+    {
+      "id": "07",
+      "file": "charts/motion/semantic/07-GPU装配.gif",
+      "frames": 91,
+      "size": [
+        720,
+        405
+      ],
+      "loop": null,
+      "total_sec": 6.07,
+      "mean_frame_diff": 0.476,
+      "max_frame_diff": 2.296,
+      "cumulative_mean": 2.515,
+      "first_last_ratio": 0.0649,
+      "blue_ratio_range": [
+        0.6047,
+        0.6397
+      ],
+      "blue_swing_ref": 0.0349,
+      "max_blue_blob_gain": 0.3882,
+      "white_ratio_range": [
+        0.793,
+        0.82
+      ],
+      "white_swing_ref": 0.026,
+      "min_frame_luma": 240.7,
+      "action_first_last_ratio": 0.2329,
+      "static_ref_drift": 1.712,
+      "bytes": 4528613,
+      "ok": true
+    }
+  ],
+  "all_machine_ok": true
+}
