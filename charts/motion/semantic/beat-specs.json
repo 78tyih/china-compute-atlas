@@ -7,6 +7,7 @@
       "base": "01-风机旋转.gif",
       "out": "01-分镜小样.gif",
       "base_layer": "生成式主体层：风轮真运动（已三层验收通过）",
+      "subject_before_events": true,
       "freeze_at": 5.2,
       "rois": {
         "rotor": [0.02, 0.14, 0.34, 0.62],
@@ -18,14 +19,70 @@
       "paths": {
         "west": {"mask": "strict_blue", "axis": "x", "from": 0.10, "to": 0.52, "x": [0.08, 0.53], "y": [0.33, 0.70]},
         "east": {"mask": "strict_blue", "axis": "x", "from": 0.52, "to": 0.93, "x": [0.51, 0.94], "y": [0.28, 0.70]},
-        "bottom": {"mask": "blue_ish", "axis": "x", "from": 0.06, "to": 0.94, "x": [0.04, 0.96], "y": [0.56, 0.90], "line_stagger": 0.035},
+        "bottom": {"mask": "blue_ish", "axis": "x", "from": 0.06, "to": 0.94, "x": [0.04, 0.96], "y": [0.56, 0.90], "line_stagger": 0.035, "stagger_from": 0.56, "stagger_span": 0.34},
         "city": {"mask": "strict_blue", "axis": "x", "from": 0.76, "to": 0.98, "x": [0.76, 0.99], "y": [0.20, 0.62], "mode": "hold"}
       },
       "events": [
-        {"beat": "01-B2", "layer": "电力", "path": "west", "t0": 1.2, "t1": 3.2},
-        {"beat": "01-B3", "layer": "电力", "path": "east", "t0": 3.2, "t1": 4.3},
-        {"beat": "01-B3", "layer": "电力", "path": "bottom", "t0": 4.3, "t1": 5.05},
-        {"beat": "01-B3", "layer": "次级", "path": "city", "t0": 4.9, "t1": 5.2}
+        {"beat": "01-B2", "layer": "电力", "path": "west", "roi": "west_pipe", "t0": 1.2, "t1": 3.2},
+        {"beat": "01-B3", "layer": "电力", "path": "east", "roi": "east_pipe", "t0": 3.2, "t1": 4.3},
+        {"beat": "01-B3", "layer": "电力", "path": "bottom", "roi": "bottom_lines", "t0": 4.3, "t1": 5.05},
+        {"beat": "01-B3", "layer": "次级", "path": "city", "roi": "city", "t0": 4.9, "t1": 5.2}
+      ]
+    },
+    "05": {
+      "部件": "右侧冷却柜风机叶轮",
+      "base": "05-冷却柜叶轮.gif",
+      "out": "05-分镜小样.gif",
+      "base_layer": "生成式主体层：冷却叶轮（默认 768P 模型偏保守，主体动作弱，已如实披露）",
+      "subject_roi": "fan",
+      "subject_before_events": false,
+      "freeze_at": 5.2,
+      "rois": {
+        "fan": [0.66, 0.02, 0.82, 0.70],
+        "tray": [0.04, 0.16, 0.80, 0.46],
+        "verticals": [0.36, 0.38, 0.62, 0.84],
+        "floor": [0.30, 0.68, 0.62, 0.86],
+        "racks": [0.04, 0.28, 0.36, 0.72]
+      },
+      "paths": {
+        "tray": {"mask": "strict_blue", "axis": "x", "from": 0.06, "to": 0.78, "x": [0.04, 0.80], "y": [0.16, 0.46], "line_stagger": 0.020, "stagger_from": 0.16, "stagger_span": 0.30},
+        "verticals": {"mask": "strict_blue", "axis": "y", "from": 0.40, "to": 0.82, "x": [0.36, 0.62], "y": [0.38, 0.84], "line_stagger": 0.045, "stagger_from": 0.36, "stagger_span": 0.26},
+        "floor": {"mask": "blue_ish", "axis": "x", "from": 0.30, "to": 0.62, "x": [0.29, 0.63], "y": [0.68, 0.86]},
+        "racks": {"mask": "blue_ish", "axis": "x", "from": 0.04, "to": 0.36, "x": [0.04, 0.36], "y": [0.28, 0.72], "mode": "hold"}
+      },
+      "events": [
+        {"beat": "05-B1", "layer": "电力", "path": "tray", "roi": "tray", "t0": 0.0, "t1": 1.1},
+        {"beat": "05-B2", "layer": "电力＋主体", "path": "verticals", "roi": "verticals", "t0": 1.1, "t1": 3.6},
+        {"beat": "05-B3", "layer": "电力", "path": "floor", "roi": "floor", "path_weighted": true, "t0": 3.6, "t1": 4.8},
+        {"beat": "05-B3", "layer": "次级", "path": "racks", "roi": "racks", "path_weighted": true, "t0": 4.8, "t1": 5.2}
+      ]
+    },
+    "10": {
+      "部件": "中央算力卡内齿轮",
+      "base": "10-算力卡齿轮.gif",
+      "out": "10-分镜小样.gif",
+      "base_layer": "生成式主体层：算力卡齿轮（默认 768P 模型偏保守，主体动作弱，已如实披露）",
+      "subject_roi": "gear",
+      "subject_before_events": true,
+      "freeze_at": 5.3,
+      "rois": {
+        "gear": [0.44, 0.40, 0.56, 0.60],
+        "arrow_left": [0.32, 0.42, 0.42, 0.60],
+        "arrow_right": [0.59, 0.42, 0.69, 0.60],
+        "loop": [0.03, 0.05, 0.97, 0.95],
+        "icons": [0.03, 0.05, 0.97, 0.95]
+      },
+      "paths": {
+        "arrow_left": {"mask": "strict_blue", "axis": "x", "from": 0.33, "to": 0.41, "x": [0.32, 0.42], "y": [0.44, 0.58]},
+        "arrow_right": {"mask": "strict_blue", "axis": "x", "from": 0.60, "to": 0.68, "x": [0.59, 0.69], "y": [0.44, 0.58]},
+        "loop": {"mask": "blue_ish", "axis": "angle", "from": 0.01, "to": 0.99, "x": [0.03, 0.97], "y": [0.05, 0.95], "center": [0.50, 0.50], "radii": [0.46, 0.44], "ring": [0.84, 1.18]},
+        "icons": {"mask": "strict_blue", "axis": "angle", "from": 0.01, "to": 0.99, "x": [0.03, 0.97], "y": [0.05, 0.95], "center": [0.50, 0.50], "radii": [0.46, 0.44], "ring": [0.84, 1.18], "mode": "hold"}
+      },
+      "events": [
+        {"beat": "10-B2", "layer": "电力", "path": "arrow_left", "roi": "arrow_left", "t0": 1.2, "t1": 2.2},
+        {"beat": "10-B2", "layer": "电力", "path": "arrow_right", "roi": "arrow_right", "t0": 2.2, "t1": 3.2},
+        {"beat": "10-B3", "layer": "电力", "path": "loop", "roi": "loop", "path_weighted": true, "t0": 3.2, "t1": 5.0},
+        {"beat": "10-B3", "layer": "次级", "path": "icons", "roi": "icons", "path_weighted": true, "t0": 5.0, "t1": 5.3}
       ]
     }
   }

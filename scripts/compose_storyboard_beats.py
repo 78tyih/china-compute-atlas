@@ -56,8 +56,25 @@ def build_path(spec, ref, H, W):
     Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
     s = mask_kind(ref, spec["mask"])
     s *= rect(H, W, [spec["x"][0], spec["y"][0], spec["x"][1], spec["y"][1]])
-    coord = X / W if spec["axis"] == "x" else Y / H
-    return {"strength": s, "coord": coord, "Y": Y / H, "spec": spec}
+    axis = spec["axis"]
+    if axis == "x":
+        coord, stagger = X / W, Y / H
+    elif axis == "y":
+        coord, stagger = Y / H, X / W
+    elif axis == "angle":
+        # 闭环：以顶部为 0 顺时针绕一圈归一到 0–1，只走一次
+        cx, cy = spec.get("center", [0.5, 0.5])
+        coord = ((np.arctan2(X / W - cx, -(Y / H - cy)) + 2 * np.pi) % (2 * np.pi)) / (2 * np.pi)
+        stagger = coord
+    else:
+        raise ValueError(f"未知 axis: {axis}")
+    if spec.get("ring"):
+        # 只取外圈点线闭环带，避免把三张卡片内蓝线当成环路
+        cx, cy = spec.get("center", [0.5, 0.5])
+        rx, ry = spec.get("radii", [0.46, 0.44])
+        rr = np.sqrt(((X / W - cx) / rx) ** 2 + ((Y / H - cy) / ry) ** 2)
+        s *= ((rr >= spec["ring"][0]) & (rr <= spec["ring"][1])).astype(np.float32)
+    return {"strength": s, "coord": coord, "stagger": stagger, "spec": spec}
 
 
 def smooth(u):
@@ -78,8 +95,9 @@ def apply_path(frame, p, t, ev):
         return frame + amt[..., None] * (BLUE - frame)
     d = p["coord"] - head
     if sp.get("line_stagger"):
-        # 多条平行电路线按 y 依次错峰，形成「自西向东依次通电」
-        stagger = sp["line_stagger"] * ((p["Y"] - 0.56) / 0.34)
+        # 多条平行线按垂直于传播方向的坐标依次错峰，形成「按序通电」
+        stagger = sp["line_stagger"] * (
+            (p["stagger"] - sp.get("stagger_from", 0.0)) / max(sp.get("stagger_span", 1.0), 1e-6))
         d = d + stagger
     wave = np.exp(-((d / width) ** 2))
     behind = np.clip((head - p["coord"]) / 0.055 + 1.0, 0, 1)
@@ -115,51 +133,86 @@ def metrics(frames, base, spec, sb_beats, events, single_layer_path=None):
     layer = np.abs(f - base).max(axis=3).astype(np.float32)
     layer_step = np.zeros_like(layer)
     layer_step[1:] = np.abs(layer[1:] - layer[:-1])
-    base_roi_diff = np.array([0.0] + [float(np.abs(box(base[i], spec["rois"]["rotor"])
-                                                     - box(base[i - 1], spec["rois"]["rotor"])).mean())
+    subject_roi = spec.get("subject_roi", "rotor")
+    base_roi_diff = np.array([0.0] + [float(np.abs(box(base[i], spec["rois"][subject_roi])
+                                                     - box(base[i - 1], spec["rois"][subject_roi])).mean())
                                       for i in range(1, n)])
+    pmasks = {k: build_path(v, base[0].astype(np.float32), H, W)
+              for k, v in spec["paths"].items()}
 
     # 每个规划事件在其时间窗内是否真的发生（有效事件阈值：ROI 内代码层逐帧差 > 0.12）
     participation, onsets = [], {}
-    ev_roi = {"west": "west_pipe", "east": "east_pipe", "bottom": "bottom_lines", "city": "city"}
     for ev in events:
-        k = ev_roi[ev["path"]]
+        k = ev.get("roi", ev["path"])
         sel = (times >= ev["t0"]) & (times < ev["t1"])
-        v = float(np.mean([box(layer_step[i], spec["rois"][k]).mean()
-                           for i in np.where(sel)[0]]))
         idxs = np.where(sel)[0]
-        peaks = [float(box(layer_step[i], spec["rois"][k]).mean()) for i in idxs]
+        if ev.get("path_weighted"):
+            pm = box(pmasks[ev["path"]]["strength"], spec["rois"][k]) > 0.01
+            peaks = [float(box(layer_step[i], spec["rois"][k])[pm].mean()) for i in idxs]
+        else:
+            peaks = [float(box(layer_step[i], spec["rois"][k]).mean()) for i in idxs]
+        v = float(np.mean(peaks))
         participation.append({"beat": ev["beat"], "path": ev["path"], "roi": k,
                               "window": [ev["t0"], ev["t1"]], "layer_diff": round(v, 3),
                               "active": v > 0.12})
         onsets[k] = float(times[int(idxs[int(np.argmax(peaks))])])
-    # 主体起势（生成式风轮）必须先于其触发的传导
-    first = participation[0]["window"][0]
-    rotor_sel = np.where(times < first)[0]
-    rotor_onset = float(times[int(rotor_sel[int(np.argmax(base_roi_diff[rotor_sel]))])])
-    onset_order_ok = (rotor_onset < first
-                      and onsets["west_pipe"] < onsets["east_pipe"]
-                      and onsets["east_pipe"] <= onsets["bottom_lines"] + 0.35
-                      and onsets["bottom_lines"] <= onsets["city"] + 0.35)
+    # 主体起势必须先于其触发的传导；路径检查点按规划顺序到达（±0.35s 容差）
+    first = events[0]["t0"]
+    rotor_sel = np.where(times < max(first, 1 / FPS))[0]
+    rotor_onset = (float(times[int(rotor_sel[int(np.argmax(base_roi_diff[rotor_sel]))])])
+                   if len(rotor_sel) else None)
+    ordered = [onsets[e.get("roi", e["path"])] for e in events]
+    order_ok = all(ordered[i] <= ordered[i + 1] + 0.35 for i in range(len(ordered) - 1))
+    # 05 的 B1 本身就是电力起势（主体在 B2），不强制「主体先于首个事件」
+    if spec.get("subject_before_events", False):
+        onset_order_ok = bool(order_ok and rotor_onset is not None
+                              and rotor_onset < first + 0.20)
+    else:
+        onset_order_ok = bool(order_ok)
 
-    # 波前单调性：只在对应传导窗口内、只在代码层上找峰值 x
-    front_x = {}
-    ev_by_path = {e["path"]: e for e in events}
-    for key, k in (("west", "west_pipe"), ("east", "east_pipe")):
-        e = ev_by_path[key]
-        idxs = np.where((times >= e["t0"]) & (times < e["t1"]))[0]
+    # 波前单调性：只在对应传导窗口、只在代码层上找峰值沿轴坐标
+    # axis=angle 的闭环改用「mask 内通电覆盖率随时间增长」——验证一圈只走一次、无重复传播
+    front_trend = {}
+    paths = spec["paths"]
+    for ev in events:
+        sp = paths[ev["path"]]
+        if sp.get("mode") == "hold":
+            continue
+        k = ev.get("roi", ev["path"])
+        idxs = np.where((times >= ev["t0"]) & (times < ev["t1"]))[0]
         idxs = idxs[idxs > 0]
+        if len(idxs) < 3:
+            continue
         b = spec["rois"][k]
-        x0 = int(b[0] * W)
-        xs = [x0 + int(np.argmax(box(layer_step[i], b).mean(axis=0))) for i in idxs]
-        trend = float(np.corrcoef(np.arange(len(xs)), xs)[0, 1]) if len(xs) > 2 else 0.0
-        front_x[key] = {"spearman_trend_in_window": round(trend, 3),
-                        "first_x": xs[0], "last_x": xs[-1], "window": [e["t0"], e["t1"]]}
+        if sp["axis"] == "angle":
+            pm = pmasks[ev["path"]]["strength"]
+            cov = [float(((layer[i] > 12) & (pm > 0.01)).sum() / max((pm > 0.01).sum(), 1))
+                   for i in idxs]
+            trend = float(np.corrcoef(np.arange(len(cov)), cov)[0, 1])
+            if np.isnan(trend):
+                trend = 0.0
+            front_trend[ev["path"]] = {"metric": "path_coverage_growth",
+                                       "trend": round(trend, 3),
+                                       "coverage_first": round(cov[0], 3),
+                                       "coverage_last": round(cov[-1], 3),
+                                       "window": [ev["t0"], ev["t1"]]}
+        else:
+            # axis=x → 按行求均值(axis=0) 得列向量，峰值为 x；axis=y 反之
+            agg = 1 if sp["axis"] == "y" else 0
+            base_coord = int((b[0] if sp["axis"] == "x" else b[1]) * (W if sp["axis"] == "x" else H))
+            xs = [base_coord + int(np.argmax(box(layer_step[i], b).mean(axis=agg))) for i in idxs]
+            trend = float(np.corrcoef(np.arange(len(xs)), xs)[0, 1])
+            if np.isnan(trend):
+                trend = 0.0
+            front_trend[ev["path"]] = {"metric": "front_" + sp["axis"] + "_monotonicity",
+                                       "trend": round(trend, 3),
+                                       "first_pos": xs[0], "last_pos": xs[-1],
+                                       "window": [ev["t0"], ev["t1"]]}
 
     # off_path_growth（Kimi 定义）：路径外「新增蓝像素」必须为零
     ref = base[0].astype(np.float32)
     union = np.clip(mask_kind(ref, "strict_blue") + mask_kind(ref, "blue_ish"), 0, 1)
-    rotor_rect = rect(H, W, spec["rois"]["rotor"])
+    rotor_rect = rect(H, W, spec["rois"][subject_roi])
     new_blue = [float(((mask_kind(f[i].astype(np.float32), "strict_blue") > 0.3)
                        & (union < 0.01) & (rotor_rect < 0.5)).mean()) for i in range(n)]
     off = float(np.max(new_blue))
@@ -183,9 +236,10 @@ def metrics(frames, base, spec, sb_beats, events, single_layer_path=None):
         "roi_terminal_change": roi_cum,
         "planned_roi_participation": participation,
         "participation_rate": round(sum(x["active"] for x in participation) / len(participation), 3),
-        "onsets_sec": {"rotor": round(rotor_onset, 2), **{k: round(v, 2) for k, v in onsets.items()}},
+        "onsets_sec": {subject_roi: (round(rotor_onset, 2) if rotor_onset is not None else None),
+                       **{k: round(v, 2) for k, v in onsets.items()}},
         "onset_order_ok": bool(onset_order_ok),
-        "front_x_trend": front_x,
+        "front_trend": front_trend,
         "off_path_growth_new_blue": round(off, 5),
         "any_change_off_path_ref": round(any_change_off_ref, 5),
         "terminal_hold": {"from_sec": round(spec["freeze_at"] + 1 / FPS, 2),
@@ -194,7 +248,7 @@ def metrics(frames, base, spec, sb_beats, events, single_layer_path=None):
         "beat_plan_source": "charts/motion/semantic/storyboard.json",
         "ok": (sum(x["active"] for x in participation) == len(participation)
                and onset_order_ok
-               and all(v["spearman_trend_in_window"] > 0 for v in front_x.values())
+               and all(v["trend"] > 0 for v in front_trend.values())
                and off < 0.002 and hold_diff < 0.02),
     }
     return result

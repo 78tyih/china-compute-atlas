@@ -71,23 +71,35 @@
     "city": 5.07
   },
   "onset_order_ok": true,
-  "front_x_trend": {
+  "front_trend": {
     "west": {
-      "spearman_trend_in_window": 0.853,
-      "first_x": 144,
-      "last_x": 153,
+      "metric": "front_x_monotonicity",
+      "trend": 0.853,
+      "first_pos": 144,
+      "last_pos": 153,
       "window": [
         1.2,
         3.2
       ]
     },
     "east": {
-      "spearman_trend_in_window": 0.976,
-      "first_x": 382,
-      "last_x": 624,
+      "metric": "front_x_monotonicity",
+      "trend": 0.976,
+      "first_pos": 382,
+      "last_pos": 624,
       "window": [
         3.2,
         4.3
+      ]
+    },
+    "bottom": {
+      "metric": "front_x_monotonicity",
+      "trend": 0.514,
+      "first_pos": 310,
+      "last_pos": 437,
+      "window": [
+        4.3,
+        5.05
       ]
     }
   },

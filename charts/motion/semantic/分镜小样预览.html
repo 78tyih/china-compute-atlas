@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分镜动效验收 · Eagle</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#14181e;--sub:#69727e;--line:#e2e6ec;--accent:#4F8CFF;--soft:#eaf0ff;--chip:#f1f3f6}
+html[data-theme="dark"]{--bg:#151a20;--panel:#1b222b;--ink:#eef1f5;--sub:#9aa5b4;--line:#2b3440;--accent:#6fa0ff;--soft:#1e2b43;--chip:#232c37}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.6}
+.wrap{max-width:1240px;margin:0 auto;padding:34px 26px 70px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:1px solid var(--line);padding-bottom:22px}
+.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--sub);text-transform:uppercase;margin:0 0 9px}
+h1{font-size:27px;margin:0 0 8px;font-weight:650}
+.lede{font-size:13px;color:var(--sub);margin:0;max-width:760px}
+.ctrl{display:flex;gap:8px;flex-shrink:0}
+button{font:inherit;font-size:12px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+h2{font-size:17px;margin:36px 0 6px;font-weight:640}
+.note{font-size:12.5px;color:var(--sub);margin:0 0 18px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.badge{font-size:11.5px;color:var(--sub);border:1px solid var(--line);background:var(--panel);border-radius:5px;padding:5px 10px}
+.badge b{color:var(--ink)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.card .img{background:#fff;border-bottom:1px solid var(--line)}
+.card img{display:block;width:100%}
+.card .meta{padding:12px 14px 14px}
+.card .id{font-size:11px;font-weight:700;color:#fff;background:var(--accent);border-radius:4px;padding:2px 7px;margin-right:7px}
+.card .tt{font-size:12.5px;font-weight:640}
+.card .ds{font-size:11px;color:var(--sub);margin:7px 0 0}
+.kv{display:flex;gap:10px;flex-wrap:wrap;margin-top:9px;font-size:10.5px;color:var(--sub)}
+.kv span{background:var(--chip);border-radius:4px;padding:3px 7px}
+.full{margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:11.5px;background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+th{text-align:left;color:var(--sub);font-weight:600;padding:9px 12px;border-bottom:1px solid var(--line)}
+td{padding:9px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.ok{color:var(--accent);font-weight:650}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--sub)}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}header{flex-direction:column}}
+</style></head><body><div class="wrap">
+<header><div>
+<p class="eyebrow">China Compute Atlas / Eagle acceptance</p>
+<h1 data-zh="分镜动效验收 · 3 张小样" data-en="Storyboard motion acceptance · 3 samples">分镜动效验收 · 3 张小样</h1>
+<p class="lede" id="lede"></p>
+<div class="badges" id="badges"></div>
+</div><div class="ctrl"><button id="langBtn">EN</button><button id="themeBtn">夜间</button></div></header>
+
+<h2 data-zh="01 · 三张分镜成片（6 秒单次 GIF）" data-en="01 · Three beat composites (6s single-play GIFs)">01 · 三张分镜成片（6 秒单次 GIF）</h2>
+<p class="note" data-zh="图内零文字；白底与黑灰线稿不动，蓝色只沿既有路径逐段通电。三张分别覆盖水平开放路径、垂直分支路径、外圈闭环。"
+   data-en="No text inside images; white background and line art untouched; blue energizes only along existing paths. Covers horizontal open, vertical branch and dotted-loop choreography.">图内零文字；白底与黑灰线稿不动，蓝色只沿既有路径逐段通电。三张分别覆盖水平开放路径、垂直分支路径、外圈闭环。</p>
+<div class="grid3" id="cards"></div>
+
+<h2 data-zh="02 · 同步动态验收总览" data-en="02 · Synchronized animated acceptance sheet">02 · 同步动态验收总览</h2>
+<p class="note" data-zh="三格取各自源 GIF 同一帧同步播放；总览自身也是 6 秒单次不循环 GIF，能证明动画存在，而不是只有首中尾静帧。"
+   data-en="Three cells play matching frames in sync; the sheet itself is a 6s single-play GIF, proving motion rather than showing only static frames.">三格取各自源 GIF 同一帧同步播放；总览自身也是 6 秒单次不循环 GIF，能证明动画存在，而不是只有首中尾静帧。</p>
+<div class="card full"><div class="img"><img src="动态验收-分镜小样.gif" alt=""></div></div>
+
+<h2 data-zh="03 · 三图四拍对比（零文字）" data-en="03 · Three-image four-beat comparison (zero text)">03 · 三图四拍对比（零文字）</h2>
+<p class="note" data-zh="每行一张图，0.6 / 2.2 / 3.9 / 5.6 秒四个时刻；通电区域按因果顺序逐段点亮，末拍稳定。"
+   data-en="One row per image at 0.6 / 2.2 / 3.9 / 5.6s; energized regions light up in causal order and hold at the end.">每行一张图，0.6 / 2.2 / 3.9 / 5.6 秒四个时刻；通电区域按因果顺序逐段点亮，末拍稳定。</p>
+<div class="card full"><div class="img"><img src="分镜小样-三图四拍对比.png" alt=""></div></div>
+
+<h2 data-zh="04 · 成片验收指标" data-en="04 · Footage acceptance metrics">04 · 成片验收指标</h2>
+<p class="note" data-zh="在代码层 |成片 − 生成式底层| 上测事件，避免主体层持续重绘污染；全帧幅度仅作参考，不作阈值。"
+   data-en="Events measured on the code layer |composite − generative base| so subject redraw cannot contaminate them; full-frame amplitude is reference only.">在代码层 |成片 − 生成式底层| 上测事件，避免主体层持续重绘污染；全帧幅度仅作参考，不作阈值。</p>
+<table id="tbl"></table>
+<p class="note" id="disclosure" style="margin-top:14px"></p>
+<footer id="foot"></footer>
+</div>
+<script id="d" type="application/json">{"eagle":{"library":"Sera 资源库","folder":"动态GIF · 算力产业分镜动效验收（3 张）","folder_id":"MXSD1A8PIMWJ6","tags":["中国算力产业地图","分镜动效","beat编排","6秒单次","GIF"],"items":[{"file":"01-分镜小样.gif","name":"分镜小样 01 · 水平开放路径（6秒）","eagle_item_id":"MXSD1AN7GL827","folder_ok":true,"ok":true},{"file":"05-分镜小样.gif","name":"分镜小样 05 · 垂直分支路径（6秒）","eagle_item_id":"MXSD1BLQNWTNR","folder_ok":true,"ok":true},{"file":"10-分镜小样.gif","name":"分镜小样 10 · 外圈闭环（6秒）","eagle_item_id":"MXSD1CJY0W4DI","folder_ok":true,"ok":true},{"file":"动态验收-分镜小样.gif","name":"动态验收总览 · 3 套分镜同步播放","eagle_item_id":"MXSD1DI4LLBWV","folder_ok":true,"ok":true}]},"reports":{"01":{"image":"01","frames":91,"size":[720,405],"total_sec":6.07,"cumulative_mean_ref":4.675,"mean_frame_diff_ref":0.731,"first_last_ratio_ref":0.1695,"roi_terminal_change":{"rotor":0.2181,"west_pipe":0.3081,"east_pipe":0.378,"bottom_lines":0.1972,"city":0.4268},"planned_roi_participation":[{"beat":"01-B2","path":"west","roi":"west_pipe","window":[1.2,3.2],"layer_diff":0.209,"active":true},{"beat":"01-B3","path":"east","roi":"east_pipe","window":[3.2,4.3],"layer_diff":0.46,"active":true},{"beat":"01-B3","path":"bottom","roi":"bottom_lines","window":[4.3,5.05],"layer_diff":0.144,"active":true},{"beat":"01-B3","path":"city","roi":"city","window":[4.9,5.2],"layer_diff":0.282,"active":true}],"participation_rate":1.0,"onsets_sec":{"rotor":0.2,"west_pipe":2.4,"east_pipe":3.93,"bottom_lines":4.67,"city":5.07},"onset_order_ok":true,"front_trend":{"west":{"metric":"front_x_monotonicity","trend":0.853,"first_pos":144,"last_pos":153,"window":[1.2,3.2]},"east":{"metric":"front_x_monotonicity","trend":0.976,"first_pos":382,"last_pos":624,"window":[3.2,4.3]},"bottom":{"metric":"front_x_monotonicity","trend":0.514,"first_pos":310,"last_pos":437,"window":[4.3,5.05]}},"off_path_growth_new_blue":0.00128,"any_change_off_path_ref":0.05862,"terminal_hold":{"from_sec":5.27,"mean_frame_diff":0.0,"boundary_frame_diff_ref":1.9442},"beat_plan_source":"charts/motion/semantic/storyboard.json","ok":true,"out":"charts/motion/semantic/01-分镜小样.gif","single_power_layer_ref":{"cumulative_mean":4.492,"mean_frame_diff":0.872,"roi_terminal_change":{"rotor":0.1915,"west_pipe":0.2679,"east_pipe":0.3349,"bottom_lines":0.1592,"city":0.3767}},"cumulative_gain_vs_single_layer_ref":0.041,"newly_active_rois_vs_single_layer":["rotor","west_pipe","east_pipe","bottom_lines","city"]},"05":{"image":"05","frames":91,"size":[720,405],"total_sec":6.07,"cumulative_mean_ref":3.483,"mean_frame_diff_ref":0.448,"first_last_ratio_ref":0.0903,"roi_terminal_change":{"fan":0.1606,"tray":0.169,"verticals":0.2739,"floor":0.1392,"racks":0.0832},"planned_roi_participation":[{"beat":"05-B1","path":"tray","roi":"tray","window":[0.0,1.1],"layer_diff":0.177,"active":true},{"beat":"05-B2","path":"verticals","roi":"verticals","window":[1.1,3.6],"layer_diff":0.425,"active":true},{"beat":"05-B3","path":"floor","roi":"floor","window":[3.6,4.8],"layer_diff":2.688,"active":true},{"beat":"05-B3","path":"racks","roi":"racks","window":[4.8,5.2],"layer_diff":2.607,"active":true}],"participation_rate":1.0,"onsets_sec":{"fan":0.0,"tray":0.6,"verticals":2.33,"floor":4.27,"racks":5.0},"onset_order_ok":true,"front_trend":{"tray":{"metric":"front_x_monotonicity","trend":0.974,"first_pos":60,"last_pos":468,"window":[0.0,1.1]},"verticals":{"metric":"front_y_monotonicity","trend":0.679,"first_pos":168,"last_pos":169,"window":[1.1,3.6]},"floor":{"metric":"front_x_monotonicity","trend":0.766,"first_pos":281,"last_pos":414,"window":[3.6,4.8]}},"off_path_growth_new_blue":0.00077,"any_change_off_path_ref":0.04229,"terminal_hold":{"from_sec":5.27,"mean_frame_diff":0.0,"boundary_frame_diff_ref":0.5523},"beat_plan_source":"charts/motion/semantic/storyboard.json","ok":true,"out":"charts/motion/semantic/05-分镜小样.gif"},"10":{"image":"10","frames":91,"size":[720,405],"total_sec":6.07,"cumulative_mean_ref":1.835,"mean_frame_diff_ref":0.406,"first_last_ratio_ref":0.0471,"roi_terminal_change":{"gear":0.1682,"arrow_left":0.058,"arrow_right":0.0523,"loop":0.0557,"icons":0.0557},"planned_roi_participation":[{"beat":"10-B2","path":"arrow_left","roi":"arrow_left","window":[1.2,2.2],"layer_diff":0.308,"active":true},{"beat":"10-B2","path":"arrow_right","roi":"arrow_right","window":[2.2,3.2],"layer_diff":0.301,"active":true},{"beat":"10-B3","path":"loop","roi":"loop","window":[3.2,5.0],"layer_diff":3.745,"active":true},{"beat":"10-B3","path":"icons","roi":"icons","window":[5.0,5.3],"layer_diff":5.711,"active":true}],"participation_rate":1.0,"onsets_sec":{"gear":0.07,"arrow_left":1.2,"arrow_right":2.2,"loop":4.0,"icons":5.2},"onset_order_ok":true,"front_trend":{"arrow_left":{"metric":"front_x_monotonicity","trend":0.694,"first_pos":250,"last_pos":277,"window":[1.2,2.2]},"arrow_right":{"metric":"front_x_monotonicity","trend":0.599,"first_pos":442,"last_pos":467,"window":[2.2,3.2]},"loop":{"metric":"path_coverage_growth","trend":0.971,"coverage_first":0.03,"coverage_last":0.99,"window":[3.2,5.0]}},"off_path_growth_new_blue":0.0018,"any_change_off_path_ref":0.01914,"terminal_hold":{"from_sec":5.37,"mean_frame_diff":0.0,"boundary_frame_diff_ref":0.3258},"beat_plan_source":"charts/motion/semantic/storyboard.json","ok":true,"out":"charts/motion/semantic/10-分镜小样.gif"}}}</script>
+<script>
+(function(){
+const D=JSON.parse(document.getElementById('d').textContent);
+const q=new URLSearchParams(location.search);
+let lang=q.get('lang')==='en'?'en':'zh', theme=q.get('theme')==='dark'?'dark':'light';
+const L=(a,b)=>lang==='en'?b:a, esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const names={ '01':{'zh':'水平开放路径','en':'Horizontal open path','dzh':'西段 → 东段 → 底部电路线 → 城市响应','den':'west → east → bottom circuits → city'},
+ '05':{'zh':'垂直分支路径','en':'Vertical branch path','dzh':'顶桥 → 竖管 → 地面分配 → 机柜响应','den':'tray → vertical pipes → floor → rack indicators'},
+ '10':{'zh':'外圈闭环','en':'Outer dotted loop','dzh':'主箭头 → 外圈点线闭环一圈 → 图标响应','den':'thick arrows → one full outer loop → icons'}};
+function themeUI(){document.documentElement.dataset.theme=theme;document.getElementById('themeBtn').textContent=theme==='dark'?L('日间','Light'):L('夜间','Dark');}
+function render(){
+ document.documentElement.lang=lang==='en'?'en':'zh-CN';
+ document.querySelectorAll('[data-zh][data-en]').forEach(e=>{if(e.tagName!=='BUTTON')e.textContent=lang==='en'?e.dataset.en:e.dataset.zh;});
+ document.getElementById('langBtn').textContent=lang==='en'?'中文':'EN'; themeUI();
+ document.getElementById('lede').textContent=L(
+  'Eagle 资源库「'+D.eagle.library+'」· 文件夹「'+D.eagle.folder+'」· ID '+D.eagle.folder_id+'。在 Eagle 左侧文件夹列表打开该文件夹即可逐张双击预览；Eagle 偏好 alwaysPlayGIF=off，双击预览才播放。',
+  'Eagle library "'+D.eagle.library+'" · folder "'+D.eagle.folder+'" · ID '+D.eagle.folder_id+'. Open that folder in the Eagle sidebar and double-click any item to play; Eagle preference alwaysPlayGIF=off means playback starts on preview.');
+ document.getElementById('badges').innerHTML=[
+  ['4',L('项已入 Eagle','items in Eagle')],['3',L('张分镜小样','beat samples')],
+  ['91',L('帧 / 15fps','frames / 15fps')],['6.07s',L('单次不循环','single play')],
+  ['720×405',L('成片规格','footage spec')],[L('图内文字','Text in image'),'0']
+ ].map(([k,v])=>`<span class="badge"><b>${esc(k)}</b> ${esc(v)}</span>`).join('');
+ document.getElementById('cards').innerHTML=['01','05','10'].map(i=>{
+  const n=names[i],r=D.reports[i];
+  return `<div class="card"><div class="img"><img src="${i}-分镜小样.gif" alt=""></div>
+   <div class="meta"><span class="id">${i}</span><span class="tt">${esc(lang==='en'?n.en:n.zh)}</span>
+   <p class="ds">${esc(lang==='en'?n.den:n.dzh)}</p>
+   <div class="kv"><span>${esc(L('ROI 参与','ROI active'))} ${r.participation_rate===1?'4/4':r.participation_rate}</span>
+   <span>${esc(L('波前趋势','front trend'))} ${Object.values(r.front_trend).map(v=>v.trend.toFixed(2)).join(' / ')}</span>
+   <span>${esc(L('末段冻结','terminal hold'))} ${r.terminal_hold.mean_frame_diff.toFixed(3)}</span></div></div></div>`;
+ }).join('');
+ const rows=['01','05','10'].map(i=>{const r=D.reports[i];
+  return `<tr><td><b>${i}</b></td><td>${r.participation_rate===1?'4 / 4':r.participation_rate}</td>
+   <td>${r.onset_order_ok?L('通过','PASS'):L('未通过','FAIL')}</td>
+   <td>${Object.values(r.front_trend).map(v=>v.trend.toFixed(2)).join(' / ')}</td>
+   <td>${r.off_path_growth_new_blue.toFixed(5)}</td>
+   <td>${r.terminal_hold.mean_frame_diff.toFixed(3)}</td><td class="ok">${r.ok?L('通过','PASS'):L('未通过','FAIL')}</td></tr>`;}).join('');
+ document.getElementById('tbl').innerHTML=`<thead><tr>
+  <th>${esc(L('图','Image'))}</th><th>${esc(L('ROI 参与','ROI active'))}</th><th>${esc(L('onset 顺序','Onset order'))}</th>
+  <th>${esc(L('波前 / 覆盖趋势','Front / coverage trend'))}</th><th>${esc(L('路径外新增蓝','New blue off path'))}</th>
+  <th>${esc(L('末段逐帧差','Hold frame diff'))}</th><th>${esc(L('判定','Verdict'))}</th></tr></thead><tbody>${rows}</tbody>`;
+ document.getElementById('disclosure').textContent=L(
+  '如实披露：05 / 10 的生成式主体层由默认 768P 视频模型产出，首尾差仅 2.8% / 2.1%，主体动作偏弱；这两张的主事件是代码电力层的多事件因果编排，未冒充「主体动作达标」。',
+  'Disclosure: 05/10 generative subject layers came from the default 768P video model with first/last difference 2.8% / 2.1% — weak subject action. Their main events are the code-layer causal power choreography, not reported as passing subject-action checks.');
+ document.getElementById('foot').textContent=L(
+  '来源：china-compute-atlas · 分镜方案 Kimi k3.1-pro（Round 3）· 验收 JSON：分镜小样验收.json / -05 / -10',
+  'Source: china-compute-atlas · storyboard by Kimi k3.1-pro (Round 3) · acceptance JSON: 分镜小样验收.json / -05 / -10');
+}
+document.getElementById('langBtn').onclick=()=>{lang=lang==='en'?'zh':'en';render();};
+document.getElementById('themeBtn').onclick=()=>{theme=theme==='dark'?'light':'dark';themeUI();};
+render();
+})();
+</script></body></html>

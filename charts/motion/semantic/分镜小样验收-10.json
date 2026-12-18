@@ -1,0 +1,116 @@
+{
+  "image": "10",
+  "frames": 91,
+  "size": [
+    720,
+    405
+  ],
+  "total_sec": 6.07,
+  "cumulative_mean_ref": 1.835,
+  "mean_frame_diff_ref": 0.406,
+  "first_last_ratio_ref": 0.0471,
+  "roi_terminal_change": {
+    "gear": 0.1682,
+    "arrow_left": 0.058,
+    "arrow_right": 0.0523,
+    "loop": 0.0557,
+    "icons": 0.0557
+  },
+  "planned_roi_participation": [
+    {
+      "beat": "10-B2",
+      "path": "arrow_left",
+      "roi": "arrow_left",
+      "window": [
+        1.2,
+        2.2
+      ],
+      "layer_diff": 0.308,
+      "active": true
+    },
+    {
+      "beat": "10-B2",
+      "path": "arrow_right",
+      "roi": "arrow_right",
+      "window": [
+        2.2,
+        3.2
+      ],
+      "layer_diff": 0.301,
+      "active": true
+    },
+    {
+      "beat": "10-B3",
+      "path": "loop",
+      "roi": "loop",
+      "window": [
+        3.2,
+        5.0
+      ],
+      "layer_diff": 3.745,
+      "active": true
+    },
+    {
+      "beat": "10-B3",
+      "path": "icons",
+      "roi": "icons",
+      "window": [
+        5.0,
+        5.3
+      ],
+      "layer_diff": 5.711,
+      "active": true
+    }
+  ],
+  "participation_rate": 1.0,
+  "onsets_sec": {
+    "gear": 0.07,
+    "arrow_left": 1.2,
+    "arrow_right": 2.2,
+    "loop": 4.0,
+    "icons": 5.2
+  },
+  "onset_order_ok": true,
+  "front_trend": {
+    "arrow_left": {
+      "metric": "front_x_monotonicity",
+      "trend": 0.694,
+      "first_pos": 250,
+      "last_pos": 277,
+      "window": [
+        1.2,
+        2.2
+      ]
+    },
+    "arrow_right": {
+      "metric": "front_x_monotonicity",
+      "trend": 0.599,
+      "first_pos": 442,
+      "last_pos": 467,
+      "window": [
+        2.2,
+        3.2
+      ]
+    },
+    "loop": {
+      "metric": "path_coverage_growth",
+      "trend": 0.971,
+      "coverage_first": 0.03,
+      "coverage_last": 0.99,
+      "window": [
+        3.2,
+        5.0
+      ]
+    }
+  },
+  "off_path_growth_new_blue": 0.0018,
+  "any_change_off_path_ref": 0.01914,
+  "terminal_hold": {
+    "from_sec": 5.37,
+    "mean_frame_diff": 0.0,
+    "boundary_frame_diff_ref": 0.3258
+  },
+  "beat_plan_source": "charts/motion/semantic/storyboard.json",
+  "ok": true,
+  "out": "charts/motion/semantic/10-分镜小样.gif"
+}

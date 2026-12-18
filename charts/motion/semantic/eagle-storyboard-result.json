@@ -1,0 +1,42 @@
+{
+  "library": "Sera 资源库",
+  "folder": "动态GIF · 算力产业分镜动效验收（3 张）",
+  "folder_id": "MXSD1A8PIMWJ6",
+  "tags": [
+    "中国算力产业地图",
+    "分镜动效",
+    "beat编排",
+    "6秒单次",
+    "GIF"
+  ],
+  "items": [
+    {
+      "file": "01-分镜小样.gif",
+      "name": "分镜小样 01 · 水平开放路径（6秒）",
+      "eagle_item_id": "MXSD1AN7GL827",
+      "folder_ok": true,
+      "ok": true
+    },
+    {
+      "file": "05-分镜小样.gif",
+      "name": "分镜小样 05 · 垂直分支路径（6秒）",
+      "eagle_item_id": "MXSD1BLQNWTNR",
+      "folder_ok": true,
+      "ok": true
+    },
+    {
+      "file": "10-分镜小样.gif",
+      "name": "分镜小样 10 · 外圈闭环（6秒）",
+      "eagle_item_id": "MXSD1CJY0W4DI",
+      "folder_ok": true,
+      "ok": true
+    },
+    {
+      "file": "动态验收-分镜小样.gif",
+      "name": "动态验收总览 · 3 套分镜同步播放",
+      "eagle_item_id": "MXSD1DI4LLBWV",
+      "folder_ok": true,
+      "ok": true
+    }
+  ]
+}

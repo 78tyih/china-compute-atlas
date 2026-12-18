@@ -21,8 +21,12 @@ dist/
 *.png.bak
 
 # 分镜/语义小样的中间二进制只在本地验收用，不进仓库
-# 只保留正式分镜小样 GIF 与其五拍对比图
+# 白名单：正式交付的分镜小样、同步验收总览与零文字对比图
 charts/motion/semantic/*.gif
 !charts/motion/semantic/01-分镜小样.gif
+!charts/motion/semantic/05-分镜小样.gif
+!charts/motion/semantic/10-分镜小样.gif
+!charts/motion/semantic/动态验收-分镜小样.gif
 charts/motion/semantic/*.png
 !charts/motion/semantic/01-分镜小样-四拍对比.png
+!charts/motion/semantic/分镜小样-三图四拍对比.png

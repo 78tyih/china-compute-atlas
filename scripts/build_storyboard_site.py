@@ -146,6 +146,12 @@ h2{font-size:19px;margin:44px 0 6px;font-weight:640;letter-spacing:.01em}
 .metric .v{font-size:23px;font-weight:650;letter-spacing:.01em;line-height:1.2}
 .metric .k{font-size:11px;color:var(--sub);margin-top:5px}
 .charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#samplesCard{margin-bottom:16px}
+.stable{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:4px}
+.stable th{text-align:left;color:var(--sub);font-weight:600;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.stable td{padding:8px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.stable tr:last-child td{border-bottom:0}
+.stable .ok{color:var(--accent);font-weight:650}
 .bars{margin-top:6px}
 .bar{display:grid;grid-template-columns:106px 1fr 46px;gap:10px;align-items:center;font-size:11px;margin:8px 0}
 .bar .track{height:9px;background:var(--chip);border-radius:2px;overflow:hidden}
@@ -224,6 +230,13 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-si
   <p class="note" data-zh="计划层 40/40 通过；成片层以 01 小样验证。全帧幅度仅作参考，不作阈值——生成式主体层持续重绘会主导整帧差，分镜验收看「规划区域是否在计划时间参与」与到达顺序。"
      data-en="Plan layer: 40/40 pass; footage layer verified on the 01 sample. Full-frame amplitude is reference only, not a threshold — the generative subject layer dominates it. Storyboard acceptance checks planned-region participation in its planned window and arrival order.">计划层 40/40 通过；成片层以 01 小样验证。全帧幅度仅作参考，不作阈值——生成式主体层持续重绘会主导整帧差，分镜验收看「规划区域是否在计划时间参与」与到达顺序。</p>
   <div class="metrics" id="metrics"></div>
+  <div class="card" id="samplesCard">
+    <h3 data-zh="三张分镜小样（01 水平 / 05 垂直 / 10 闭环）" data-en="Three beat samples (01 horizontal / 05 vertical / 10 loop)">三张分镜小样（01 水平 / 05 垂直 / 10 闭环）</h3>
+    <div id="sampleTable"></div>
+    <p class="note" style="margin:14px 0 0;font-size:11px" data-zh="成片：charts/motion/semantic/01|05|10-分镜小样.gif；总览：动态验收-分镜小样.gif；对比：分镜小样-三图四拍对比.png。05 / 10 主体层由默认 768P 视频模型生成，动作偏弱（首尾差 2.8% / 2.1%），主事件由代码电力层承担，未冒充「主体动作达标」。"
+       data-en="Footage: 01|05|10-分镜小样.gif; overview: 动态验收-分镜小样.gif; grid: 分镜小样-三图四拍对比.png. The 05/10 subject layers came from the default 768P video model and are weak (first/last 2.8% / 2.1%); code power layers carry the main events — not reported as passing subject-action checks.">成片：charts/motion/semantic/01|05|10-分镜小样.gif；总览：动态验收-分镜小样.gif；对比：分镜小样-三图四拍对比.png。05 / 10 主体层由默认 768P 视频模型生成，动作偏弱（首尾差 2.8% / 2.1%），主事件由代码电力层承担，未冒充「主体动作达标」。</p>
+  </div>
+
   <div class="charts">
     <div class="card">
       <h3 data-zh="规划区域参与率（代码层逐帧差）" data-en="Planned ROI participation (code-layer step diff)">规划区域参与率（代码层逐帧差）</h3>
@@ -281,6 +294,7 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-si
     const b = [
       ['10', L('张概念视觉','concept visuals')], ['40', 'Beat'], ['6s', L('单次不循环','single play')],
       ['91', L('帧 / 15fps','frames / 15fps')], ['720×405', L('小样规格','sample spec')],
+      ['3', L('张分镜小样已验收','beat samples verified')],
       [L('模型','model'), 'kimi-code/k3.1-pro'], [L('机位','camera'), L('固定','locked')]
     ];
     document.getElementById('badges').innerHTML = b.map(([k,v]) => `<span class="badge"><b>${esc(k)}</b> ${esc(v)}</span>`).join('');
@@ -355,7 +369,7 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-si
       ['40 / 40', L('计划层 Beat 校验通过','plan-layer beats pass')],
       [f.participation_rate === 1 ? '4 / 4' : f.participation_rate, L('规划区域按时间参与','planned ROIs active in window')],
       [f.onset_order_ok ? L('通过','PASS') : L('未通过','FAIL'), L('主体→路径→终点→次级顺序','causal onset order')],
-      [f.front_x_trend.west.spearman_trend_in_window.toFixed(2) + ' / ' + f.front_x_trend.east.spearman_trend_in_window.toFixed(2),
+      [f.front_trend.west.trend.toFixed(2) + ' / ' + f.front_trend.east.trend.toFixed(2),
         L('西段 / 东段波前单调','west / east front monotonicity')],
       [f.off_path_growth_new_blue.toFixed(5), L('路径外新增蓝像素','new blue off path')],
       [f.terminal_hold.mean_frame_diff.toFixed(3), L('末段逐帧差（冻结）','terminal hold frame diff')],
@@ -371,7 +385,25 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-si
       `<div class="bar"><span>${esc(names[x.path])}</span><span class="track"><i style="width:${Math.min(100,x.layer_diff/0.5*100).toFixed(1)}%"></i></span><span class="n">${x.layer_diff.toFixed(3)}</span></div>`).join('');
     document.getElementById('pending').innerHTML = p.pending_footage_checks.map(x =>
       `<li>${esc(x)}</li>`).join('');
-    document.getElementById('paths').innerHTML = '<code>charts/motion/semantic/storyboard.json</code> · <code>分镜提示词.md</code> · <code>beat-specs.json</code> · <code>分镜计划验收.json</code> · <code>分镜小样验收.json</code> · <code>reviews/round3/answer-kimi.md</code> · <code>reviews/round3/convergence.md</code>';
+    document.getElementById('paths').innerHTML = '<code>charts/motion/semantic/storyboard.json</code> · <code>分镜提示词.md</code> · <code>beat-specs.json</code> · <code>分镜计划验收.json</code> · <code>分镜小样验收[-05|-10].json</code> · <code>分镜小样预览.html</code> · <code>reviews/round3/answer-kimi.md</code> · <code>reviews/round3/convergence.md</code>';
+  }
+
+  function sampleTable(){
+    const names = {'01':L('水平开放路径','Horizontal open path'),'05':L('垂直分支路径','Vertical branch path'),
+                   '10':L('外圈闭环','Outer dotted loop')};
+    const rows = Object.keys(D.footage_all).sort().map(iid => {
+      const x = D.footage_all[iid];
+      const tr = Object.values(x.front_trend).map(v => v.trend.toFixed(2)).join(' / ');
+      return `<tr><td><b>${iid}</b> ${esc(names[iid])}</td><td>${x.participation_rate===1?'4 / 4':x.participation_rate}</td>
+        <td>${esc(tr)}</td><td>${x.off_path_growth_new_blue.toFixed(5)}</td>
+        <td>${esc(JSON.stringify(x.onsets_sec))}</td><td class="ok">${x.ok?L('通过','PASS'):L('未通过','FAIL')}</td></tr>`;
+    }).join('');
+    document.getElementById('sampleTable').innerHTML =
+      `<table class="stable"><thead><tr>
+        <th>${esc(L('图 / 编排','Image / choreography'))}</th><th>${esc(L('ROI 参与','ROI active'))}</th>
+        <th>${esc(L('波前 / 覆盖趋势','Front / coverage trend'))}</th><th>${esc(L('路径外新增蓝','New blue off path'))}</th>
+        <th>${esc(L('onset 顺序（秒）','Onsets (s)'))}</th><th>${esc(L('判定','Verdict'))}</th>
+       </tr></thead><tbody>${rows}</tbody></table>`;
   }
 
   let playing = null;
@@ -397,7 +429,7 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-si
     }, 50);
   }
 
-  function render(){ badges(); structure(); matrix(); cards(); metrics(); }
+  function render(){ badges(); structure(); matrix(); cards(); metrics(); sampleTable(); }
 
   document.getElementById('langBtn').onclick = () => { lang = lang==='en'?'zh':'en'; applyI18n(); };
   document.getElementById('themeBtn').onclick = () => { theme = theme==='dark'?'light':'dark'; applyTheme(); };
@@ -436,10 +468,13 @@ def main():
     sb = json.loads((SEM / "storyboard.json").read_text(encoding="utf-8"))
     plan = json.loads((SEM / "分镜计划验收.json").read_text(encoding="utf-8"))
     foot = json.loads((SEM / "分镜小样验收.json").read_text(encoding="utf-8"))
+    foot5 = json.loads((SEM / "分镜小样验收-05.json").read_text(encoding="utf-8"))
+    foot10 = json.loads((SEM / "分镜小样验收-10.json").read_text(encoding="utf-8"))
     data = {
         "source": sb["source"], "shot": sb["shot"],
         "images": sb["images"], "beats": sb["beats"], "en_part": EN_PART,
         "plan": plan, "footage": foot,
+        "footage_all": {"01": foot, "05": foot5, "10": foot10},
         "assets": {k: thumb_png(ROOT / v) for k, v in SRC.items()},
         "sample_gif": b64(SEM / "01-分镜小样.gif", "image/gif"),
         "compare": strip_png(SEM / "01-分镜小样-四拍对比.png"),

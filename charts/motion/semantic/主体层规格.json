@@ -1,0 +1,36 @@
+{
+  "spec": {
+    "width": 720,
+    "height": 405,
+    "fps": 15,
+    "frames": 91,
+    "seconds": 6.067
+  },
+  "items": [
+    {
+      "file": "charts/motion/semantic/05-冷却柜叶轮.gif",
+      "frames": 91,
+      "size": [
+        720,
+        405
+      ],
+      "loop": null,
+      "total_sec": 6.07,
+      "bytes": 4878814,
+      "ok": true
+    },
+    {
+      "file": "charts/motion/semantic/10-算力卡齿轮.gif",
+      "frames": 91,
+      "size": [
+        720,
+        405
+      ],
+      "loop": null,
+      "total_sec": 6.07,
+      "bytes": 3255143,
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}

@@ -1,0 +1,5 @@
+[
+  {"id": "01", "out": "charts/motion/semantic/01-分镜小样.gif", "recipe": "west-east-flow", "desc": "水平开放路径 + 两段接力 + 底部电路线"},
+  {"id": "05", "out": "charts/motion/semantic/05-分镜小样.gif", "recipe": "vertical-fall", "desc": "顶桥 → 竖管 → 地面分支的垂直编排"},
+  {"id": "10", "out": "charts/motion/semantic/10-分镜小样.gif", "recipe": "loop-relay", "desc": "主箭头 + 外圈点线闭环只走一次"}
+]
